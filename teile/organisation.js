@@ -145,5 +145,5 @@ function orgEinheitAktiv(id) {
 async function orgAusfuehren(aktion, daten, ok) {
   try { await api(aktion, daten, { warten: true }); melde("✅ " + ok); } catch (e) { return melde("⚠️ " + fehlerText(e), true); }
   await orgVerwalten();
-  api("org_meine").then((d) => { OG.meine = d; orgMeineMerken(d); }).catch(() => {}); // eigene Filialen still nachziehen (z. B. nach einem Wechsel)
+  api("org_meine").then((d) => { OG.meine = d; orgMeineMerken(d); }).catch(stillFehler); // eigene Filialen still nachziehen (z. B. nach einem Wechsel)
 }

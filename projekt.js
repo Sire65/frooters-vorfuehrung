@@ -253,7 +253,10 @@
       "dp2",
       "kasse",
       "kc_manager",
-      "rezepte"
+      "rezepte",
+      "mein_jahr",
+      "orte",
+      "aufwand"
     ],
     "organisation": {
       "ebenen": [

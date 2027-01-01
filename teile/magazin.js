@@ -39,23 +39,40 @@ const MAG_RUBRIKEN = [
 // Platzhalter für die Redaktion. Offene Angaben (Zahlen, Zitate, Fotos) als { platz: "…" } – nie erfundene Ergebnisse eintragen.
 const MAG_AUSGABEN = {
   1: {
+    // KC-CLUB-MAGAZIN-TITELFOTO-1 (Hansi 21.12.2026: „Als Titelfoto … das Hintergrundbild von der TV-Präsentation, das Rathaus. Mit kleiner Unterschrift. Altes Rathaus
+    // und St. Christophorus, KI-generiert“ – „C mit noch glätten und optimieren und in der App mit Originalfoto“): App farbig, Heft/Druck als tintensparende Bleistiftzeichnung.
+    // KC-CLUB-MAGAZIN-RUECKSEITE (Hansi 30.12.2026: „Was könnte hinten auf den Deckel … Grünkohl-Anzeige, ohne farbigen Hintergrund, seit 1995 … Leckere Zutaten wie schon bei
+    // Großmutter … jedes Jahr auf dem Weihnachtsmarkt Werne“): ganzseitige Anzeige in eigener Sache als letzte Seite (App) und als Rückseite des A5-Hefts
+    // 31.12.2026 (Hansi): Rahmen wie die Titelseite des A5-Hefts (Gold #c9a44c, 14/19 px bei 560 px Breite), Kohl-Kreis heller (weniger Tinte), „Seit 1995“ nach unten,
+    // „wie schon bei der Oma“, ohne Mettendchen. Bild 1120 × 1590 = A5-Seite des Hefts in Druckauflösung.
+    // 31.12.2026: Grünkohl-Grafik von Hansi (ohne Wasserzeichen geprüft, Nutzung laut Hansi erlaubt) statt Emoji.
+    rueckseite: { bild: "magazin/rueckseite/nr01-gruenkohl.webp", alt: "Anzeige: Club-Grünkohl – „Da weiß man, was man hat!“ 1 Tonne frisch gekocht. Leckere Zutaten wie schon bei der Oma. Jedes Jahr auf dem Weihnachtsmarkt Werne. Seit 1995." },
+    // KC-CLUB-MAGAZIN-TITELFOTO-1 (31.12.2026, Hansi: „oben rechts im Rathausbild ein störendes Objekt, das muss weg“): Zweig oben rechts in beiden Fassungen entfernt
+    // 31.12.2026 (Hansi: „Lass mal den unteren Marktplatz weg und mach mal die Häuser … das neue colorierte“): Druckfassung auf Kirche, Rathaus und Häuser zugeschnitten, ohne Lichtspiegelung auf dem Platz und ohne Tannenzweig mit Kugeln oben links
+    titelbild: "magazin/titel/nr01-rathaus-werne.webp", titelbildDruck: "magazin/titel/nr01-rathaus-werne-zeichnung.webp",
+    titelbildText: "Altes Rathaus und St.-Christophorus-Kirche – KI-generiert",
     // KC-CLUB-MAGAZIN-TERMINE (Wunsch Hansi 11.11.2026 „Bei Termine im Januar: voraussichtliches Clubessen (Termin und Ort wird noch abgestimmt),
     // Nachbesprechung Weihnachtsmarkt, nächste Clubsitzung, Geburtstage Mitglieder im Januar“). Feste Einträge stehen vor den Kalenderterminen;
     // die Geburtstage kommen automatisch aus dem Kalender (nur wer seinen Geburtstag in der App freigegeben hat).
+    // KC-CLUB-MAGAZIN-TERMIN-ZUSATZ (Hansi 21.12.2026): kleine Zeile unter einem Kalendertermin (Tag + Teil des Titels), der Termin selbst kommt weiter aus dem Kalender
+    termine_zusatz: [{ tag: "2027-01-16", titel: "Panhoffs Tenne", info: "Wer Mitfahrgelegenheiten anbietet, kann in der Club-App eingesehen werden." },
+      // KC-CLUB-MAGAZIN-NACHBESPRECHUNG-STADTMARKETING (Hansi 22.12.2026, Einladung des Stadtmarketings: „20. Januar um 10:00 Uhr im Stadthaus Werne (Foyer)“ –
+      // „unter Termine einen Eintrag … den Termin auch in den Clubkalender für alle eintragen und Umfrage machen … ja, nein, vielleicht und Mitfahrgelegenheit“):
+      // steht im Club-Kalender (Zu-/Absage + Mitfahrt) und kommt von dort unter „Im Kalender“, hier nur der Hinweis dazu
+      { tag: "2027-01-20", titel: "Nachbesprechung Weihnachtsmarkt", info: "Einladung des Stadtmarketings Werne. Bitte in der Club-App zu- oder absagen – dort gibt es auch Mitfahrgelegenheiten." }],
     termine_fest: [
-      // Hansi 17.12.2026: Nachbesprechung „findet nicht mehr statt“. Das Weihnachtsessen (16.01.2027, Panhoffs Tenne) steht im Kalender und kommt von dort
-      // unter „Im Kalender“ – nicht doppelt von Hand (KC-CLUB-MAGAZIN-TERMINE-EINFACH)
-      { sym: "🎄", text: "Nachbesprechung Weihnachtsmarkt", wann: "entfällt", info: "Die Nachbesprechung findet nicht mehr statt." },
+      // Hansi 17.12.2026: die eigene Nachbesprechung „findet nicht mehr statt“ – ersetzt (22.12.2026) durch die Nachbesprechung des Stadtmarketings am 20.01.2027,
+      // die wie das Weihnachtsessen (16.01.2027, Panhoffs Tenne) im Kalender steht und von dort unter „Im Kalender“ kommt – nicht doppelt von Hand (KC-CLUB-MAGAZIN-TERMINE-EINFACH)
       // Hansi 17.12.2026: „Der nächste Clubtreffen ist am 26.02.26, 18.00 Uhr in der Hütte bei Anne“ (26.02.2026 liegt zurück → Fr., 26.02.2027)
       { sym: "📋", text: "Nächstes Clubtreffen", wann: "Fr., 26. Februar 2027, 18 Uhr", info: "In der Hütte bei Anne." },
     ],
     erscheint: "2027-01-01", // KC-CLUB-MAGAZIN-ARCHIV: ab diesem Tag für Mitglieder (sobald „magazin“ für alle freigegeben ist); vorher Entwurf, nur Admin
     // KC-CLUB-MAGAZIN-VORWORT (Wunsch Hansi 07.11.2026 „ein Vorwort wie Chefredakteure in jeder Ausgabe“, fester Platz nach dem Titelblatt). **fett** erlaubt.
     auflage: "Erstausgabe – 30 Stück", // Hansi 10.12.2026
-    vorwort: { anrede: "Liebe Köchinnen und Köche, liebe Mitglieder,", gruss: "Viel Freude beim Blättern, Lesen und Nachkochen – und ein gutes, genussvolles Jahr 2027!", name: "Euer Hansi",
+    vorwort: { anrede: "Liebe Köcheclub-Familie,", gruss: "Viel Freude beim Blättern, Lesen und Nachkochen – und ein gutes, genussvolles Jahr 2027!", name: "Euer Hansi",
       absaetze: [
         "was Ihr gerade in der Hand haltet bzw. auch in der Club-App findet, ist eine Premiere: die erste Ausgabe der **Club-Küche**, unseres eigenen Magazins. Ab jetzt könnte sie jeden Monat erscheinen.",
-        "Den Anfang macht ein Blick zurück. Zehn Tage Weihnachtsmarkt mitten in Werne: Grünkohl aus dem Kessel, Glühwein, Feuerzangenbowle – und vor allem viele Hände, die vorbereitet, gekocht, gereinigt und den Standdienst gemacht haben. Und die Nachbereitung nicht zu vergessen! Die **Nachlese** ist unser Dankeschön an alle, die dabei waren, auch hinter den Kulissen.",
+        "Den Anfang macht ein Blick zurück. Zehn Tage Weihnachtsmarkt mitten in Werne: Grünkohl und Sauerkraut aus dem Kessel, Eierpunsch, Glühwein, Feuerzangenbowle – und vor allem viele Hände, die vorbereitet, gekocht, gereinigt und den Standdienst gemacht haben. Und die Nachbereitung nicht zu vergessen! Diese **Nachlese** ist unser Dankeschön an alle, die dabei waren, auch hinter den Kulissen.",
         "Dann wird es praktisch. Das **Rezept des Monats** – Hähnchen mit Spitzkohl in Schmandsoße – steht in 25 Minuten auf dem Tisch und wärmt an kalten Januartagen. In der **Backstube** warten Feenküsse, die man nicht nur zu Weihnachten backen darf. Der **Küchentipp** kommt diesmal direkt vom Pass: was hilft, wenn die Jus flach schmeckt oder die Beurre blanc bricht. Wer jetzt nickt, weiß: Das ist uns allen schon passiert.",
         "Zum ersten Mal gibt es auch einen **Fortsetzungsroman**. „Hinter dem Pass“ erzählt in zwölf Folgen vom Leben in einer Profiküche. Folge 1 begleitet Lena an ihrem ersten Tag in der „Alten Mühle“. Ich verrate nur so viel: Es bleibt nicht beim Gemüseschneiden.",
         "Und weil Rosenmontag schon am 8. Februar ist, zeigt die **Bastelecke**, wie aus Berlinern mit Partyhütchen eine jecke Bande wird.",
@@ -83,22 +100,35 @@ const MAG_AUSGABEN = {
       vorspann: "Wie ich zum Kochen kam: von Mutters Sonntagsküche über die Lehre im Wildpark bis in den Köcheclub Werne.",
       fakten: [["Lehrbeginn", "1978"], ["1. Lehrjahr", "115 DM"], ["Im Köcheclub seit", "1991"]],
       leibgericht: "Frikadellen mit Rahmwirsing und Salzkartoffeln – wie bei Mutter am Sonntag",
-      foto: null, bild: null,
+      // KC-CLUB-MAGAZIN-FOTOS-1991 (Hansi 21.12.2026: „Das einzelne bei wer kocht da“): Foto aus jungen Jahren, digital aufbereitet von Hansi geschickt
+      foto: null, bild: "magazin/portraet/nr01-hansi-jung.webp", bildText: "Hansi in jungen Jahren – mit Kochjacke und hoher Mütze",
       abschnitte: [
         ["Sonntags bei uns zu Hause", "Ich bin mit fünf Geschwistern aufgewachsen. Da musste unsere Mutter immer eine Menge kochen, um die ganze Familie satt zu bekommen. Besonders gern erinnere ich mich an die Sonntage, wenn es **Frikadellen mit Rahmwirsing und Salzkartoffeln** gab."],
         ["", "Meine Mutter rollte die ganzen Frikadellen, schnitt den großen Wirsingkopf klein und schälte einen ganzen Beutel Kartoffeln. Für den Rahmwirsing briet sie Zwiebel- und Bauchspeckwürfel an. Das roch so gut! Der Duft zog durch die ganze Wohnung, und die große Pfanne war randvoll mit Frikadellen. Ich habe dabei gern zugeschaut – und noch heute weiß ich, wie lecker das geschmeckt hat."],
-        ["Von der Koch-AG in die Krankenhausküche", "In den letzten Schuljahren musste man sich so langsam mit dem Gedanken anfreunden, welchen Beruf man erlernen möchte. Die letzten zwei Jahre nahm ich in der Schule an der Koch-AG teil, und so reifte in mir der Wunsch, Koch zu werden. Das erzählte ich meiner Mutter. Sie meinte, sie wolle mal den Küchenchef aus dem Krankenhaus fragen, in dem sie als OP-Schwester arbeitete."],
+        ["Von der Koch-AG in die Krankenhausküche", "In den letzten Schuljahren musste man sich so langsam mit dem Gedanken anfreunden, welchen Beruf man erlernen möchte. Die letzten zwei Jahre nahm ich in der Schule an der Koch-AG teil, und so reifte in mir der Wunsch, Koch zu werden. Das erzählte ich meiner Mutter. Sie meinte, sie wolle mal den Küchenchef aus dem Krankenhaus Werne fragen, in dem sie als OP-Schwester arbeitete."],
         ["", "So empfing mich **Fridbert „Fred“ Köhling** – später mein Kollege im Köcheclub – in der Krankenhausküche und erzählte mir eine Menge über die Küche, das Kochen und das ganze Drumherum. Er empfahl mir das **Wildpark-Restaurant Haus Pröbsting in Münster-Handorf**, wo er selbst seine Ausbildung gemacht hatte."],
         ["Lehrjahre im Wildpark", "Dort bewarb ich mich 1978 und wurde als Azubi eingestellt. Oben über dem Restaurant hatte ich ein Zimmer. Verdient habe ich im ersten Lehrjahr 115 DM, denn Kost und Logis wurden mir noch abgezogen. In diesem Betrieb habe ich sehr viel gelernt. Zu meinem damaligen Küchenchef habe ich bis heute Kontakt: Einmal im Jahr treffen wir uns und erzählen von alten Zeiten."],
         ["Meine Stationen", "Nach der Ausbildung zog es mich erst einmal zurück in heimische Gefilde. Bis zur Bundeswehrzeit arbeitete ich in Werne im **Hotel-Restaurant Baumhove** am Marktplatz. Nach der Bundeswehr ging es in die Großküche: Sechs Jahre war ich im **Marienhospital Lünen** und habe in dieser Zeit nebenbei meine **Meisterausbildung** gemacht. Weitere Stationen waren Alteneinrichtungen, Einrichtungen der Behindertenhilfe, Restaurants und die Schulverpflegung."],
         ["Und dann kam der Köcheclub", "Seit 1991 gehöre ich dem Köcheclub Werne an. Und wieder war es Fred Köhling: Er rief mich an und fragte, ob ich nicht zum ersten Treffen kommen wolle. Seitdem bin ich dabei."],
       ],
     },
+    // KC-CLUB-MAGAZIN-FOTOS-1991 (Hansi 21.12.2026: „Die anderen unter Archiv. Hochzeit von Hansi und Birgit. 1991 im August. Die Mitglieder vom Köcheclub“).
+    // Fotos von Hansi geschickt (digital aufbereitet). Nichts dazuerfunden: keine Namen, kein Ort – nur, was Hansi geschrieben hat.
+    archiv: { beitraege: [
+      { marke: "Vor 35 Jahren", titel: "Hochzeit von Hansi und Birgit", vorspann: "August 1991: Hansi und Birgit heiraten – und die Mitglieder des Köcheclubs sind dabei, ganz stilecht in Kochjacke.",
+        // Namen von Hansi (21.12.2026). Er schrieb „von rechts nach links“ – die Reihenfolge passt aber nur von links gelesen zum Bild (links zwei Frauen:
+        // Reinhilde, Marianne; Walburga in der Mitte). Heinz ist verstorben: echtes Kreuz † (Wunsch Hansi „Mach ein richtiges Kreuz dahinter“).
+        bilder: [{ bild: "magazin/archiv/nr01-hochzeit-hansi-birgit-1.webp", text: "Von links: Reinhilde, Marianne, Fridbert, Ralf, Walburga, Wilfried, Roland und Heinz †" },
+          { bild: "magazin/archiv/nr01-hochzeit-hansi-birgit-2.webp", text: "Noch ein Gruppenbild vom selben Tag – jetzt ist auch Dieter Zander mit auf dem Bild. Klaus Zander fotografiert wahrscheinlich gerade." }],
+        abschnitte: [["", "Im **August 1991** haben **Hansi und Birgit** geheiratet. Mit dabei waren die Mitglieder des Köcheclubs Werne – in weißer Kochjacke, wie es sich für einen Köcheclub gehört. Auf dem ersten Foto fehlen **Klaus und Dieter Zander** – auf dem zweiten ist Dieter dabei. Für Hansi war es ein besonderes Jahr: 1991 ist er auch dem Köcheclub beigetreten."]],
+        kasten: { marke: "Habt Ihr auch alte Fotos?", text: "Erinnerungen aus der Clubgeschichte gern über „Beitrag einsenden“ – wir bringen sie in der Rubrik „Aus dem Archiv“." } },
+    ] },
     // KC-CLUB-MAGAZIN-WM-NACHLESE (Hansi 07.12.2026: Stichpunkte → Text „Rückblick Weihnachtsmarkt“, „Baue den Text schon mal in das Magazin … erste Ausgabe“;
     // „Der Text ist erst der Anfang. Weitere Sachen folgen noch“). **fett** und *kursiv* erlaubt (magInline). Offene Zahlen bleiben sichtbare Platzhalter.
     rueckblick: {
       titel: "Zwei Hütten, eine Tonne Grünkohl und ganz viel Herz", vorspann: "Weihnachtsmarkt Werne vom 4. bis 13. Dezember 2026: Rückblick auf unseren Stand – und ein großes Dankeschön.",
-      fakten: [["Zeitraum", "04.–13.12."], ["Grünkohl", "1 Tonne"], ["Sauerkraut", "260 Liter"], ["Mettendchen", "1.800"], ["Helfende", null]],
+      // KC-CLUB-MAGAZIN-OHNE-HELFENDE (Hansi 21.12.2026): offene Angabe „Helfende ✍️“ raus
+      fakten: [["Zeitraum", "04.–13.12."], ["Grünkohl", "1 Tonne"], ["Sauerkraut", "260 Liter"], ["Mettendchen", "1.800"]],
       abschnitte: [
         ["", "Er ist schon wieder vorbei, unser Weihnachtsmarkt. Und wie jedes Jahr zeigt sich erst im Rückblick, wie viele Hände nötig waren, damit an der Hütte alles lief.", null],
         ["", "Los ging es, wie es sich für einen Köcheclub gehört: Ein paar Tage vor dem Markt saßen wir bei **Reinhilde** zusammen. Bei leckeren Plätzchen und kleinen Köstlichkeiten haben wir den Dienstplan besprochen und verabschiedet. Danke für die Gastfreundschaft! Einige Tage vor der Eröffnung liefen dann die umfangreichen Vorbereitungen an.", null],
@@ -109,7 +139,7 @@ const MAG_AUSGABEN = {
         ["", "**Familie Wördemann** (Anne, Peter und Leon) hat unermüdlich dafür gesorgt, dass an der Hütte Grünkohl und Sauerkraut nie ausgingen. **Christina** war immer bereit, in Lücken im Dienstplan einzuspringen, und hat im Bilderrechner einen neuen Freund gefunden. **Reinhilde** hatte während ihrer Dienste stets eine saubere Hütte im Blick. Ein wenig traurig war sie nur, dass sie keinen Dienst hatte, als Herr H. auf der Bühne auftrat, denn sie findet seine Show so gut.", null],
         ["", "Unsere **Karla** konnte nach einem kleinen Missgeschick leider nicht mitarbeiten. Sie hat uns aber oft besucht und von zu Hause aus mitgefiebert. Unser langjähriges Mitglied **Fred** drückte uns aus der Eifel die Daumen für einen erfolgreichen Weihnachtsmarkt.", null],
         ["", "Ohne **Steven, Winny und Manfred**, die mit dem **Küchenteam des St. Johannes Hospitals in Dortmund** zusammengearbeitet haben, hätten wir unseren traditionellen Grünkohl und das Sauerkraut nicht anbieten können. Auch diesmal wurde wieder **eine Tonne Grünkohl** verkocht, und **260 Liter Sauerkraut** fanden den Weg in die Mägen der Besucher.", null],
-        ["Zufriedene Gäste, gute Bilanz", "Bei teilweise durchwachsenem Wetter waren die Besucher wieder bestens mit unserem Angebot zufrieden. Nur acht Reklamationen in der ganzen Zeit sprechen für eine gute und umsichtige Zubereitung unserer Speisen. Beim Umsatz konnten wir an die Vorjahre anknüpfen. Damit können wir wieder einen großen Teil der Einnahmen für Spendenprojekte einsetzen.", null],
+        ["Zufriedene Gäste, gute Bilanz", "Bei teilweise durchwachsenem Wetter waren die Besucher wieder bestens mit unserem Angebot zufrieden. Nur acht dokumentierte Reklamationen in der ganzen Zeit – und das waren hauptsächlich Temperaturprobleme bei den Getränken – sprechen für eine gute und umsichtige Zubereitung unserer Speisen. Beim Umsatz konnten wir an die Vorjahre anknüpfen. Damit können wir wieder einen großen Teil der Einnahmen für Spendenprojekte einsetzen.", null],
         ["Und zum Schluss", "Ein herzliches Dankeschön an alle, die ihre Dienste übernommen haben, auch an jene, deren Namen hier nicht stehen. Jede einzelne Schicht hat zum Gelingen beigetragen. Unser Dank gilt ebenso den Familien und Angehörigen. Sie übernehmen im Hintergrund oft Aufgaben, die keiner sieht, und tragen damit zum Erfolg des Weihnachtsmarktes bei.", null],
       ],
       danke: "An alle, die Dienste übernommen, geschnippelt, ausgeschenkt und abends noch gespült haben – und an das Küchenteam des St. Johannes Hospitals in Dortmund.",
@@ -568,6 +598,8 @@ const MAG_AUSGABEN = {
 // dahinter stehen“): Fachbegriffe bekommen beim ersten Vorkommen je Heftseite eine kurze Erklärung in Klammern – am Bildschirm und im gedruckten Heft.
 // Nicht im Roman (dort erklären die Figuren), nicht im Küchenlatein (das erklärt selbst), nicht in Rätseln, Terminen, Links. Überschriften bleiben frei;
 // steht direkt dahinter schon eine Erklärung („Julienne (…)“, „Julienne: …“, „Julienne – …“), kommt keine zweite dazu.
+// KC-CLUB-MAGAZIN-FOTOS-1991: Foto ganz zeigen (nicht beschneiden – Gruppenfotos verlieren sonst Köpfe und Füße), Hochformat höchstens „hoch“ px, mit Bildzeile
+const magBildGanz = (src, alt, text, hoch = 0) => `<figure class="mag-bild-ganz" style="margin:6px 0 12px;break-inside:avoid"><img src="${esc(src)}" alt="${esc(alt || "")}" loading="lazy" style="display:block;width:auto;max-width:100%;height:auto;${hoch ? `max-height:${hoch}px;` : "max-height:none;"}margin:0 auto;border-radius:6px">${text ? `<figcaption style="text-align:center;margin-top:4px"><small><i>${esc(text)}</i></small></figcaption>` : ""}</figure>`;
 const MAG_ERKL_OHNE = new Set(["roman", "latein", "raetsel", "termine", "links", "portraet", "rueckblick", "witz"]);
 const MAG_ERKL = [
   ["Mise en place", "alles vorbereitet und griffbereit, bevor gekocht wird"], ["Brunoise", "sehr kleine Würfel von 1–2 mm, etwa aus Karotte, Sellerie, Lauch oder Zwiebel"], ["Julienne", "feine Streifen"],
@@ -637,7 +669,7 @@ function magHeftHtml(id, x) {
     ${magPlatz(x.zeigtHer || "Zeigt her eure Masken! Fotos und eigene Bastelideen gern über „Beitrag einsenden“.", "hobby")}`;
   // KC-CLUB-MAGAZIN-PORTRAET: Mitglied im Porträt – Foto (Anlage oder Bild) oder sichtbarer Platz „Foto folgt“; leer ohne Titel
   if (id === "portraet") return !x.titel ? "" : `<small class="mag-marke-klein">${esc(x.marke || "Mitglied im Porträt")}</small><h3 class="mag-schlag">${esc(x.titel)}</h3><p class="mag-lead">${esc(x.vorspann)}</p>
-    ${x.foto ? `<img class="oa-bild mag-foto" data-anlage="${esc(x.foto)}" alt="${esc(x.name)}">` : x.bild ? `<img class="mag-foto" src="${esc(x.bild)}" alt="${esc(x.name)}">` : `<div class="mag-fotos mag-leer"><figure><div class="mag-foto-platz">📷</div><figcaption>${esc(x.name)} – Foto folgt</figcaption></figure></div>`}
+    ${x.foto ? `<img class="oa-bild mag-foto" data-anlage="${esc(x.foto)}" alt="${esc(x.name)}">` : x.bild ? magBildGanz(x.bild, x.name, x.bildText, 340) : `<div class="mag-fotos mag-leer"><figure><div class="mag-foto-platz">📷</div><figcaption>${esc(x.name)} – Foto folgt</figcaption></figure></div>`}
     ${x.fakten ? `<div class="mag-fakten">${x.fakten.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
     <div class="mag-spalten">${x.abschnitte.map(([h, t]) => `${h ? `<h4>${esc(h)}</h4>` : ""}<p>${magInline(t)}</p>`).join("")}</div>
     ${x.leibgericht ? `<section class="mag-kasten"><small class="mag-marke-klein">Leibgericht</small><p>${esc(x.leibgericht)}</p></section>` : ""}
@@ -654,6 +686,7 @@ function magHeftHtml(id, x) {
   if (["club", "spenden", "archiv", "nachgekocht"].includes(id)) return !Array.isArray(x?.beitraege) || !x.beitraege.length ? "" : x.beitraege.map((b, i) => `<section class="mag-artikel mag-bericht"${i ? ' style="border-top:1px solid #e6dacb;padding-top:14px;margin-top:18px"' : ""}>
     ${b.marke ? `<small class="mag-marke-klein">${esc(b.marke)}</small>` : ""}<h3 class="mag-schlag">${esc(b.titel)}</h3>${b.vorspann ? `<p class="mag-lead">${esc(b.vorspann)}</p>` : ""}
     ${b.fakten ? `<div class="mag-fakten">${b.fakten.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+    ${(b.bilder || []).map((f) => magBildGanz(f.bild, f.text || b.titel, f.text)).join("")}
     ${(b.abschnitte || []).map(([h, t]) => `${h ? `<h4>${esc(h)}</h4>` : ""}<p>${magInline(t)}</p>`).join("")}
     ${b.kasten ? `<section class="mag-kasten"><small class="mag-marke-klein">${esc(b.kasten.marke)}</small><p>${esc(b.kasten.text)}</p></section>` : ""}</section>`).join("")
     + magPlatz(MAG_RUBRIKEN.find((r) => r.id === id)?.platz || "", id);
@@ -740,8 +773,17 @@ const magLateinHtml = (x) => `<section class="mag-artikel mag-latein"><h3 class=
 // Seite wird nach jeder Änderung neu erzeugt (magRaetselSeiteNeu). Nichts wird verschickt; Umlaute wie im Kreuzworträtsel üblich (Ä = AE, Ö = OE, Ü = UE).
 const MAGR = (() => { try { return JSON.parse(localStorage.getItem("kc_club_mag_raetsel") || "{}") || {}; } catch { return {}; } })();
 const MAGK = { dir: "A" };
-const magRMerken = () => { try { localStorage.setItem("kc_club_mag_raetsel", JSON.stringify(MAGR)); } catch {} };
-const magRStand = (nr) => MAGR[nr] || (MAGR[nr] = { gef: [], kw: {} });
+const magRMerken = () => { try { localStorage.setItem("kc_club_mag_raetsel", JSON.stringify(MAGR)); } catch (e) { stillFehler(e); } };
+// KC-CLUB-MAGAZIN-RAETSEL-LEER (Hansi 21.12.2026 „Das darf bei den Mitgliedern nicht passieren … das Kreuzworträtsel darf nicht gelöst sein“): für Druck/PDF
+// (MAGK.leer) immer ein leerer Stand – der eigene Stand dieses Geräts (gefundene Fehler, Auflösen, Buchstaben) kommt nie aufs Papier oder in geteilte Dateien.
+const magRStand = (nr) => MAGK.leer ? { gef: [], kw: {} } : MAGR[nr] || (MAGR[nr] = { gef: [], kw: {} });
+async function magRVonVorn(nr) { // eigenen Stand dieser Ausgabe auf diesem Gerät löschen – Rätsel wieder ungelöst
+  if (!(await frage("Rätsel dieser Ausgabe auf diesem Gerät wieder leeren? Gefundene Fehler und eingetragene Buchstaben werden gelöscht."))) return;
+  delete MAGR[nr]; magRMerken(); magRaetselSeiteNeu(nr);
+  const k = (BL.seiten || []).findIndex((s) => s.magRubrik === "raetsel"), neu = k >= 0 && BL.seiten[k].html;
+  const box = document.querySelector(`.mag-fb[data-nr="${nr}"], .mag-kw[data-nr="${nr}"]`)?.closest(".mag-seite"); if (box && neu) box.outerHTML = neu;
+  melde("↺ Rätsel geleert – viel Spaß beim Lösen!");
+}
 const magRDaten = (nr) => (MAG_AUSGABEN[nr] || {}).raetsel || {};
 function magFbHtml(f, nr, loesung) {
   const st = magRStand(nr), gef = loesung ? f.fehler.map((_, i) => i) : st.gef.filter((i) => f.fehler[i]);
@@ -766,7 +808,7 @@ function magFbTipp(ev, nr, el) {
   const b = el.getBoundingClientRect(); if (!b.width) return;
   const x = (ev.clientX - b.left) / b.width * 400, y = (ev.clientY - b.top) / b.height * 300, st = magRStand(nr);
   const t = f.fehler.map(([fx, fy, fr], i) => ({ i, d: Math.hypot(fx - x, fy - y), fr })).filter((o) => !st.gef.includes(o.i) && o.d <= o.fr + 8).sort((p, q) => p.d - q.d)[0];
-  if (!t) { try { navigator.vibrate?.(12); } catch {} return melde("🔍 Da ist kein Fehler – weitersuchen!"); }
+  if (!t) { try { navigator.vibrate?.(12); } catch (e) { stillFehler(e); } return melde("🔍 Da ist kein Fehler – weitersuchen!"); }
   st.gef.push(t.i); magRMerken(); magFbNeu(nr);
   melde(st.gef.length === f.fehler.length ? "🎉 Alle Fehler gefunden!" : `✔️ ${f.fehler[t.i][3]} (${st.gef.length} von ${f.fehler.length})`);
 }
@@ -851,6 +893,7 @@ function magRaetselHtml(x, nr) {
   let h = "";
   if (x.fehlerbild) h += `<section class="mag-artikel"><h3 class="mag-schlag">🔍 ${esc(x.fehlerbild.titel)}</h3><p class="mag-lead">Bild B unterscheidet sich an genau ${x.fehlerbild.fehler.length} Stellen von Bild A. <span class="mag-nur-bildschirm">Fehler einfach im Bild antippen.</span><span class="mag-nur-druck">Kreise sie in Bild B ein!</span></p>${magFbHtml(x.fehlerbild, nr)}</section>`;
   if (x.kreuzwort) h += `<section class="mag-artikel"><h3 class="mag-schlag">✏️ Kreuzworträtsel: ${esc(x.kreuzwort.titel)}</h3>${magKwHtml(x.kreuzwort, nr)}</section>`;
+  if ((x.fehlerbild || x.kreuzwort) && !MAGK.leer && (MAGR[nr]?.gef?.length || Object.keys(MAGR[nr]?.kw || {}).length)) h += `<p class="mag-nur-bildschirm"><button type="button" class="knopf klein" onclick="magRVonVorn(${nr})">↺ Rätsel von vorn</button> <small class="hinweis">Dein Stand gilt nur auf diesem Gerät.</small></p>`;
   if (x.fehlerbild || x.kreuzwort) h += `<p class="hinweis">Die Auflösung steht im nächsten Heft. Noch mehr Rätsel: auf der Rückseite der App (Eselsohr) unter 🧩 Rätsel.</p>`;
   else h += magPlatz("Neue Rätsel für diese Ausgabe – ein Fehlerbild und ein Kreuzworträtsel – wählt die Redaktion.", "raetsel");
   const a = x.aufloesung && magRDaten(x.aufloesung);
@@ -1063,7 +1106,7 @@ function magTermine(k, von, bis) {
 async function magDaten() { // Termine des Monats + Rezept (fest gewählt, sonst Vorschlag) – für Lesen und Drucken
   const von = `${MAG.jahr}-${String(MAG.monat).padStart(2, "0")}-01`, bis = tagPlus(`${MAG.monat === 12 ? MAG.jahr + 1 : MAG.jahr}-${String(MAG.monat === 12 ? 1 : MAG.monat + 1).padStart(2, "0")}-01`, -1);
   const [kal, rz] = await Promise.allSettled([api("kalender", { von, bis }, { still: true }), frei("rezepte") ? api("rezepte_liste", {}, { still: true }) : Promise.reject(new Error("aus"))]);
-  let termine = null; try { if (kal.status === "fulfilled") termine = magTermine(kal.value, von, bis); } catch {}
+  let termine = null; try { if (kal.status === "fulfilled") termine = magTermine(kal.value, von, bis); } catch (e) { stillFehler(e); }
   const rezepte = rz.status === "fulfilled" ? rz.value.rezepte || [] : [];
   const heftRz = (MAG_AUSGABEN[magNummer(MAG.jahr, MAG.monat)] || {}).rezept; // KC-CLUB-MAGAZIN-REZEPT: fest gewählt, sonst Vorschlag aus dem Rezeptbuch
   const rezept = heftRz ? { ...heftRz, ...(rezepte.find((r) => r.id === heftRz.id) || {}), gewaehlt: true } : rezepte.filter((r) => r.foto).sort((a, b) => (b.bewertung?.schnitt || 0) - (a.bewertung?.schnitt || 0) || String(b.erstellt_am).localeCompare(String(a.erstellt_am)))[0] || rezepte[0] || null;
@@ -1080,7 +1123,9 @@ async function magStart(jahr, monat) {
   melde("📰 Das Magazin wird zusammengestellt …");
   const { termine, rezept } = await magDaten();
   const seiten = magSeiten({ termine, rezept });
-  blOeffnen(`📰 Club-Küche Nr. ${magNummer(MAG.jahr, MAG.monat)} · ${MAG_MONATE[MAG.monat - 1]} ${MAG.jahr}`, seiten, ["Titel", "Vorwort", "Inhalt", ...MAG_RUBRIKEN.map((r) => r.t), "Vorschau", "Impressum"]);
+  const nr = magNummer(MAG.jahr, MAG.monat); // KC-CLUB-MAGAZIN-TEILEN: „📤 Teilen“ oben in der Leseansicht
+  blOeffnen(`📰 Club-Küche Nr. ${nr} · ${MAG_MONATE[MAG.monat - 1]} ${MAG.jahr}`, seiten, ["Titel", "Vorwort", "Inhalt", ...MAG_RUBRIKEN.map((r) => r.t), "Vorschau", "Impressum", "Rückseite"],
+    { text: "📤 Teilen", onclick: `magTeilen(${nr})` });
 }
 function magSeiten({ termine, rezept }) {
   const nr = magNummer(MAG.jahr, MAG.monat), mon = `${MAG_MONATE[MAG.monat - 1]} ${MAG.jahr}`;
@@ -1088,11 +1133,12 @@ function magSeiten({ termine, rezept }) {
   MAG.fertig = magErschienen(nr) || !(typeof ICH !== "undefined" && ICH?.admin); // KC-CLUB-MAGAZIN-SAUBER: Entwurf mit Redaktionsplätzen nur für den Admin
   // Titelblatt: Kopf, Ausgabe-Nr., Titelfoto (Platzhalter bis die Redaktion eins wählt), drei Schlagzeilen
   const heft = MAG_AUSGABEN[nr] || {}, schlag = heft.schlagzeilen ? heft.schlagzeilen.map(([sym, t]) => ({ sym, t })) : MAG_RUBRIKEN.filter((r) => !/später/.test(r.u)).slice(0, 3);
+  // KC-CLUB-MAGAZIN-TITEL-LOGO (31.12.2026, Hansi): Kochmütze mit „since 1991“ links neben CLUB-KÜCHE, so hoch wie die Überschrift.
   // KC-CLUB-MAGAZIN-TITEL-HELL (27.11.2026, Wunsch Hansi „weißer Hintergrund, weinrot und gold – beim Ausdruck wird viel Tinte gebraucht“): Vorschlag A „Klassisch“
   seiten.push({ art: "html", register: "Titel", titel: "", html: `<div class="mag-titel">
-    <div class="mag-titel-kopf"><span class="mag-ueber">Köcheclub Werne</span><span class="mag-marke">CLUB-KÜCHE</span><span class="mag-unter">Das Magazin des Köcheclubs Werne</span>
+    <div class="mag-titel-kopf"><span class="mag-ueber">Köcheclub Werne</span><span class="mag-marke"><span class="mag-marke-logo" aria-hidden="true"><img src="kc-kochmuetze-weinrot.webp" alt=""><i>since 1991</i></span><span>CLUB-KÜCHE</span></span><span class="mag-unter">Das Magazin des Köcheclubs Werne</span>
       <span class="mag-ausgabe">Ausgabe Nr. ${nr} · ${mon}</span></div>
-    ${heft.titelbild ? `<figure class="mag-titelfoto mag-titelfoto-echt"><img src="${esc(heft.titelbild)}" alt="${esc(heft.titelbildText || "Titelfoto")}">${heft.titelbildText ? `<figcaption>${esc(heft.titelbildText)}</figcaption>` : ""}</figure>`
+    ${heft.titelbild ? `<figure class="mag-titelfoto mag-titelfoto-echt">${heft.titelbildDruck ? `<img class="mag-nur-bildschirm" src="${esc(heft.titelbild)}" alt="${esc(heft.titelbildText || "Titelfoto")}"><img class="mag-nur-druck" src="${esc(heft.titelbildDruck)}" alt="${esc(heft.titelbildText || "Titelfoto")}">` : `<img src="${esc(heft.titelbild)}" alt="${esc(heft.titelbildText || "Titelfoto")}">`}${heft.titelbildText ? `<figcaption>${esc(heft.titelbildText)}</figcaption>` : ""}</figure>`
       : `<div class="mag-titelfoto" role="img" aria-label="Titelfoto (Platzhalter)"><img src="kc-kochmuetze-weinrot.webp" alt="">${MAG.fertig ? "" : "<small>Titelfoto – wählt die Redaktion</small>"}</div>`}
     <ul class="mag-schlagzeilen">${schlag.map((r, i) => `<li><span>${r.sym}</span> ${!i && heft.schlagzeilen ? `<div><small class="mag-titelthema">Titelthema</small>${esc(r.t)}</div>` : esc(r.t)}</li>`).join("")}</ul>
     <div class="mag-motto">Genuss · Handwerk · Geschichten · Gemeinschaft</div>
@@ -1110,9 +1156,10 @@ function magSeiten({ termine, rezept }) {
       const fest = ((MAG_AUSGABEN[magNummer(MAG.jahr, MAG.monat)] || {}).termine_fest || []).filter((x) => x.info || !MAG_FEIERTAGE.some(([t, n]) => n === x.text && t.slice(0, 7) === `${MAG.jahr}-${String(MAG.monat).padStart(2, "0")}`)) // Feiertage stehen unten in der Ferien-/Feiertagsliste, mon = MAG_MONATE[MAG.monat - 1];
       const tagText = (x) => `${esc(fTagDp.format(new Date(x.tag + "T12:00:00Z")))}${x.zeit ? ", " + esc(x.zeit) : ""}`;
       const kal = (termine || []).filter((x) => !x.geburtstag), geb = (termine || []).filter((x) => x.geburtstag);
+      const zusatz = (x) => ((MAG_AUSGABEN[magNummer(MAG.jahr, MAG.monat)] || {}).termine_zusatz || []).find((z) => z.tag === x.tag && String(x.text || "").includes(z.titel))?.info; // KC-CLUB-MAGAZIN-TERMIN-ZUSATZ
       inhalt = (fest.length ? `<ul class="mag-termine">${fest.map((x) => `<li><b>${esc(x.sym)} ${esc(x.text)}</b> – ${esc(x.wann)}${x.info ? `<br><small>${esc(x.info)}</small>` : ""}</li>`).join("")}</ul>` : "")
         + (termine == null ? '<p class="hinweis">Die Termine aus dem Kalender konnten gerade nicht geladen werden.</p>'
-          : kal.length ? `${fest.length ? "<h4>Im Kalender</h4>" : ""}<ul class="mag-termine">${kal.slice(0, 14).map((x) => `<li><b>${tagText(x)}</b> ${x.sym} ${esc(x.text)}</li>`).join("")}</ul>`
+          : kal.length ? `${fest.length ? "<h4>Im Kalender</h4>" : ""}<ul class="mag-termine">${kal.slice(0, 14).map((x) => `<li><b>${tagText(x)}</b> ${x.sym} ${esc(x.text)}${zusatz(x) ? `<br><small>${esc(zusatz(x))}</small>` : ""}</li>`).join("")}</ul>`
           : fest.length ? "" : `<p class="mag-lead">Im ${mon} steht noch nichts im Kalender.</p>`)
         + (termine == null ? "" : `<h4>🎂 Geburtstage im ${mon}</h4>${geb.length ? `<ul class="mag-termine">${geb.map((x) => `<li><b>${tagText(x)}</b> ${esc(x.text)}</li>`).join("")}</ul><p class="hinweis">Herzlichen Glückwunsch von allen Clubmitgliedern!</p>`
           : `<p class="hinweis">Hier stehen alle, die ihren Geburtstag in der Club-App freigegeben haben.</p>`}`);
@@ -1132,7 +1179,8 @@ function magSeiten({ termine, rezept }) {
     const leer = r.id === "rezept" ? !rezept : !r.auto && !heft[r.id] && r.id !== "tipp" && r.id !== "hobby";
     if (leer && MAG.fertig) return;
     const sNr = seiten.length + 1;
-    seiten.push({ art: "html", register: r.t, titel: "", html: magRubrikSeite(r, inhalt, sNr), magRubrik: r.id, magSeitenNr: sNr, leer });
+    // KC-CLUB-MAGAZIN-PORTRAET-WER (Hansi 21.12.2026: „Wer kocht da eigentlich? … in dieser Ausgabe: Hansi“): Name aus dem Porträt der Ausgabe in der Unterzeile
+    seiten.push({ art: "html", register: r.t, titel: "", html: magRubrikSeite(r.id === "portraet" && heft.portraet?.name ? { ...r, u: `${r.u} In dieser Ausgabe: ${heft.portraet.name}` } : r, inhalt, sNr), magRubrik: r.id, magSeitenNr: sNr, leer });
   });
   const rubSeiten = seiten.slice(start), vorK = seiten.length;
   seiten[2] = { art: "html", register: "Inhalt", titel: "", html: magSeite(`<h2 class="mag-h">Inhalt</h2><ol class="mag-inhalt"><li><button type="button" onclick="blGehe(1)"><span class="mag-sym">✒️</span><span><b>Vorwort</b><small>Ein paar Zeilen vorweg</small></span><span class="mag-seitenzahl">2</span></button></li>${rubSeiten.map((x, i) => { const r = MAG_RUBRIKEN.find((y) => y.id === x.magRubrik); return `<li><button type="button" onclick="blGehe(${start + i})"><span class="mag-sym">${r.sym}</span><span><b>${esc(r.t)}</b><small>${esc(r.u)}</small></span><span class="mag-seitenzahl">${start + i + 1}</span></button></li>`; }).join("")}
@@ -1159,6 +1207,8 @@ function magSeiten({ termine, rezept }) {
       <dt>Erscheinungsweise</dt><dd>monatlich, nur für Mitglieder in der Club-App</dd>
       <dt>Fotos und Rezepte</dt><dd>von Mitgliedern, mit ihrer Zustimmung</dd>
       ${heft.roman && magRomanNachweis(heft.roman) ? `<dt>Fortsetzungsroman</dt><dd>„${esc(heft.roman.reihe.charAt(0) + heft.roman.reihe.slice(1).toLowerCase().replace(/ pass$/, " Pass"))}“${heft.roman.staffel ? " (" + esc(heft.roman.staffel) + ")" : ""} – ${esc(magRomanNachweis(heft.roman))}</dd>` : ""}</dl>`, vorK + 2) });
+  if (heft.rueckseite?.bild) seiten.push({ art: "html", register: "Rückseite", titel: "", magRueckseite: true, // KC-CLUB-MAGAZIN-RUECKSEITE
+    html: `<div class="mag-seite${MAG.fertig ? " mag-fertig" : ""} mag-rueckseite" style="padding:0;background:#fff;overflow:hidden"><img src="${esc(heft.rueckseite.bild)}" alt="${esc(heft.rueckseite.alt || "Rückseite")}" loading="lazy" style="width:100%;display:block"></div>` });
   return seiten;
 }
 
@@ -1173,7 +1223,7 @@ async function wmProspekt() {
     const r = await api("archiv_liste", {}, { still: true }), o = (r.ordner || []).find((x) => !x.besitzer && !x.geloescht_am && (x.kennung === "weihnachtsmarkt" || /^weihnachtsmarkt$/i.test(x.titel || "")));
     if (o) { const b = await api("archiv_blaettern", { ordner_id: o.id }, { still: true });
       ordnerSeiten = (b.seiten || []).filter((x) => /prospekt/i.test(x.register || "")).map((x) => ({ ...x, register: "Prospekt", art: /^image\//.test(x.mime || "") ? "bild" : /pdf/.test(x.mime || "") ? "pdf" : "datei" })); }
-  } catch {}
+  } catch (e) { stillFehler(e); }
   const I = typeof IMPRESSUM !== "undefined" ? IMPRESSUM : null;
   const platz = (t) => `<div class="mag-platz">✍️ <b>Platzhalter</b><br>${esc(t)}</div>`;
   const seite = (inhalt) => `<div class="mag-seite wm-seite"><div class="mag-kopf"><b>🎄 WEIHNACHTSMARKT ${jahr}</b><span>Köcheclub Werne</span></div><div class="mag-rumpf">${inhalt}</div></div>`;
@@ -1205,6 +1255,7 @@ function magMenue() {
   blattAuf("magMenueBlatt", `<h3 style="margin:0">📰 Club-Küche</h3><p class="hinweis" style="margin:2px 0 10px">Das Magazin des Köcheclubs – Ausgabe Nr. ${nr}${nurTest("magazin") ? " · 🔒 Entwurf, nur für dich" : ""}</p>
     <div class="knoepfe" style="flex-direction:column;align-items:stretch">
       <button class="knopf haupt" style="min-height:52px" onclick="fensterZu($('magMenueBlatt'));magStart()">📖 Ausgabe lesen</button>
+      <button class="knopf" style="min-height:48px" onclick="fensterZu($('magMenueBlatt'));magTeilen(${nr})">📤 Teilen</button>
       <button class="knopf" style="min-height:48px" onclick="fensterZu($('magMenueBlatt'));magArchiv()">📚 Alle Ausgaben</button>
       <button class="knopf" style="min-height:48px" onclick="fensterZu($('magMenueBlatt'));magHeft(${nr})">📖 Als Heft drucken (Broschüre)</button>
       <button class="knopf" style="min-height:48px" onclick="fensterZu($('magMenueBlatt'));magEinsenden()">✉️ Beitrag einsenden</button>
@@ -1227,7 +1278,8 @@ function magArchiv() {
     const stand = da ? "📰 erschienen" : gefuellt ? `🔒 Entwurf${heft.erscheint ? " · erscheint " + esc(fTagDp.format(new Date(heft.erscheint + "T12:00:00Z"))) : ""}` : "✍️ in Vorbereitung";
     return `<div class="karte mag-archiv-k" style="display:flex;flex-direction:column;gap:3px"><b>Nr. ${nr} · ${MAG_MONATE[m - 1]} ${j}</b><small>${stand}</small>${heft.schlagzeilen ? `<small>${esc(heft.schlagzeilen[0][1])}</small>` : ""}
       <div class="knoepfe" style="margin-top:6px"><button class="knopf klein haupt" onclick="fensterZu($('magArchivBlatt'));magStart(${j}, ${m})">📖 Lesen</button>
-        <button class="knopf klein" onclick="magDrucken(${nr})" title="Drucken, als PDF teilen, in der Club-App senden oder im Ordner ablegen">🖨️ Drucken / Teilen</button>
+        <button class="knopf klein" onclick="magTeilen(${nr})" title="Als fertiges A5-Heft (PDF) per E-Mail senden, teilen, speichern, in der Club-App senden, ablegen oder drucken">📤 Teilen</button>
+        <button class="knopf klein" onclick="magDrucken(${nr})" title="A4-Fassung: drucken, als PDF speichern, in der Club-App senden oder im Ordner ablegen">🖨️ A4 drucken</button>
         <button class="knopf klein" onclick="fensterZu($('magArchivBlatt'));magHeft(${nr})" title="Als A5-Heft zum Falten und Klammern">📖 Als Heft</button>
         ${adm ? `<button class="knopf klein" onclick="magStartnachricht(${nr})" title="Allen Mitgliedern als Startnachricht ankündigen">📣 Startnachricht</button>` : ""}</div></div>`;
   };
@@ -1245,7 +1297,8 @@ async function magDrucken(nr) {
 function magDruck(p) { // DRUCKARTEN.magazin.bauen – alle Seiten außer Titelblatt und Inhaltsverzeichnis, je Rubrik eine neue Seite, ohne Knöpfe
   [MAG.jahr, MAG.monat] = magJahrMonat(p.nr);
   const stil = [...document.styleSheets].flatMap((sh) => { try { return [...sh.cssRules].map((r) => r.cssText); } catch { return []; } }).filter((t) => /\.mag-/.test(t) && !/^@media/.test(t)).join("\n");
-  const seiten = magSeiten({ termine: p.termine, rezept: p.rezept }).filter((x) => x.register !== "Titel" && x.register !== "Inhalt" && !x.leer)
+  MAGK.leer = true; let roh; try { roh = magSeiten({ termine: p.termine, rezept: p.rezept }); } finally { MAGK.leer = false; } // KC-CLUB-MAGAZIN-RAETSEL-LEER
+  const seiten = roh.filter((x) => x.register !== "Titel" && x.register !== "Inhalt" && !x.leer)
     .map((x, i) => `<section class="mag-druckseite"${i ? ' style="break-before:page;page-break-before:always"' : ""}>${x.html.replace(/<button[\s\S]*?<\/button>/g, "").replace(/<div class="mag-entwurf">[\s\S]*?<\/div>/g, "")}</section>`).join("");
   return { titel: `Club-Küche Nr. ${p.nr} · ${MAG_MONATE[MAG.monat - 1]} ${MAG.jahr}`, unter: "Das Magazin des Köcheclubs Werne", fuss: "Club-Küche",
     html: `<style>${stil} #druck .mag-seite{min-height:0} #druck .mag-platz, #druck .mag-offen, #druck .mag-leer{display:none}</style>${seiten}` };
@@ -1271,15 +1324,16 @@ function magHeft(nr) {
     <div class="knoepfe" id="magHeftKnoepfe" style="flex-direction:column;align-items:stretch"><button class="knopf haupt" style="min-height:52px" onclick="magHeftBauen(${nr})">📖 Heft erstellen</button></div>
     <details style="margin-top:10px"><summary><b>So wird es ein Heft</b></summary><ul style="margin:6px 0 0;padding-left:1.2em;line-height:1.5">
       <li><b>Copyshop:</b> „Heft A5“ mitnehmen und „A5-Broschüre mit Rückendrahtheftung“ sagen.</li>
-      <li><b>Selbst drucken:</b> „Druckbögen A4 quer“ <b>beidseitig</b> drucken, Wenden <b>an der kurzen Kante</b>. Blätter in der Reihenfolge lassen, alle zusammen in der Mitte falten, zwei Klammern in den Falz – genau auf die beiden Markierungen „Klammer“ außen auf dem Umschlag (Heftgerät mit langem Arm oder Klammern von außen durchstecken und innen umbiegen).</li>
+      <li><b>Selbst drucken:</b> „Druckbögen A4 quer“ <b>beidseitig</b> drucken, Wenden <b>an der kurzen Kante</b>. Blätter in der Reihenfolge lassen, alle zusammen in der Mitte falten, zwei Klammern in den Falz – genau auf die beiden hellgrauen Klammermarken außen auf dem Umschlag (Heftgerät mit langem Arm oder Klammern von außen durchstecken und innen umbiegen).</li>
       <li><b>Am PC:</b> nach dem Erstellen „🖨️ PDF anzeigen und drucken“ (dort oben rechts das Drucker-Symbol) – oder die PDF im neuen Tab öffnen bzw. speichern und von dort drucken. <b>Am Handy:</b> im Teilen-Menü „Drucken“ wählen oder die Datei an den PC schicken.</li>
+      <li><b>Umschlag auf festem Papier:</b> erst „📘 Nur Umschlag“ auf festes Papier (z. B. 200 g) drucken – dickes Papier oft über den Einzelblatteinzug, dann erst Vorderseite, Stapel an der kurzen Kante wenden, Rückseite. Danach „📄 Nur Innenteil“ auf normales Papier (80 g), bei mehreren Exemplaren „Sortieren“ an. Jeden Innenteil-Stapel in einen Umschlag legen, Umschlag vor dem Falten mit Lineal und stumpfem Messerrücken vorrillen.</li>
       <li>Seitenzahl ist immer durch 4 teilbar – freie Seiten werden „Notizen & eigene Rezepte“.</li></ul></details>
     <div class="knoepfe"><button class="knopf" onclick="fensterZu($('magHeftBlatt'))">Schließen</button></div>`);
 }
-const magHeftStand = (t) => { const el = $("magHeftStand"); if (el) el.textContent = t; };
+const magHeftStand = (t) => { for (const id of ["magHeftStand", "magTeilenStand"]) { const el = $(id); if (el) el.textContent = t; } }; // KC-CLUB-MAGAZIN-TEILEN: auch im Teilen-Fenster
 async function magDatenUrl(src) { const b = await (await fetch(src, { signal: zeitSignal(20000) })).blob(); return await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }
 async function magHeftBild(html, css, ohneHintergrund) { // eine A5-Seite (CSS-Pixel MAGH.b × MAGH.h) → Canvas in Druckauflösung
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${MAGH.W}" height="${MAGH.H}" viewBox="0 0 ${MAGH.b} ${MAGH.h}"><foreignObject x="0" y="0" width="${MAGH.b}" height="${MAGH.h}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${MAGH.b}px;height:${MAGH.h}px;overflow:hidden;background:${ohneHintergrund ? "transparent" : "#fff"}"><style>${magXml(css)}</style>${html}</div></foreignObject></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${MAGH.W}" height="${MAGH.H}" viewBox="0 0 ${MAGH.b} ${MAGH.h}"><foreignObject x="0" y="0" width="${MAGH.b}" height="${MAGH.h}"><div xmlns="http://www.w3.org/1999/xhtml" lang="de" style="position:relative;width:${MAGH.b}px;height:${MAGH.h}px;overflow:hidden;background:${ohneHintergrund ? "transparent" : "#fff"}"><style>${magXml(css)}</style>${html}</div></foreignObject></svg>`;
   const bild = await new Promise((ok, fehler) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => fehler(new Error("Eine Heftseite konnte nicht gezeichnet werden.")); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
   const c = document.createElement("canvas"); c.width = MAGH.W; c.height = MAGH.H; const g = c.getContext("2d");
   g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bild, 0, 0, c.width, c.height); return c;
@@ -1295,23 +1349,49 @@ function magHeftRahmen(c, nr, seite, mon) { // Kopfzeile und Seitenzahl außen (
   g.fillStyle = "#9a8a7f"; g.font = "italic 8px Georgia, 'Times New Roman', serif"; g.textAlign = "center"; g.fillText("Köcheclub Werne", MAGH.b / 2, MAGH.h - 22);
   g.restore();
 }
-function magHeftUmbruch(atome, a, ende) { // Seitenende ab a: höchstens eine Seite, nie in einem Atom, Überschrift nicht allein unten
+// KC-CLUB-HEFT-THEMEN (Wunsch Hansi 21.12.2026 „Neues Thema muss auf der Folgeseite beginnen, wenn nur wenig Platz ist. Nicht Überschrift und 2 Sätze
+// auf eine Seite … Nur ab 1/2 Seite Platz auf der gleichen Seite anzeigen … wie ein Profimagazin“): Satzregeln wie in einer Zeitschrift –
+// 1. Ein Thema (Rubrik oder Artikel mit Schlagzeile) beginnt nur dann auf der laufenden Seite, wenn es ganz darauf passt oder mindestens eine halbe Seite frei ist.
+// 2. Unter einer Zwischenüberschrift stehen unten auf der Seite mindestens drei Zeilen – sonst wandert die Überschrift mit auf die nächste Seite.
+// 3. Ein Thema endet nicht mit ein, zwei Zeilen allein oben auf der nächsten Seite: Steht nur ein kleiner Rest über (bis 7 % der Seite), wird die Seite
+//    minimal enger gesetzt („Einpassen“, Schrift höchstens 7 % kleiner) – sonst geht ein Absatz mehr mit hinüber, wenn oben genug vom Thema stehen bleibt.
+const MAGH_REGEL = { themaFrei: 0.5, nachTitel: 54, rest: 90, einpassen: 1.07 };
+// Wie viel Text steht zwischen y1 und y2? Nur Zeilen zählen, keine Abstände (Fund Hansi 21.12.2026, S. 21: Kapitelüberschrift + eine Zeile, das Bild darunter
+// rutschte weiter – der Abstand vor dem Bild zählte als „Text“). Verschachtelte Atome (Absatz im Kasten) zählen einmal.
+function magHeftText(atome, y1, y2) {
+  const st = atome.filter((x) => !x.titel && x.u - x.o > 2 && x.o >= y1 - 0.5 && x.u <= y2 + 0.5).sort((p, q) => p.o - q.o);
+  let summe = 0, bis = y1; for (const x of st) { const o = Math.max(x.o, bis); if (x.u > o) { summe += x.u - o; bis = x.u; } } return summe;
+}
+function magHeftUmbruch(atome, a, ende, themen = []) { // Seitenende ab a: höchstens eine Seite (eingepasst etwas mehr), nie in einem Atom, Satzregeln oben
   const max = a + MAGH.ch; if (ende <= max) return ende;
+  const sauber = (y) => !atome.some((x) => x.o < y - 0.5 && x.u > y + 0.5), weit = a + MAGH.ch * MAGH_REGEL.einpassen;
+  if (ende <= weit) return ende; // Rest bis zur nächsten neuen Seite passt eingepasst noch drauf
   let y = max;
   for (let i = 0; i < 400; i++) { const s = atome.find((x) => x.o < y - 0.5 && x.u > y + 0.5); if (!s) break; y = s.o; }
   if (y <= a + MAGH.ch * 0.25) return max; // ein Block höher als eine Seite – dann eben hart schneiden
-  for (let i = 0; i < 6; i++) { // Überschrift + Unterzeile + Zwischentitel nicht allein unten stehen lassen – auch mehrere hintereinander
-    const letzte = atome.filter((x) => x.u <= y + 0.5 && x.o >= a && x.u - x.o > 2).sort((p, q) => q.u - p.u)[0];
-    if (!letzte?.titel || letzte.o <= a + MAGH.ch * 0.3) break; y = letzte.o;
+  const th0 = themen.find((t) => t.o < max - 0.5 && t.u > max + 0.5);
+  if (th0 && th0.u <= weit && th0.o > a + 0.5 && sauber(th0.u)) return th0.u; // Regel 3: Thema eingepasst zu Ende (begann auf dieser Seite)
+  if (th0 && th0.u <= weit && th0.o <= a + 0.5 && sauber(th0.u)) return th0.u; // … oder läuft von vorn herüber
+  const neu = themen.find((t) => t.o > a + MAGH.ch * MAGH_REGEL.themaFrei + 0.5 && t.o < y - 0.5 && t.u > y + 0.5);
+  if (neu) return neu.o; // Regel 1: neues Thema auf die nächste Seite
+  const titelRegel = () => { for (let i = 0; i < 6; i++) { // Regel 2 – auch mehrere Überschriften hintereinander
+    const t = atome.filter((x) => x.titel && x.o >= a && x.u <= y + 0.5).sort((p, q) => q.u - p.u)[0];
+    if (!t || t.o <= a + 1) break; const text = magHeftText(atome, t.u, y);
+    if (text >= MAGH_REGEL.nachTitel || (text > 0 && t.o <= a + MAGH.ch * 0.3)) break; y = t.o; } }; // gar nichts darunter → Überschrift immer mit
+  titelRegel();
+  const th = themen.find((t) => t.o < y - 0.5 && t.u > y + 0.5);
+  if (th && th.u - y < MAGH_REGEL.rest) { // Regel 3: kein kurzer Rest allein – einen Absatz mehr mitnehmen, wenn oben genug vom Thema bleibt
+    const v = atome.filter((x) => x.u <= y + 0.5 && x.o < y - 2 && x.o > a + MAGH.ch * 0.5 && x.o - th.o > MAGH.ch * 0.3 && sauber(x.o)).sort((p, q) => q.o - p.o)[0];
+    if (v) { y = v.o; titelRegel(); }
   }
   return y;
 }
-async function magHeftSeiten(nr) {
+async function magHeftSeiten(nr, daten = null) { // daten: schon geholte magDaten() (KC-CLUB-MAGAZIN-TEILEN) – sonst selbst holen
   const [j, m] = magJahrMonat(nr); [MAG.jahr, MAG.monat] = [j, m]; const mon = `${MAG_MONATE[m - 1]} ${j}`;
   magHeftStand("Inhalte werden zusammengestellt …");
-  const alle = magSeiten(await magDaten());
+  const alle = magSeiten(daten || await magDaten());
   const nurPlatz = (x) => { if (x.leer) return true; const t = document.createElement("div"); t.innerHTML = x.html; t.querySelectorAll(".mag-platz, .mag-kopf, .mag-fuss, .mag-h, .mag-unterzeile").forEach((e) => e.remove()); return !t.textContent.trim() && !t.querySelector("img, .mag-roman-bild, .mag-kw"); };
-  const titel = alle.find((x) => x.register === "Titel"), fluss = alle.filter((x) => x.register !== "Titel" && (x.register === "Inhalt" || !nurPlatz(x)));
+  const titel = alle.find((x) => x.register === "Titel"), fluss = alle.filter((x) => x.register !== "Titel" && !x.magRueckseite && (x.register === "Inhalt" || !nurPlatz(x)));
   const NEU = new Set(["Vorwort", "Inhalt", "Fortsetzungsroman", "Rätsel-Ecke"]);
   const symVon = (r) => ({ Vorwort: "✒️", Vorschau: "🔭", Impressum: "§" })[r] || MAG_RUBRIKEN.find((x) => x.t === r)?.sym || "•";
   const inhaltHtml = (zahlen) => `<h2 class="mag-h">Inhalt</h2><ol class="mag-inhalt mag-heft-inhalt">${fluss.filter((x) => x.register !== "Inhalt").map((x) => `<li><span class="mag-sym">${symVon(x.register)}</span><span><b>${esc(x.register === "Vorschau" ? "Im nächsten Heft" : x.register)}</b></span><span class="mag-seitenzahl">${zahlen?.[x.register] ?? "00"}</span></li>`).join("")}</ol>`;
@@ -1327,19 +1407,23 @@ async function magHeftSeiten(nr) {
     try { if (img.dataset.anlage && !img.getAttribute("src")) await bildLaden(img); img.src = await magDatenUrl(img.src); img.removeAttribute("loading"); img.removeAttribute("data-anlage"); img.classList.remove("oa-bild"); }
     catch { (img.closest("figure") || img).remove(); }
   }
-  let ruecken = ""; try { ruecken = await magDatenUrl("kc-kochmuetze-weinrot.webp"); } catch {}
+  let ruecken = ""; try { ruecken = await magDatenUrl("kc-kochmuetze-weinrot.webp"); } catch (e) { stillFehler(e); }
+  let anzeige = ""; const rs = (MAG_AUSGABEN[nr] || {}).rueckseite; // KC-CLUB-MAGAZIN-RUECKSEITE: Anzeige der Ausgabe statt der Logo-Rückseite (fehlt das Bild: Logo wie bisher)
+  if (rs?.bild) try { anzeige = await magDatenUrl(rs.bild); } catch (e) { stillFehler(e); }
   const stil = [...document.styleSheets].flatMap((sh) => { try { return [...sh.cssRules].map((r) => r.cssText); } catch { return []; } }).filter((t) => /\.mag-/.test(t) && !/^@media/.test(t)).join("\n");
   const css = `${stil}
     .heft { width: ${MAGH.cb}px; font: 12.5px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2b1a1c; }
     .hs { display: flow-root; padding: 0 0 18px; } .hs .mag-seite { min-height: 0; display: block; } .hs .mag-rumpf { padding: 0; }
     .hs .mag-h { font-size: 21px; margin-top: 0; } .hs .mag-unterzeile { font-size: 11.5px; margin-bottom: 8px; } .hs .mag-lead { font-size: 13px; }
     .hs .mag-roman-reihe { font-size: 25px; } .hs .mag-roman-text { font-size: 12.5px; line-height: 1.5; text-align: justify; hyphens: auto; } .hs .mag-roman-bild { max-width: 100%; }
-    .hs .mag-spalten { columns: 2; column-gap: 16px; } .hs .mag-fb-bilder { grid-template-columns: 1fr; justify-items: center; gap: 8px; } .hs .mag-fb-bild { width: 74%; } .hs .mag-kw-gitter { max-width: 100%; }
+    .hs .mag-spalten { columns: 2; column-gap: 16px; } .hs .mag-spalten.heft-einspaltig { columns: 1; } .hs .mag-fb-bilder { grid-template-columns: 1fr; justify-items: center; gap: 8px; } .hs .mag-fb-bild { width: 74%; } .hs .mag-kw-gitter { max-width: 100%; }
     .hs .mag-kw-fragen { grid-template-columns: 1fr 1fr; font-size: 11px; } .hs .mag-kw-fragen ol { font-size: 11px; line-height: 1.35; }
     .hs .mag-fb-liste { columns: 2; font-size: 11px; } .hs .mag-foto { max-height: 200px; } .hs .mag-bon { transform: none; }
     .hs .mag-nur-druck { display: inline !important; } .hs .mag-platz, .hs .mag-nur-bildschirm, .hs .mag-roman-bild.fehlt { display: none !important; }
     .hs-titel .mag-titel { width: ${MAGH.b}px; height: ${MAGH.h}px; box-sizing: border-box; border-radius: 0; padding: 26px 24px; }
-    .mag-heft-inhalt li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dotted #c9b8a6; }
+    .hs-titel .mag-titel::before { inset: 14px; border-width: 1.5px; } .hs-titel .mag-titel::after { inset: 19px; border-width: .6px; } .hs-titel .mag-titel { padding: 32px 30px; } /* 4.108.0 KC-CLUB-HEFT-TITELRAHMEN: Doppelrahmen wie auf der Rückseite (14/19 px), weiter weg vom Druckrand */
+    .hs-titel .mag-titelfoto small { display: none; } /* Platzhalter-Hinweis nur in der App, nie auf Papier */
+    .mag-heft-inhalt li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 1px 0; border-bottom: 1px dotted #c9b8a6; }
     .notiz h2 { font: 700 17px Georgia, "Times New Roman", serif; color: #741521; margin: 0 0 6px; } .notiz-zeile { height: 27px; border-bottom: 0.6px solid #c9b8a6; }
     .rueck { position: relative; width: ${MAGH.b}px; height: ${MAGH.h}px; display: grid; place-items: center; text-align: center; background: #fff; color: #741521; font-family: Georgia, "Times New Roman", serif; }
     .rueck::before { content: ""; position: absolute; inset: 14px; border: 1.5px solid #c9a44c; } .rueck::after { content: ""; position: absolute; inset: 19px; border: .6px solid #c9a44c; }`;
@@ -1350,15 +1434,26 @@ async function magHeftSeiten(nr) {
   try {
     await new Promise((ok) => { ifr.onload = ok; ifr.srcdoc = `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff} ${css}</style></head><body><div class="heft">${box.innerHTML}</div></body></html>`; });
     const doc = ifr.contentDocument, heft = doc.querySelector(".heft");
-    await Promise.all([...doc.images].map((i) => i.decode?.().catch(() => {})));
+    await Promise.all([...doc.images].map((i) => i.decode?.().catch(stillFehler)));
     const titelEl = heft.querySelector(".hs-titel"); titelEl.remove(); // das Titelblatt ist eine eigene, randlose Seite
+    // KC-CLUB-HEFT-SPALTEN (Fund Hansi 21.12.2026 „Überschrift der Nachlese, dann ganz viel Platz, erst auf der nächsten Seite geht es weiter“): ein langer
+    // Zweispalter lässt sich nicht sauber auf zwei Seiten verteilen – als ganzer Block rutschte er auf die nächste Seite (leere halbe Seite), war er höher
+    // als eine Seite, wurde er quer durch beide Spalten geschnitten (Lesereihenfolge falsch, Zeilen am Schnitt verloren). Darum im Heft: Zweispalter, die
+    // höher als ein Drittel Seite sind, laufen einspaltig – dann bricht die Seite sauber zwischen Absätzen. Kurze Zweispalter bleiben zweispaltig.
+    heft.querySelectorAll(".mag-spalten").forEach((e) => { if (e.getBoundingClientRect().height > MAGH.ch / 3) e.classList.add("heft-einspaltig"); });
     const oben0 = heft.getBoundingClientRect().top, pos = (e) => { const r = e.getBoundingClientRect(); return { o: r.top - oben0, u: r.bottom - oben0 }; };
     const sek = [...heft.querySelectorAll(":scope > .hs")].map((e) => ({ e, reg: e.dataset.reg, neu: e.classList.contains("neu"), ...pos(e) }));
-    const atome = [...heft.querySelectorAll(MAGH_ATOM)].map((e) => ({ ...pos(e), titel: e.matches(MAGH_TITEL) })).filter((x) => x.u - x.o > 1 && x.u - x.o < MAGH.ch * 0.92);
-    sek.forEach((s) => { if (s.reg) atome.push({ o: s.o, u: s.o + 1, titel: false }); }); // Rubrikanfang ist ein guter Umbruchpunkt
+    const atome = [...heft.querySelectorAll(MAGH_ATOM)].filter((e) => !e.classList.contains("heft-einspaltig")).map((e) => ({ ...pos(e), titel: e.matches(MAGH_TITEL) })).filter((x) => x.u - x.o > 1 && x.u - x.o < MAGH.ch * 0.92);
+    // Themen (KC-CLUB-HEFT-THEMEN): jede Rubrik, darin jeder Artikel mit Schlagzeile (samt kleiner Marke darüber) – bis zum nächsten Thema bzw. Rubrikende
+    const themen = [];
+    sek.forEach((s) => { if (!s.reg) return; const starts = [s.o];
+      [...s.e.querySelectorAll("h3.mag-schlag, .mag-artikel, .mag-kasten, .mag-mitmachen")].filter((el) => !el.matches(".mag-kasten") || el.querySelector("h3")).forEach((el) => { /* Kasten nur mit Schlagzeile (ohne :has – ältere iPhones) */ const v = el.previousElementSibling, o = pos(v?.matches(".mag-marke-klein") ? v : el).o;
+        if (o - s.o > 90 && magHeftText(atome, s.o, o) >= 20 && !starts.some((q) => Math.abs(q - o) < 30)) starts.push(o); }); // nur Überschriften davor → gehört zum Rubrikanfang
+      starts.sort((p, q) => p - q).forEach((o, i) => themen.push({ o, u: i + 1 < starts.length ? starts[i + 1] : s.u - 18 })); });
+    themen.forEach((t) => atome.push({ o: t.o, u: t.o + 1, titel: false })); // Rubrik- und Themenanfang sind gute Umbruchpunkte
     const ende = sek[sek.length - 1].u, grenzen = [...sek.filter((s, i) => i && s.neu).map((s) => s.o), ende];
     const seiten = []; let a = 0;
-    for (const b of grenzen) { while (b - a > 4) { const z = magHeftUmbruch(atome, a, b); seiten.push([a, z]); const weiter = atome.filter((x) => x.o >= z - 0.5).sort((p, q) => p.o - q.o)[0]; a = Math.min(b, Math.max(z, weiter && weiter.o < b ? weiter.o : z)); } a = b; }
+    for (const b of grenzen) { while (b - a > 4) { const z = magHeftUmbruch(atome, a, b, themen); seiten.push([a, z]); const weiter = atome.filter((x) => x.o >= z - 0.5).sort((p, q) => p.o - q.o)[0]; a = Math.min(b, Math.max(z, weiter && weiter.o < b ? weiter.o : z)); } a = b; }
     // Seitenzahlen fürs Inhaltsverzeichnis (Seite 1 = Titel)
     const zahlen = {}; sek.forEach((s) => { const i = seiten.findIndex(([y1, y2]) => s.o < y2 - 0.5); if (s.reg && s.reg !== "Inhalt") zahlen[s.reg] = i + 2; });
     const inh = sek.find((s) => s.reg === "Inhalt"); if (inh) inh.e.innerHTML = inhaltHtml(zahlen);
@@ -1368,11 +1463,13 @@ async function magHeftSeiten(nr) {
     for (let i = 0; i < seiten.length; i++) {
       const [y1, y2] = seiten[i], teile = sek.filter((s) => s.u > y1 + 0.5 && s.o < y2 - 0.5);
       magHeftStand(`Seite ${i + 2} von ${gesamt} wird gezeichnet …`);
-      const html = `<div class="heft" style="position:absolute;left:${MAGH.seite}px;top:${MAGH.oben}px;height:${(y2 - y1).toFixed(1)}px;overflow:hidden">${teile.map((s) => `<div style="position:absolute;left:0;top:${(s.o - y1).toFixed(1)}px;width:${MAGH.cb}px">${xml.serializeToString(s.e)}</div>`).join("")}</div>`;
+      const f = Math.min(1, MAGH.ch / (y2 - y1)), eng = f < 0.999 ? `;transform:scale(${f.toFixed(4)});transform-origin:top center` : ""; // eingepasste Seite
+      const html = `<div class="heft" style="position:absolute;left:${MAGH.seite}px;top:${MAGH.oben}px;height:${(y2 - y1).toFixed(1)}px;overflow:hidden${eng}">${teile.map((s) => `<div style="position:absolute;left:0;top:${(s.o - y1).toFixed(1)}px;width:${MAGH.cb}px">${xml.serializeToString(s.e)}</div>`).join("")}</div>`;
       const c = await magHeftBild(html, css); magHeftRahmen(c, nr, i + 2, mon); bilder.push(c);
     }
     for (let i = 0; i < notizen; i++) { const c = await magHeftBild(`<div class="heft" style="position:absolute;left:${MAGH.seite}px;top:${MAGH.oben}px"><section class="hs notiz"><h2>Notizen &amp; eigene Rezepte</h2>${'<div class="notiz-zeile"></div>'.repeat(Math.floor((MAGH.ch - 40) / 27))}</section></div>`, css); magHeftRahmen(c, nr, bilder.length + 1, mon); bilder.push(c); }
-    bilder.push(await magHeftBild(`<div class="rueck"><div><div style="font:800 30px Georgia,serif;letter-spacing:.08em">CLUB-KÜCHE</div><div style="font-style:italic;color:#5a4a40;margin:4px 0 26px">Das Magazin des Köcheclubs Werne</div>${ruecken ? `<img src="${ruecken}" alt="" style="width:110px"/>` : ""}<div style="font:italic 600 15px Georgia,serif;color:#9a7a2e;margin-top:6px">since 1991</div><div style="width:120px;height:1.5px;background:#c9a44c;margin:20px auto 0"></div><div style="margin-top:14px;font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a7a2e">Nr. ${nr} · ${esc(mon)}</div><div style="margin-top:6px;font:11px system-ui,sans-serif;color:#5a4a40">Nur für Mitglieder · auch in der Club-App</div></div></div>`, css));
+    if (anzeige) bilder.push(await magHeftBild(`<img src="${anzeige}" alt="" style="display:block;width:${MAGH.b}px;height:${MAGH.h}px;object-fit:cover"/>`, css));
+    else bilder.push(await magHeftBild(`<div class="rueck"><div><div style="font:800 30px Georgia,serif;letter-spacing:.08em">CLUB-KÜCHE</div><div style="font-style:italic;color:#5a4a40;margin:4px 0 26px">Das Magazin des Köcheclubs Werne</div>${ruecken ? `<img src="${ruecken}" alt="" style="width:110px"/>` : ""}<div style="font:italic 600 15px Georgia,serif;color:#9a7a2e;margin-top:6px">since 1991</div><div style="width:120px;height:1.5px;background:#c9a44c;margin:20px auto 0"></div><div style="margin-top:14px;font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a7a2e">Nr. ${nr} · ${esc(mon)}</div><div style="margin-top:6px;font:11px system-ui,sans-serif;color:#5a4a40">Nur für Mitglieder · auch in der Club-App</div></div></div>`, css));
     return bilder;
   } finally { ifr.remove(); }
 }
@@ -1391,16 +1488,16 @@ function magHeftBoegen(seiten) { // A5-Seiten → A4-quer-Bögen in Heftreihenfo
 // KC-CLUB-HEFT-KLAMMERMARKEN (Wunsch Hansi 17.12.2026: „auf den Umschlag von hinten jeweils oben und unten genau in der Mitte die Position, wo die Heftklammern
 // eingedrückt werden müssen, damit alle an der gleichen Position sind“): nur auf den Druckbögen A4 quer (selbst drucken), nicht im A5-Heft für den Copyshop.
 // Auf dem Falz: kurze Falzmarken an Ober- und Unterkante, dazu zwei Klammermarken (12 mm lang wie eine Büroklammer 24/6, mit Endstrichen) bei ¼ und ¾ der Höhe
-// = 52,5 mm von oben bzw. unten – symmetrisch, so sitzen die Klammern in jedem Heft an derselben Stelle. Beschriftung klein auf der Rückseite (links vom Falz).
-const MAGH_KLAMMER = { lang: 12, quer: 4, falz: 6, schrift: 2.6, text: 6.5 }; // mm – Endstriche ±2 mm und Text ab 6,5 mm bleiben frei vom Goldrahmen (3,7–5 mm vom Falz)
+// = 52,5 mm von oben bzw. unten – symmetrisch, so sitzen die Klammern in jedem Heft an derselben Stelle.
+// 4.108.0 (KC-CLUB-HEFT-KLAMMER-DEZENT, Hansi: „Mache hinten die beiden Wörter Klammer weg. Und die angedeutete Klammer in leichtem Grau“): ohne Beschriftung, hellgrau.
+const MAGH_KLAMMER = { lang: 12, quer: 4, falz: 6, farbe: "#bdb5af" }; // mm – Endstriche ±2 mm bleiben frei vom Goldrahmen (3,7–5 mm vom Falz)
 function magHeftKlammerMarken(g, x, H) {
   const mm = H / 210, k = MAGH_KLAMMER; g.save(); g.lineCap = "round";
   g.strokeStyle = "#9a8a7f"; g.lineWidth = 0.25 * mm; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, k.falz * mm); g.moveTo(x, H - k.falz * mm); g.lineTo(x, H); g.stroke();
-  g.strokeStyle = "#741521"; g.fillStyle = "#741521"; g.lineWidth = 0.35 * mm; g.font = `${k.schrift * mm}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`; g.textAlign = "right"; g.textBaseline = "middle";
+  g.strokeStyle = k.farbe; g.lineWidth = 0.3 * mm;
   for (const y of [H / 4, H * 3 / 4]) {
     const a = y - k.lang / 2 * mm, b = y + k.lang / 2 * mm;
     g.beginPath(); g.moveTo(x, a); g.lineTo(x, b); g.moveTo(x - k.quer / 2 * mm, a); g.lineTo(x + k.quer / 2 * mm, a); g.moveTo(x - k.quer / 2 * mm, b); g.lineTo(x + k.quer / 2 * mm, b); g.stroke();
-    g.fillText("Klammer", x - k.text * mm, y);
   }
   g.restore();
 }
@@ -1410,14 +1507,20 @@ async function magHeftBauen(nr) {
     const seiten = await magHeftSeiten(nr); MAGH.cache = { nr, seiten };
     magHeftStand(`✅ Fertig: ${seiten.length} Seiten A5 = ${seiten.length / 4} Blätter A4. Jetzt auswählen:`);
     if (kn) kn.innerHTML = `<button class="knopf haupt" style="min-height:52px" onclick="magHeftPdf(${nr}, 'a5')">📄 Heft A5 – für den Copyshop</button>
-      <button class="knopf" style="min-height:52px" onclick="magHeftPdf(${nr}, 'boegen')">🖨️ Druckbögen A4 quer – selbst drucken</button>`;
+      <button class="knopf" style="min-height:52px" onclick="magHeftPdf(${nr}, 'boegen')">🖨️ Druckbögen A4 quer – selbst drucken</button>
+      <div style="display:flex;gap:8px"><button class="knopf" style="min-height:52px;flex:1" onclick="magHeftPdf(${nr}, 'umschlag')">📘 Nur Umschlag</button>
+      <button class="knopf" style="min-height:52px;flex:1" onclick="magHeftPdf(${nr}, 'innen')">📄 Nur Innenteil</button></div>
+      <p class="hinweis" style="margin:2px 0 0">Umschlag und Innenteil getrennt – z. B. Umschlag auf festes Papier (200 g), Innenteil auf normales (80 g).</p>`;
   } catch (e) { magHeftStand(""); if (kn) kn.innerHTML = `<button class="knopf haupt" onclick="magHeftBauen(${nr})">📖 Nochmal versuchen</button>`; meldeFehler(e); }
 }
 async function magHeftPdf(nr, art) { // frischer Tipp → Teilen klappt (sonst Download)
   const seiten = MAGH.cache?.nr === nr ? MAGH.cache.seiten : null; if (!seiten) return magHeftBauen(nr);
-  const boegen = art === "boegen" ? magHeftBoegen(seiten) : null;
+  // KC-CLUB-HEFT-UMSCHLAG-GETRENNT (Wunsch Hansi 21.12.2026 „Bau einen Knopf nur Umschlag drucken und nur Innenteil drucken“): Umschlag = äußerster Bogen
+  // (Titel, Seite 2, vorletzte Seite, Rückseite), Innenteil = alle anderen Bögen – so kann der Umschlag auf festes Papier und der Innenteil auf normales.
+  const alle = art === "a5" ? null : magHeftBoegen(seiten), boegen = !alle ? null : art === "umschlag" ? alle.slice(0, 2) : art === "innen" ? alle.slice(2) : alle;
   const blob = boegen ? pdfAusCanvas(boegen[0], true, boegen) : pdfAusCanvas(seiten[0], false, seiten, [419.53, 595.28]);
-  const name = `Club-Kueche_Nr${nr}_${boegen ? "Druckboegen_A4_quer" : "Heft_A5"}.pdf`, datei = new File([blob], name, { type: "application/pdf" });
+  const teil = { umschlag: "Druckboegen_Umschlag", innen: "Druckboegen_Innenteil" }[art] || (boegen ? "Druckboegen_A4_quer" : "Heft_A5");
+  const name = `Club-Kueche_Nr${nr}_${teil}.pdf`, datei = new File([blob], name, { type: "application/pdf" });
   // KC-CLUB-HEFT-PC-DRUCK-2 (Fund Hansi 12.11.2026 „der Ausdruck klappt nicht, es ist nur eine Seite rausgekommen am PC“): der vorab geöffnete Tab zeigte
   // „⏳ Die PDF wird erstellt …“ und lud die PDF erst danach – kam die nicht an (Browser/Erweiterung) oder wurde vorher gedruckt, kam genau diese eine Seite heraus.
   // Jetzt am PC: kein Tab vorab, sondern drei Knöpfe im Heft-Fenster, erst wenn die fertige PDF da ist – Drucken (PDF im unsichtbaren Rahmen, Druckfenster
@@ -1434,8 +1537,11 @@ const MAGHP = { url: null, datei: null };
 function magHeftPcAktionen(nr, art, datei, nSeiten, nBoegen) {
   if (MAGHP.url) URL.revokeObjectURL(MAGHP.url);
   MAGHP.datei = datei; MAGHP.url = URL.createObjectURL(datei);
-  const bo = art === "boegen", kn = $("magHeftKnoepfe"); if (!kn) return magHeftSpeichern(datei);
-  kn.innerHTML = `<p class="hinweis" style="margin:0 0 6px">✅ ${bo ? `Druckbögen fertig: ${nBoegen} Druckseiten A4 quer = ${nBoegen / 2} Blätter beidseitig (${nSeiten} Heftseiten)` : `Heft A5 fertig: ${nSeiten} Seiten`}.
+  const bo = art !== "a5", kn = $("magHeftKnoepfe"); if (!kn) return magHeftSpeichern(datei);
+  const was = art === "umschlag" ? `Umschlag fertig: 1 Blatt pro Heft (2 Druckseiten A4 quer) – z. B. auf festes Papier (200 g)`
+    : art === "innen" ? `Innenteil fertig: ${nBoegen / 2} Blätter pro Heft (${nBoegen} Druckseiten A4 quer) – bei mehreren Exemplaren <b>„Sortieren“</b> einschalten`
+    : bo ? `Druckbögen fertig: ${nBoegen} Druckseiten A4 quer = ${nBoegen / 2} Blätter beidseitig (${nSeiten} Heftseiten)` : `Heft A5 fertig: ${nSeiten} Seiten`;
+  kn.innerHTML = `<p class="hinweis" style="margin:0 0 6px">✅ ${was}.
       Im Druckfenster: <b>Seiten: Alle</b>${bo ? ", <b>beidseitig</b>, Wenden an der <b>kurzen Kante</b>, Format <b>A4 quer</b>, Größe <b>100 % / tatsächliche Größe</b>" : ""}.</p>
     <button class="knopf haupt" style="min-height:52px" onclick="magHeftDrucken()">🖨️ PDF anzeigen und drucken</button>
     <a class="knopf" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none" href="${MAGHP.url}" target="_blank" rel="noopener">🔎 PDF in neuem Tab öffnen</a>
@@ -1455,6 +1561,138 @@ function magHeftDrucken() { // KC-CLUB-HEFT-PC-DRUCK-3 (Fund Hansi 12.11.2026: �
       <button class="knopf klein haupt" onclick="document.getElementById('magHeftAnsicht')?.remove()">✕ Schließen</button></div>
     <iframe title="Heft als PDF" src="${MAGHP.url}" style="flex:1;width:100%;border:0;border-radius:8px;background:#fff"></iframe>`;
   document.body.appendChild(d);
+}
+// ---------- KC-CLUB-MAGAZIN-TEILEN (Wunsch Hansi 20.12.2026 „ein Club-Magazin teilen … als fertige A5-Version als PDF, als E-Mail senden, speichern“;
+// Konzept KICC docs/club-app-magazin-teilen/KONZEPT.md, freigegeben 20.12.2026) ----------
+// Ein Knopf „📤 Teilen“ (Menü, Leseansicht, Archiv-Kachel): die App setzt das A5-Heft mit dem vorhandenen Heftsatz (magHeftSeiten → pdfAusCanvas, kein
+// zweiter PDF-Erzeuger) und bietet die Wege aus MAG_TEILEN_WEGE an – nur die, die das Gerät kann. Kein eigener Mailversand (kostenlos, und der Club sieht
+// nicht, wem jemand das Heft schickt): die Mail geht aus dem eigenen Postfach. Nichts wird gezählt oder gemeldet.
+// Zwischenspeicher nur auf diesem Gerät (Cache „kcclub-magazin-heft“, höchstens 3 Hefte): Schlüssel Nr. + App-Version + Prüfsumme des Inhalts – ändert sich
+// das Heft, die Termine oder die App, wird neu gesetzt (kein Mischstand). Ohne Netz: das gespeicherte Heft dieser Version, sonst eine klare Meldung.
+// Entwürfe nur für Admin/Redaktion: „_ENTWURF“ im Dateinamen (KC-CLUB-MAGAZIN-TEILEN-OHNE-STEMPEL, Hansi 21.12.2026: kein Aufdruck auf den Seiten).
+const MAGT = { nr: 0, datei: null, seiten: 0, titelbild: "", lauf: 0 };
+const MAGT_CACHE = "kcclub-magazin-heft", MAGT_MAX = 3, MAGT_GROSS = 8 * 1024 * 1024, MAGT_QUALITAET = 0.7;
+const MAGT_HINWEIS = "Im Heft stehen Namen und Fotos von Mitgliedern – bitte nur privat weitergeben, nicht öffentlich posten.";
+const MAGT_TEXT = "Hallo! Anbei die neue Club-Küche, das Magazin des Köcheclubs Werne (A5-Heft als PDF). Viel Spaß beim Lesen!";
+const magTeilenBetreff = (nr) => { const [j, m] = magJahrMonat(nr); return `Club-Küche Nr. ${nr} – ${MAG_MONATE[m - 1]} ${j}`; };
+const magTeilenEntwurf = (nr) => !magErschienen(nr);
+const magTeilenDarf = (nr) => magErschienen(nr) || istMagRedaktion();
+const magOhneUmlaut = (t) => String(t).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+const magTeilenName = (nr) => { const [j, m] = magJahrMonat(nr); return `Club-Kueche_Nr${nr}_${magOhneUmlaut(MAG_MONATE[m - 1])}_${j}_A5${magTeilenEntwurf(nr) ? "_ENTWURF" : ""}.pdf`; };
+const magPruefsumme = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const magKannDateiTeilen = (d) => { try { return !!navigator.canShare?.({ files: [d] }); } catch { return false; } };
+// Wege (Registry): kann(datei) → Knopf erscheint; pc/handy = Reihenfolge (am PC „Drucken“ oben, am Handy „Teilen“)
+const MAG_TEILEN_WEGE = [
+  { id: "drucken", sym: "🖨️", t: "Drucken", pc: 0, handy: 5, kann: (d) => magAmPC() || magKannDateiTeilen(d), los: (d, nr) => magTeilenDrucken(d, nr) },
+  { id: "mail", sym: "✉️", t: "Per E-Mail senden", pc: 1, handy: 1, kann: () => true, los: (d, nr) => magTeilenMail(d, nr) },
+  { id: "teilen", sym: "📲", t: "Teilen (WhatsApp, Signal …)", pc: 2, handy: 0, kann: (d) => magKannDateiTeilen(d), los: (d, nr) => magTeilenMenue(d, nr) },
+  { id: "speichern", sym: "💾", t: "Speichern", pc: 3, handy: 2, kann: () => true, los: (d) => magHeftSpeichern(d) },
+  { id: "app", sym: "💬", t: "In der Club-App senden", pc: 4, handy: 3, kann: () => !!ICH, los: (d) => magTeilenInApp(d) },
+  { id: "ordner", sym: "🗄️", t: "In meinem Ordner ablegen", pc: 5, handy: 4, kann: () => !!ICH, los: (d, nr) => magTeilenAblegen(d, nr) },
+];
+async function magTeilen(nr) {
+  if (!frei("magazin")) return melde("Das Club-Magazin ist noch nicht freigegeben.", true);
+  if (!magTeilenDarf(nr)) { // wie beim Lesen: noch nicht erschienen → die neueste erschienene Ausgabe
+    const n = magNeueste(); if (!n) return melde(`📰 Die erste Ausgabe der Club-Küche erscheint im ${MAG_MONATE[MAG_START.monat - 1]} ${MAG_START.jahr}.`);
+    melde("📰 Diese Ausgabe ist noch nicht erschienen – geteilt wird die neueste."); nr = n;
+  }
+  const [j, m] = magJahrMonat(nr), lauf = ++MAGT.lauf; MAGT.datei = null;
+  blattAuf("magTeilenBlatt", `<h3 style="margin:0">📤 Club-Küche Nr. ${nr} teilen</h3>
+    <p class="hinweis" style="margin:2px 0 10px">${MAG_MONATE[m - 1]} ${j} · Heft A5 als PDF${magTeilenEntwurf(nr) ? " · 🔒 Entwurf („_ENTWURF“ im Dateinamen)" : ""}</p>
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+      <div id="magTeilenTitel" aria-hidden="true" style="width:72px;aspect-ratio:419.53/595.28;flex:none;border:1px solid #d8cfc8;border-radius:4px;background:#fff center/cover no-repeat"></div>
+      <div id="magTeilenStand" class="hinweis" aria-live="polite">Das Heft wird Seite für Seite gesetzt – beim ersten Mal dauert das am Handy etwa eine Minute.</div></div>
+    <div class="knoepfe" id="magTeilenKnoepfe" style="flex-direction:column;align-items:stretch"><button class="knopf" style="min-height:52px" disabled>⏳ Heft wird gesetzt …</button></div>
+    <p class="hinweis" style="margin:10px 0 0">ℹ️ ${MAGT_HINWEIS}</p>
+    <div class="knoepfe"><button class="knopf haupt" onclick="fensterZu($('magTeilenBlatt'))">Schließen</button>
+      <button class="knopf klein" onclick="magTeilenVergessen()" title="Fertige Hefte, die die App auf diesem Gerät für schnelles Teilen aufhebt">🧹 Gespeicherte Hefte löschen</button></div>`);
+  try {
+    const r = await magTeilenDateiHolen(nr); if (lauf !== MAGT.lauf) return;
+    Object.assign(MAGT, { nr, ...r }); magTeilenZeigen();
+  } catch (e) {
+    if (lauf !== MAGT.lauf) return;
+    const st = $("magTeilenStand"); if (st) st.textContent = "";
+    const kn = $("magTeilenKnoepfe"); if (kn) kn.innerHTML = `<button class="knopf haupt" style="min-height:52px" onclick="magTeilen(${nr})">📤 Nochmal versuchen</button>`;
+    meldeFehler(e);
+  }
+}
+function magTeilenZeigen() {
+  const kn = $("magTeilenKnoepfe"), d = MAGT.datei; if (!kn || !d) return;
+  const pc = magAmPC(), mb = (d.size / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+  const st = $("magTeilenStand"); if (st) st.textContent = `✅ Fertig · ${MAGT.seiten} Seiten A5 · ${mb} MB`;
+  const tb = $("magTeilenTitel"); if (tb && MAGT.titelbild) tb.style.backgroundImage = `url("${MAGT.titelbild}")`;
+  const wege = MAG_TEILEN_WEGE.filter((w) => w.kann(d)).sort((a, b) => (pc ? a.pc - b.pc : a.handy - b.handy));
+  kn.innerHTML = (d.size > MAGT_GROSS ? `<p class="hinweis" style="margin:0 0 6px">⚠️ Das Heft ist ${mb} MB groß – für eine E-Mail vielleicht zu groß. Besser 📲 Teilen oder 💬 In der Club-App senden.</p>` : "")
+    + wege.map((w, i) => `<button class="knopf${i ? "" : " haupt"}" style="min-height:${i ? 48 : 52}px" onclick="magTeilenWeg('${w.id}', this)">${w.sym} ${w.t}</button>`).join("");
+}
+async function magTeilenWeg(id, knopf) { // ohne await davor: Teilen braucht den frischen Tipp (sonst „NotAllowedError“)
+  const w = MAG_TEILEN_WEGE.find((x) => x.id === id), d = MAGT.datei; if (!w || !d) return;
+  const warten = (id === "app" || id === "ordner") && knopf, alt = knopf?.textContent;
+  if (warten) { knopf.disabled = true; knopf.textContent = "⏳ Einen Moment …"; }
+  try { await w.los(d, MAGT.nr); } catch (e) { if (e?.name !== "AbortError") meldeFehler(e); }
+  finally { if (warten) { knopf.disabled = false; knopf.textContent = alt; } }
+}
+function magTeilenMenue(d, nr) { return teilenMitRueckfall({ files: [d], title: magTeilenBetreff(nr), text: MAGT_TEXT }); }
+async function magTeilenMail(d, nr) { // Handy (und PC, wenn der Browser Dateien teilen kann): Teilen-Menü → Mail-Programm; sonst speichern + Mail-Programm mit Text
+  if (magKannDateiTeilen(d)) return magTeilenMenue(d, nr);
+  magHeftSpeichern(d);
+  setTimeout(() => { location.href = `mailto:?subject=${encodeURIComponent(magTeilenBetreff(nr))}&body=${encodeURIComponent(MAGT_TEXT)}`; }, 400);
+  melde("📎 Die PDF liegt in Downloads – im Mail-Programm bitte als Anhang dazulegen (Büroklammer)");
+}
+function magTeilenDrucken(d, nr) { // PC: große PDF-Ansicht mit Drucker-Symbol (wie „Als Heft“); Handy: Teilen-Menü → „Drucken“
+  if (!magAmPC()) return magTeilenMenue(d, nr);
+  if (MAGHP.url) URL.revokeObjectURL(MAGHP.url);
+  MAGHP.datei = d; MAGHP.url = URL.createObjectURL(d); magHeftDrucken();
+}
+async function magTeilenInApp(d) { // vorhandener Weg wie in der Druckvorschau: hochladen wie ein Chat-Anhang → „Neue Nachricht“, gesendet wird erst mit ➤
+  const r = await anlageHochladen(d);
+  fensterZu($("magTeilenBlatt")); if (typeof BL !== "undefined" && BL.offen) blZu();
+  await anlageInNeueNachricht([{ r, name: d.name }]);
+}
+async function magTeilenAblegen(d, nr) {
+  const cfg = DRUCKARTEN.magazin?.ablegen || {};
+  await pdfInMeinenOrdner(d, { titel: magTeilenBetreff(nr).replace(" – ", " · "), name: d.name, register: cfg.register, stichworte: cfg.stichworte });
+}
+function magTitelBild(c) { // kleines Titelbild fürs Teilen-Fenster
+  const k = document.createElement("canvas"); k.width = 160; k.height = Math.round(160 * c.height / c.width);
+  k.getContext("2d").drawImage(c, 0, 0, k.width, k.height); return k.toDataURL("image/jpeg", 0.75);
+}
+async function magTeilenDateiHolen(nr) {
+  [MAG.jahr, MAG.monat] = magJahrMonat(nr);
+  const name = magTeilenName(nr), basis = `/${MAGT_CACHE}/${nr}?v=${APP_VERSION}`;
+  const c = await caches.open(MAGT_CACHE).catch(stillNull);
+  magHeftStand("Inhalte werden zusammengestellt …");
+  const daten = await magDaten();
+  if (!daten.termine) { // Termine nicht geladen (meist ohne Netz): kein halbes Heft – das gespeicherte dieser Version nehmen, sonst Meldung
+    const k = c && (await c.keys()).filter((r) => r.url.includes(basis + "&h=") && !r.url.includes("&teil=")).pop();
+    const r = k && (await magTeilenAusSpeicher(c, k.url, name)); if (r) return r;
+    throw new Error("Das Heft konnte nicht vollständig geladen werden (kein Netz?) – bitte mit Internet nochmal versuchen.");
+  }
+  const schluessel = `${basis}&h=${magPruefsumme(JSON.stringify({ heft: MAG_AUSGABEN[nr] || {}, daten, admin: !!ICH?.admin, entwurf: magTeilenEntwurf(nr) }))}`;
+  const gemerkt = c && (await magTeilenAusSpeicher(c, schluessel, name).catch(stillNull)); if (gemerkt) return gemerkt;
+  const seiten = await magHeftSeiten(nr, daten);
+  magHeftStand("Die PDF wird geschrieben …");
+  const blob = pdfAusCanvas(seiten[0], false, seiten, [419.53, 595.28], { qualitaet: MAGT_QUALITAET, titel: magTeilenBetreff(nr).replace(" – ", " · "), autor: "Köcheclub Werne" });
+  const titelbild = magTitelBild(seiten[0]);
+  if (c) await magTeilenMerken(c, nr, schluessel, blob, titelbild, seiten.length).catch(stillFehler);
+  return { datei: new File([blob], name, { type: "application/pdf" }), seiten: seiten.length, titelbild };
+}
+async function magTeilenAusSpeicher(c, schluessel, name) {
+  const r = await c.match(schluessel); if (!r) return null;
+  const t = await c.match(schluessel + "&teil=titel");
+  return { datei: new File([await r.blob()], name, { type: "application/pdf" }), seiten: +r.headers.get("x-seiten") || 0, titelbild: t ? await t.text() : "" };
+}
+async function magTeilenMerken(c, nr, schluessel, blob, titelbild, n) {
+  const pfad = (k) => new URL(k.url).pathname.replace(/^.*?(\/kcclub-magazin-heft\/)/, "$1");
+  for (const k of await c.keys()) if (pfad(k) === `/${MAGT_CACHE}/${nr}`) await c.delete(k); // ältere Stände dieser Ausgabe
+  await c.put(schluessel, new Response(blob, { headers: { "content-type": "application/pdf", "x-seiten": String(n) } }));
+  await c.put(schluessel + "&teil=titel", new Response(titelbild, { headers: { "content-type": "text/plain" } }));
+  const hefte = [...new Set((await c.keys()).map(pfad))]; // Reihenfolge = Einfügen → älteste zuerst
+  for (const p of hefte.slice(0, Math.max(0, hefte.length - MAGT_MAX))) for (const k of await c.keys()) if (pfad(k) === p) await c.delete(k);
+}
+async function magTeilenVergessen() {
+  try { await caches.delete(MAGT_CACHE); } catch (e) { stillFehler(e); }
+  melde("🧹 Gespeicherte Hefte auf diesem Gerät gelöscht – beim nächsten Teilen wird neu gesetzt");
 }
 // PC = kein Handy/Tablet: kein „Mobile/Android/iPhone/iPad“ und kein iPad im Desktop-Modus (Macintosh mit Touch)
 const magAmPC = () => !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") && !(/Macintosh/.test(navigator.userAgent || "") && (navigator.maxTouchPoints || 0) > 1);

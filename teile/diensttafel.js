@@ -119,10 +119,10 @@ function dtfUhrStarten() {
 }
 function dtfAus() {
   clearInterval(DTF_S.uhr); DTF_S.uhr = null;
-  try { DTF_S.sperre?.release(); } catch {} DTF_S.sperre = null;
+  try { DTF_S.sperre?.release(); } catch (e) { stillFehler(e); } DTF_S.sperre = null;
   document.removeEventListener("visibilitychange", dtfSichtbar);
 }
-function dtfZu() { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); dtfAus(); fensterZu($("dtfBlatt")); }
+function dtfZu() { if (document.fullscreenElement) document.exitFullscreen?.().catch(stillFehler); dtfAus(); fensterZu($("dtfBlatt")); }
 
 function dtfZeileHtml(z, o, abl, t, admin) {
   const st = z.stand || {}, her = st.an ? `${st.nachgetragen ? DTF_HER.planer : DTF_HER[st.quelle] || "📱 App"}${st.quelle === "app" && st.vorOrt === true ? " 📍" : ""}${st.quelle === "app" && st.vorOrt === false ? " (nicht vor Ort)" : ""}${st.spontan ? " · ✋ spontan" : ""}`
@@ -197,18 +197,18 @@ function dtfZeichnen(jetzt) {
 async function dtfVoll() {
   const f = $("dtfBlatt"); if (!f) return;
   if (document.fullscreenElement || f.classList.contains("dtf-voll")) {
-    f.classList.remove("dtf-voll"); if (document.fullscreenElement) await document.exitFullscreen?.().catch(() => {});
-    try { await DTF_S.sperre?.release(); } catch {} DTF_S.sperre = null; document.removeEventListener("visibilitychange", dtfSichtbar);
+    f.classList.remove("dtf-voll"); if (document.fullscreenElement) await document.exitFullscreen?.().catch(stillFehler);
+    try { await DTF_S.sperre?.release(); } catch (e) { stillFehler(e); } DTF_S.sperre = null; document.removeEventListener("visibilitychange", dtfSichtbar);
   } else {
     f.classList.add("dtf-voll");
-    try { await f.requestFullscreen?.(); } catch {}
+    try { await f.requestFullscreen?.(); } catch (e) { stillFehler(e); }
     await dtfWach(); document.addEventListener("visibilitychange", dtfSichtbar);
   }
   dtfZeichnen();
 }
 async function dtfWach() { try { if (navigator.wakeLock && !DTF_S.sperre) { DTF_S.sperre = await navigator.wakeLock.request("screen"); DTF_S.sperre.addEventListener?.("release", () => { DTF_S.sperre = null; }); } } catch { DTF_S.sperre = null; } }
 function dtfSichtbar() { if (!document.hidden && $("dtfBlatt")?.classList.contains("dtf-voll")) { dtfWach(); if (Date.now() - DTF_S.geladen >= DTF_C.ladenMs) dtfLaden(); } }
-document.addEventListener("fullscreenchange", () => { const f = $("dtfBlatt"); if (f && !document.fullscreenElement && f.classList.contains("dtf-voll")) { f.classList.remove("dtf-voll"); try { DTF_S.sperre?.release(); } catch {} DTF_S.sperre = null; dtfZeichnen(); } });
+document.addEventListener("fullscreenchange", () => { const f = $("dtfBlatt"); if (f && !document.fullscreenElement && f.classList.contains("dtf-voll")) { f.classList.remove("dtf-voll"); try { DTF_S.sperre?.release(); } catch (e) { stillFehler(e); } DTF_S.sperre = null; dtfZeichnen(); } });
 
 // Admin: wer darf die Tafel außer dem Admin sehen? (einzeln freischalten – wird protokolliert)
 async function dtfWer() {

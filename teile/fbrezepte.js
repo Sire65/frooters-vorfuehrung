@@ -76,7 +76,7 @@ async function fbrTun(aktion, daten, fertig, danach) {
   try { const r = await api(aktion, daten, { warten: true }); if (fertig) melde(typeof fertig === "function" ? fertig(r) : fertig); if (danach) danach(r); await fbRezepteStart(); return r; }
   catch (e) { melde("⚠️ " + fehlerText(e)); return null; }
 }
-document.addEventListener("input", (e) => { if (e.target.id === "fbrSuche") { FBR.suche = e.target.value; const pos = e.target.selectionStart; fbrListe(); const n = $("fbrSuche"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } } });
+document.addEventListener("input", (e) => { if (e.target.id === "fbrSuche") { FBR.suche = e.target.value; const pos = e.target.selectionStart; fbrListe(); const n = $("fbrSuche"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { stillFehler(e); } } } });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-fbr]"); if (!b || !b.closest("#fbRzBlatt, #fbRzRezept, #fbRzForm, #fbRzFreigaben, #fbRzQuiz")) return;
   const a = b.dataset.fbr, sid = orgFiliale();

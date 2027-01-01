@@ -110,6 +110,7 @@ function awZeichnen() {
   const inhalt = { 1: awS1, 2: awS2, 3: awS3, 4: awS4, 5: awS5 };
   box.innerHTML = `<div class="aw-kopf"><div class="aw-ev">${evs.length > 1 ? `<select aria-label="Veranstaltung" onchange="AWS.aend={};awStart(this.value)">${evs.map((e) => `<option value="${esc(e.id)}" ${e.id === AWS.ev ? "selected" : ""}>${esc(e.name)}</option>`).join("")}</select>` : `<b>${esc(v.veranstaltung?.name || "")}</b>`}</div>
       <div class="aw-summen"><div><b>${awZahl(std.fest)}</b><small>Std. geprüft</small></div><div><b>${awZahl(std.offen)}</b><small>Std. noch offen</small></div><div><b>${awZahl(f.km)}</b><small>km</small></div><div><b>${awEuro(awSummeAuslagen(AWS.pos))}</b><small>Auslagen</small></div></div></div>
+    ${fahrtAutoHtml(v)}
     <ol class="aw-schritte">${schritte.map((s) => { const auf = AWS.auf === s.nr && !s.gesperrt;
       return `<li class="aw-schritt${s.gesperrt ? " aw-zu" : ""}${s.fertig ? " aw-fertig" : ""}${auf ? " aw-auf" : ""}" id="awS${s.nr}">
         <button type="button" class="aw-titel" aria-expanded="${auf}" ${s.gesperrt ? 'aria-disabled="true"' : ""} onclick="awAuf(${s.nr})"><span class="aw-nr" aria-hidden="true">${s.fertig ? "✓" : s.nr}</span><span class="aw-t"><b>${esc(s.t)}</b><small>${esc(s.gesperrt ? "🔒 " + s.gesperrt : s.kurz)}</small></span><span class="aw-pfeil" aria-hidden="true">${s.gesperrt ? "" : auf ? "▾" : "▸"}</span></button>
@@ -135,9 +136,9 @@ function awS1() {
     <div class="umschalter aw-wahl" role="radiogroup" aria-label="Fahrt zum Stand">
       <button type="button" role="radio" aria-checked="${gewaehlt && !auto}" class="${gewaehlt && !auto ? "an" : ""}" onclick="awProfil('keine')">🚲 Fahrrad / zu Fuß<small>keine Fahrtkosten</small></button>
       <button type="button" role="radio" aria-checked="${auto}" class="${auto ? "an" : ""}" onclick="$('awKmZeile').classList.remove('versteckt');$('awKm').focus()">🚗 Eigenes Auto<small>km hin und zurück</small></button></div>
-    <div id="awKmZeile" class="aw-raster aw-r2${auto ? "" : " versteckt"}"><label class="feld">km hin und zurück (je Diensttag)<input id="awKm" inputmode="decimal" placeholder="z. B. 12" value="${auto && p.km ? esc(String(p.km).replace(".", ",")) : ""}"></label>
+    <div id="awKmZeile" class="aw-raster aw-r2${auto ? "" : " versteckt"}"><label class="feld">km hin und zurück (je Diensttag)<input id="awKm" inputmode="decimal" placeholder="z. B. 12" value="${p.kmStamm != null ? esc(String(p.kmStamm).replace(".", ",")) : auto && p.km ? esc(String(p.km).replace(".", ",")) : ""}" ${p.kmStamm != null ? "readonly" : ""}></label>
       <button type="button" class="knopf haupt" onclick="awProfil('auto')">💾 Speichern</button></div>
-    <p class="hinweis aw-erkl">Fahrgemeinschaft: nur der Fahrer bekommt km.</p>
+    <p class="hinweis aw-erkl">Fahrgemeinschaft: nur der Fahrer bekommt km.</p>${fahrtStammHtml(p)}
     ${auto ? awStreckenHtml() : ""}${gewaehlt ? awWeiter(2) : ""}`;
 }
 // „Meine Strecken“: andere Ziele als der Stand (z. B. Kochen in Dortmund) – einmal km merken, dann sind sie bei jedem Einsatz mit diesem Namen vorbelegt
@@ -328,7 +329,7 @@ async function awNachtrag() {
   if (!(await frage(`Nachtrag über ${awEuro(summe)} einreichen (${AWS.pos.length} Auslage${AWS.pos.length === 1 ? "" : "n"})? Er geht an den Kassenwart.`, { ja: "📨 Einreichen", nein: "Noch nicht" }))) return;
   try {
     await api("erstattung_senden", { positionen: AWS.pos.map(({ belegNamen, gesammelt, ...x }) => x), auszahlung: AWS.auszahlung, vorschuss: 0, bemerkung: `Nachtrag zur Abrechnung ${name}`.trim() }, { warten: true });
-    AWS.pos = []; await awEntwurfSpeichern().catch(() => null);
+    AWS.pos = []; await awEntwurfSpeichern().catch(stillNull);
     melde(`📨 Nachtrag eingereicht: ${awEuro(summe)} – danke!`); await awStart();
   } catch (e) { meldeFehler(e); }
 }
@@ -372,7 +373,7 @@ async function awEinreichen() {
   try {
     const r = await api("fahrt_sammel_einreichen", { veranstaltung: AWS.ev, zeilen: awAendFuerServer(d, AWS.aend, AWS.strecken), auszahlung: AWS.auszahlung, auslagen: AWS.pos, vorschuss: AWS.vorschuss || 0 }, { warten: true });
     AWS.pos = []; AWS.vorschuss = 0; AWS.aend = {};
-    await awEntwurfSpeichern().catch(() => null); // gesammelte Auslagen sind jetzt im Antrag – Entwurf leeren (alte Einzelfahrten bleiben)
+    await awEntwurfSpeichern().catch(stillNull); // gesammelte Auslagen sind jetzt im Antrag – Entwurf leeren (alte Einzelfahrten bleiben)
     melde(r.mailOffen ? "📨 Eingereicht – die Mail an den Kassenwart kommt nach, der Antrag liegt im Büro." : `📨 Eingereicht: ${awEuro(r.summe)} – danke!`);
     await awStart();
   } catch (e) { meldeFehler(e); }

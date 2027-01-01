@@ -33,7 +33,7 @@ async function doStart() {
     await peLaden(); KPL.artikel = PE.artikel.filter((a) => !a.spezial); KPL.quelle = PE.quelle; KPL.stand = PE.stand;
     await doArchivLaden();
     DO.kassen = []; if (ICH?.admin) try { await qrLaden(); DO.kassen = (await api("admin_qr_kassen", {}, { warten: true })).kassen || []; } catch { /* Kassen-Codes nur, wenn der Mini-PC sie gemeldet hat */ }
-    let liste = null; try { liste = await api("schild_liste", {}, { warten: true }); } catch {}
+    let liste = null; try { liste = await api("schild_liste", {}, { warten: true }); } catch (e) { stillFehler(e); }
     const gesp = (liste?.schilder || []).find((x) => x?.daten?.vorlage === "druckpaket" && /^Druckvorlagen/i.test(x.titel || "") && (x.daten.paket || []).some((t) => t.typ === "live"));
     DO.auswahl = new Map();
     if (gesp) { DO.id = gesp.id; DO.titel = gesp.titel; for (const t of gesp.daten.paket) { if (t.typ === "etformat") { if (t.ref[0] === "k") DO.formatK = Number(t.ref.slice(1)) || 5; else DO.format = Number(t.ref.slice(1)) || 6; } else DO.auswahl.set(doKey(t.typ, t.ref), { ...t, n: t.an === false ? 0 : t.n }); } }
@@ -48,7 +48,7 @@ async function doArchivLaden() {
   let r = null; try { r = await api("archiv_liste", {}, { warten: true }); } catch { /* ohne Archiv geht der Rest */ }
   const ordner = (r?.ordner || []).filter((o) => /weihnachtsmarkt/i.test(o.titel || "")), oids = new Set(ordner.map((o) => o.id));
   DO.wmOrdner = ordner.find((o) => o.kennung === "weihnachtsmarkt") || ordner[0] || null;
-  DO.archiv = (r?.dokumente || []).filter((d) => oids.has(d.ordner_id) && d.status === "ok" && d.datei && (istPdf(d.name, d.mime) || /^image\//.test(d.mime || ""))).slice(0, 40);
+  DO.archiv = (r?.dokumente || []).filter((d) => oids.has(d.ordner_id) && d.status === "ok" && !d.aktuell && d.datei && (istPdf(d.name, d.mime) || /^image\//.test(d.mime || ""))).slice(0, 40);
 }
 // KC-CLUB-DRUCKORDNER-EIGENE (02.12.2026, Wunsch Hansi „noch eine Plus-Taste dazu, damit man selber was zufügen kann“): ＋ Eigene Datei –
 // PDF oder Bild direkt aus dem Druckordner in den Büro-Ordner „Weihnachtsmarkt“ legen (Register „<Jahr> › Sonstiges“), danach steht sie
@@ -68,12 +68,16 @@ async function doEigeneDateien(dateien, f) {
   try {
     for (const d of passt) {
       melde(`⏳ ${d.name} wird abgelegt …`);
-      await api("archiv_hochladen", { ordner_id: DO.wmOrdner.id, register, titel: String(d.name || "Druckvorlage").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 120) || "Druckvorlage",
+      const titel = String(d.name || "Druckvorlage").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 120) || "Druckvorlage";
+      const v = await arAblageFragen({ ordner_id: DO.wmOrdner.id, register, titel, datei: d }); // KC-CLUB-FASSUNGEN
+      if (v.abbruch) continue;
+      if (v.schon) { if (DO.archiv.some((x) => x.datei === v.schon.datei)) doSet("archiv", v.schon.datei, 1, v.schon.titel); continue; }
+      await api("archiv_hochladen", { ordner_id: DO.wmOrdner.id, register, ...(v.ersetzt ? { ersetzt: v.ersetzt } : {}), titel,
         datum: heuteIso(), stichworte: "Druckordner, Drucken", name: d.name, mime: d.type || (istPdf(d.name) ? "application/pdf" : ""), daten: base64(await d.arrayBuffer()) }, { warten: true });
       n++;
     }
   } catch (e) { meldeFehler(e); }
-  try { AR.daten = null; } catch {}
+  try { AR.daten = null; } catch (e) { stillFehler(e); }
   await doArchivLaden();
   for (const d of DO.archiv) if (!vorher.has(d.datei)) doSet("archiv", d.datei, 1, d.titel || d.name);
   if ($("doInhalt")) doZeigen(f);

@@ -43,6 +43,9 @@ const GT_ARTEN = [ // Registry (gleich halten mit GARTEN_ARTEN im Server): neue 
   { id: "passionsblume", t: "Passionsblume", sym: "💜", gruppe: "geburtstag", tage: 42, fertig: "blüht", farbe: "#e9e4f5", dein: "Deine", info: "Blüte wie ein kleines Kunstwerk mit Strahlenkranz" },
   { id: "jadewein", t: "Jadewein", sym: "💎", gruppe: "geburtstag", tage: 42, fertig: "blüht", farbe: "#3fd0c0", dein: "Dein", info: "türkisfarbene Blüten – eine der seltensten Farben der Welt" },
 ];
+// 4.175.0 KC-CLUB-NEUJAHRSTUETCHEN (Hansi 26.12.2026: „ein Kraut speziell als Glückskraut oder Neujahrskraut, was selten und was Besonderes ist“): Glücksklee
+// (Oxalis tetraphylla) nur mit dem Neujahrstütchen (gleich halten mit GARTEN_NEUJAHR_ARTEN im Server). Rezept dazu: Linsensuppe, weil der Klee selbst nicht in den Topf gehört
+GT_ARTEN.push({ id: "gluecksklee", t: "Glücksklee", sym: "🍀", gruppe: "neujahr", tage: 21, fertig: "bringt Glück", farbe: "#4caf50", dein: "Dein", info: "an jedem Stiel vier Blätter – stammt aus Mexiko, bei uns der Glücksbringer zu Neujahr" });
 const GT_GRUPPEN = [["blumen", "🌸 Blumen"], ["kraeuter", "🌿 Kräuter"], ["straeucher", "🫐 Sträucher"], ["baeume", "🌳 Bäume"]];
 const GT_STUFEN = ["Keimling", "kleine Pflanze", "halb gewachsen", "fast fertig"];
 const GT_WASSER_TAGE = 3, GT_DUENGER_TAGE = 21, GT_CACHE = "kc_club_garten", GT_STUFE_MERK = "kc_club_garten_stufen", GT_REIF_MERK = "kc_club_garten_reif";
@@ -79,6 +82,15 @@ const GT_REZEPTE = {
     zutaten: ["250 g rote Johannisbeeren", "500 g Quark", "200 g Sahne", "60 g Zucker", "1 Päckchen Vanillezucker", "Saft von ½ Zitrone", "4 Löffelbiskuits (nach Wunsch)"],
     schritte: ["Johannisbeeren waschen und mit einer Gabel von den Rispen streifen. Ein paar schöne Rispen zum Verzieren beiseitelegen.", "Quark mit Zucker, Vanillezucker und Zitronensaft glatt rühren. Sahne steif schlagen und unterheben.", "Abwechselnd Quarkcreme, Beeren und zerbröselte Löffelbiskuits in Schälchen schichten, mit den Rispen verzieren und 30 Minuten kühlen."],
     dazu: "Die Säure der Beeren und die milde Creme passen perfekt zusammen." },
+  // 4.135.0 KC-CLUB-GARTEN-APFELKOMPOTT (Wunsch Hansi 22.12.2026 „wenn beim Apfelbaum die Äpfel reif sind, ein Rezept für ein sehr leckeres Apfelkompott mit Vanillemark“)
+  gluecksklee: { t: "Neujahrs-Linsensuppe", lust: "eine Linsensuppe, die Glück und ein volles Portemonnaie bringen soll", fuer: "Für 4 Portionen",
+    zutaten: ["250 g Tellerlinsen", "1 Zwiebel", "2 Möhren", "100 g Knollensellerie", "½ Stange Lauch", "2 Kartoffeln", "1 EL Öl", "1 EL Tomatenmark", "1,2 l Gemüsebrühe", "1 Lorbeerblatt", "1–2 EL Weinessig", "Salz und Pfeffer", "2 EL gehackte Petersilie", "4 Mettwürstchen, wer mag"],
+    schritte: ["Linsen in einem Sieb abspülen. Zwiebel, Möhren, Sellerie und Kartoffeln fein würfeln, Lauch in Ringe schneiden.", "Zwiebel im Öl glasig dünsten, Möhren, Sellerie und Lauch kurz mitdünsten. Tomatenmark einrühren und leicht anrösten.", "Linsen, Brühe und Lorbeerblatt zugeben und zugedeckt etwa 25 Minuten leise köcheln lassen.", "Kartoffeln zugeben und weitere 15–20 Minuten köcheln, bis alles weich ist. Mettwürstchen in den letzten 10 Minuten mit erhitzen.", "Lorbeerblatt herausnehmen. Mit Essig, Salz und Pfeffer abschmecken und mit Petersilie bestreuen."],
+    dazu: "Alter Brauch: Linsen sehen aus wie kleine Münzen – wer sie zu Neujahr isst, dem soll das Geld nicht ausgehen. Den Glücksklee nur anschauen, nicht mitkochen." },
+  apfel: { t: "Apfelkompott mit Vanillemark", lust: "ein Apfelkompott mit echtem Vanillemark", fuer: "Für 4 Portionen",
+    zutaten: ["1 kg säuerliche Äpfel (z. B. Boskop oder Elstar)", "1 Vanilleschote", "200 ml naturtrüber Apfelsaft", "50 g Zucker (bei süßen Äpfeln weniger)", "Saft von ½ Zitrone", "nach Wunsch 1 kleine Zimtstange"],
+    schritte: ["Äpfel schälen, vierteln, das Kerngehäuse entfernen und die Viertel in etwa 2 cm große Stücke schneiden. Sofort mit dem Zitronensaft mischen, damit sie hell bleiben.", "Die Vanilleschote längs aufschlitzen und das Mark mit dem Messerrücken herauskratzen.", "Apfelsaft, Zucker, Vanillemark und die ausgekratzte Schote (nach Wunsch mit der Zimtstange) in einem Topf aufkochen.", "Die Apfelstücke dazugeben und zugedeckt bei kleiner Hitze 8–10 Minuten dünsten, bis sie weich sind, aber noch Stücke haben.", "Schote und Zimtstange herausnehmen, abschmecken und lauwarm oder kalt servieren."],
+    dazu: "Schmeckt lauwarm zu Pfannkuchen, Milchreis, Grießbrei oder Vanilleeis – im Kühlschrank hält es sich 3–4 Tage." },
 };
 // Mit allen Kräutern (ab 3 verschiedenen erntereifen Kräutern) – Grüne Kräutersoße nach Frankfurter Art, angepasst an die Gartenkräuter
 const GT_KRAEUTER_ALLE = "gruene", GT_KRAEUTER_MIN = 3;
@@ -150,6 +162,11 @@ function gtSvg(art, stufe, haengt = false, klein = false, ableger = false) { // 
       else if (art === "kresse") p += [-3, 3].map((d) => `<path d="M${x + d / 2} ${y0} L${x + d} ${y0 - hh * 0.55}" stroke="#9ccc65" stroke-width="1.4"/><ellipse cx="${x + d - 2}" cy="${y0 - hh * 0.55 - 1}" rx="2.6" ry="1.7" fill="${a.farbe}"/><ellipse cx="${x + d + 2}" cy="${y0 - hh * 0.55 - 1}" rx="2.6" ry="1.7" fill="${a.farbe}"/>`).join("");
       else p += stiel(x, hh) + blatt(x, y0 - hh * 0.55, -5, 7, a.farbe) + blatt(x, y0 - hh * 0.85, 5, 7.5, a.farbe) + `<ellipse cx="${x}" cy="${y0 - hh - 2}" rx="4" ry="5" fill="${a.farbe}"/>`;
     }
+  } else if (a.gruppe === "neujahr") { // 4.175.0 Glücksklee: vier Herzblätter mit dunklem Kreuz in der Mitte, in voller Pracht rosa Blüten
+    const kb = (x, y, r) => [45, 135, 225, 315].map((w) => `<path d="M${x} ${y} C${x - r * 1.1} ${y - r * 0.45} ${x - r * 0.9} ${y - r * 1.45} ${x} ${y - r} C${x + r * 0.9} ${y - r * 1.45} ${x + r * 1.1} ${y - r * 0.45} ${x} ${y} Z" fill="${a.farbe}" stroke="${dk}" stroke-width=".7" transform="rotate(${w} ${x} ${y})"/><ellipse cx="${x}" cy="${y - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.3}" fill="#6d2b3d" opacity=".8" transform="rotate(${w} ${x} ${y})"/>`).join("");
+    const st = [[50, 1], [33, 0.72], [67, 0.72], [42, 0.42], [60, 0.45]].slice(0, stufe + 1);
+    if (stufe === 4) p += [[41, 0.98], [60, 0.95]].map(([x, k]) => { const y = y0 - h * k; return `<path d="M50 ${y0} Q${x} ${y0 - 20} ${x} ${y}" stroke="${dk}" stroke-width="1.3" fill="none"/>` + [0, 72, 144, 216, 288].map((w) => `<ellipse cx="${x}" cy="${y - 3}" rx="1.9" ry="3.4" fill="#ee6fa0" transform="rotate(${w} ${x} ${y})"/>`).join("") + `<circle cx="${x}" cy="${y}" r="1.5" fill="#f6e27a"/>`; }).join("");
+    p += st.map(([x, k]) => `<path d="M50 ${y0} Q${x} ${y0 - (h * k) / 2} ${x} ${y0 - h * k * 0.85}" stroke="${dk}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("") + st.map(([x, k]) => kb(x, y0 - h * k * 0.85, 5 + stufe * 1.6)).reverse().join("");
   } else if (a.gruppe === "straeucher") {
     const r = 6 + stufe * 4, cy = y0 - r - 2;
     p = [-1, 0, 1].map((k) => `<circle cx="${50 + k * r * 0.8}" cy="${cy + Math.abs(k) * 3}" r="${r * 0.75}" fill="${k ? gr : dk}"/>`).join("");
@@ -167,17 +184,18 @@ function gtSvg(art, stufe, haengt = false, klein = false, ableger = false) { // 
   const schale = `<path d="M24 86 H76 L70 104 H30 Z" fill="#b5603a"/><rect x="21" y="81" width="58" height="7" rx="3" fill="#9c4f2e"/><ellipse cx="50" cy="83" rx="25" ry="3" fill="#5a3a22"/>`
     // 4.64.0 KC-CLUB-GEBURTSTAGSBLUME: immer erkennbar – goldenes Band mit Schleife und 🎂 am Topf
     + (a.gruppe === "geburtstag" && ableger ? `<g class="gt-abl-band"><rect x="27" y="92" width="46" height="5" fill="#4caf50"/><path d="M50 94.5 L40 89 L40 100 Z M50 94.5 L60 89 L60 100 Z" fill="#81c784" stroke="#2e7d32" stroke-width=".6"/><circle cx="50" cy="94.5" r="2.4" fill="#2e7d32"/><circle cx="86" cy="13" r="11" fill="#e8f5e9" stroke="#4caf50" stroke-width="2"/><text x="86" y="17.5" font-size="13" text-anchor="middle">🌱</text></g>` : "")
-    + (a.gruppe === "geburtstag" && !ableger ? `<g class="gt-geb-band"><rect x="27" y="92" width="46" height="5" fill="#d4a017"/><path d="M50 94.5 L40 89 L40 100 Z M50 94.5 L60 89 L60 100 Z" fill="#f2c94c" stroke="#a87b00" stroke-width=".6"/><circle cx="50" cy="94.5" r="2.4" fill="#a87b00"/><circle cx="86" cy="13" r="11" fill="#fff3c4" stroke="#d4a017" stroke-width="2"/><text x="86" y="17.5" font-size="13" text-anchor="middle">🎂</text></g>` : "");
+    + (a.gruppe === "geburtstag" && !ableger ? `<g class="gt-geb-band"><rect x="27" y="92" width="46" height="5" fill="#d4a017"/><path d="M50 94.5 L40 89 L40 100 Z M50 94.5 L60 89 L60 100 Z" fill="#f2c94c" stroke="#a87b00" stroke-width=".6"/><circle cx="50" cy="94.5" r="2.4" fill="#a87b00"/><circle cx="86" cy="13" r="11" fill="#fff3c4" stroke="#d4a017" stroke-width="2"/><text x="86" y="17.5" font-size="13" text-anchor="middle">🎂</text></g>` : "")
+    + (a.gruppe === "neujahr" ? `<g class="gt-nj-band"><rect x="27" y="92" width="46" height="5" fill="#c62845"/><path d="M50 94.5 L40 89 L40 100 Z M50 94.5 L60 89 L60 100 Z" fill="#e2557f" stroke="#8e1b30" stroke-width=".6"/><circle cx="50" cy="94.5" r="2.4" fill="#8e1b30"/></g>` : "");
   return `<svg class="gt-bild${haengt ? " gt-haengt" : ""}" viewBox="0 0 100 110" ${klein ? 'width="44" height="48"' : ""} aria-hidden="true"><g class="gt-pflanze">${p}</g>${schale}</svg>`;
 }
 // ---------- Daten (sparsam: Zwischenspeicher auf dem Gerät, ein Abruf je Tag) ----------
 function gtMerken(r) {
   GT.g = r.garten; GT.versatz = r.jetzt ? Date.parse(r.jetzt) - Date.now() : 0;
   if ("hoernchen" in r && typeof hoernchenMerken === "function") hoernchenMerken(r.hoernchen); // KC-CLUB-HOERNCHEN: Nüsse kommen mit garten_tag
-  try { localStorage.setItem(GT_CACHE, JSON.stringify({ tag: heuteIso(), g: GT.g, v: GT.versatz })); } catch {}
+  try { localStorage.setItem(GT_CACHE, JSON.stringify({ tag: heuteIso(), g: GT.g, v: GT.versatz })); } catch (e) { stillFehler(e); }
   if (typeof kachelnZeigen === "function" && aktuelleAnsicht === "start") kachelnZeigen();
 }
-function gtAusSpeicher() { try { const c = JSON.parse(localStorage.getItem(GT_CACHE) || "null"); if (c?.g) { GT.g = c.g; GT.versatz = c.v || 0; return c; } } catch {} return null; }
+function gtAusSpeicher() { try { const c = JSON.parse(localStorage.getItem(GT_CACHE) || "null"); if (c?.g) { GT.g = c.g; GT.versatz = c.v || 0; return c; } } catch (e) { stillFehler(e); } return null; }
 async function gtLaden(nurWennAlt = true) {
   const c = gtAusSpeicher();
   if (nurWennAlt && c?.tag === heuteIso()) return GT.g;
@@ -185,25 +203,26 @@ async function gtLaden(nurWennAlt = true) {
 }
 // Beim Start (höchstens einmal am Tag, aus app.js): Tag zählen, dann EIN kleiner Hinweis – kein Fenster, keine Push-Nachricht
 async function gartenTag() {
-  const g = await gtLaden(true).catch(() => null); if (!g) return;
-  let alt = {}; try { alt = JSON.parse(localStorage.getItem(GT_STUFE_MERK) || "{}"); } catch {}
+  const g = await gtLaden(true).catch(stillNull); if (!g) return;
+  let alt = {}; try { alt = JSON.parse(localStorage.getItem(GT_STUFE_MERK) || "{}"); } catch (e) { stillFehler(e); }
   const lagen = g.pflanzen.map((p) => [p, gtLage(p, g.automatik)]), neu = {};
   lagen.forEach(([p, l]) => (neu[p.id] = l.stufe));
-  try { localStorage.setItem(GT_STUFE_MERK, JSON.stringify(neu)); } catch {}
+  try { localStorage.setItem(GT_STUFE_MERK, JSON.stringify(neu)); } catch (e) { stillFehler(e); }
   const gewachsen = lagen.find(([p, l]) => alt[p.id] !== undefined && l.stufe > alt[p.id]), durst = lagen.find(([, l]) => l.durst), gedueng = lagen.find(([, l]) => l.autoGeduengt);
   if (gtGeschenkOffen(g)) return gtHinweis(`🎂 Dein Geburtstagsgeschenk vom Club wartet: eine ganz seltene Blume für deinen Garten in der App (virtuell) – ${gtGebFrist(g.geschenk)}.`, "🎁 Aussuchen", () => gartenGeschenk()); // 4.64.0
   if (gtReifeHinweis(g, lagen)) return; // KC-CLUB-GARTEN-ERNTE: Reife hat Vorrang
   const tuete = gtTuetenHinweis(g); // KC-CLUB-GARTEN-TUETE-ERINNERN
-  if (tuete) return gtHinweis(tuete.text, "🎁 Öffnen", () => gartenStart(true), 0, () => { try { localStorage.setItem(GT_TUETE_MERK, JSON.stringify(tuete.merk)); } catch {} });
+  if (tuete && !(typeof jwTueteKommt === "function" && jwTueteKommt())) /* 4.175.0: der Neujahrsgruß bringt das Tütchen gleich selbst mit */ return gtHinweis(tuete.text, "🎁 Öffnen", () => gartenStart(true), 0, () => { try { localStorage.setItem(GT_TUETE_MERK, JSON.stringify(tuete.merk)); } catch (e) { stillFehler(e); } });
   if (gewachsen) { const [p, l] = gewachsen; return gtHinweis(`${l.a.sym} ${l.a.dein} ${l.a.t} ${l.stufe === 4 ? l.a.fertig : "ist gewachsen – jetzt " + l.text}. Möchtest du nachsehen?`, "🌱 Ansehen", () => gartenStart()); }
   if (durst) { const [, l] = durst; return gtHinweis(`💧 ${l.a.dein} ${l.a.t} hat Durst.`, "💧 Gießen", () => gartenStart()); }
   if (gedueng) { const [, l] = gedueng; return gtHinweis(`${l.a.sym} ${l.a.dein} ${l.a.t} wurde heute gedüngt. Möchtest du nachsehen?`, "🌱 Ansehen", () => gartenStart()); }
 }
 // Tütchen-Hinweis fällig? null = heute nicht (schon gesehen, Erinnerung noch nicht dran, nichts offen). Merker je Gerät: { offen, am, mal }.
 function gtTuetenHinweis(g, heute = heuteIso()) {
-  let m = null; try { m = JSON.parse(localStorage.getItem(GT_TUETE_MERK) || "null"); } catch {}
-  if (!(g.offen > 0)) { if (m) try { localStorage.removeItem(GT_TUETE_MERK); } catch {} return null; }
+  let m = null; try { m = JSON.parse(localStorage.getItem(GT_TUETE_MERK) || "null"); } catch (e) { stillFehler(e); }
+  if (!(g.offen > 0)) { if (m) try { localStorage.removeItem(GT_TUETE_MERK); } catch (e) { stillFehler(e); } return null; }
   const neu = !m || !m.am || g.offen > (Number(m.offen) || 0);
+  if (neu && g.neujahr) return { text: "🥂 Dein Neujahrsgeschenk vom Club: ein virtuelles Samentütchen für deinen Garten in der App – auch mit seltenem Glücksklee 🍀. Öffnen?", merk: { offen: g.offen, am: heute, mal: 0 } }; // 4.175.0
   if (neu) return { text: `🎁 ${g.tage >= 7 ? `Du bist jetzt ${g.tage} Tage dabei` : "Danke fürs Mitmachen"} – dafür gibt es ${g.offen === 1 ? "ein virtuelles Samentütchen" : g.offen + " virtuelle Samentütchen"} für deinen Garten in der App. Öffnen?`, merk: { offen: g.offen, am: heute, mal: 0 } };
   const tage = Math.round((Date.parse(heute) - Date.parse(m.am)) / 864e5), mal = Number(m.mal) || 0;
   if (tage < (mal === 0 ? GT_TUETE_ERST : GT_TUETE_DANN)) return null;
@@ -223,10 +242,10 @@ function gtHinweis(text, knopf, fn, versuch = 0, gezeigt = null) {
 }
 // KC-CLUB-GARTEN-ERNTE: reife Kräuter je Pflanze nur einmal je Gerät melden – auch nach Urlaub nur ein Sammelhinweis; „Später“ wiederholt nichts
 function gtReifeHinweis(g, lagen = g.pflanzen.map((p) => [p, gtLage(p, g.automatik)])) {
-  let gemeldet = []; try { gemeldet = JSON.parse(localStorage.getItem(GT_REIF_MERK) || "[]"); } catch {}
-  const reif = lagen.filter(([p, l]) => (l.a.gruppe === "kraeuter" || l.a.gruppe === "straeucher") && l.stufe === 4 && GT_REZEPTE[p.art] && !gemeldet.includes(p.id));
+  let gemeldet = []; try { gemeldet = JSON.parse(localStorage.getItem(GT_REIF_MERK) || "[]"); } catch (e) { stillFehler(e); }
+  const reif = lagen.filter(([p, l]) => (l.a.gruppe === "kraeuter" || l.a.gruppe === "straeucher" || l.a.gruppe === "baeume" || l.a.gruppe === "neujahr") && l.stufe === 4 && GT_REZEPTE[p.art] && !gemeldet.includes(p.id));
   if (!reif.length) return false;
-  const merken = () => { try { localStorage.setItem(GT_REIF_MERK, JSON.stringify([...gemeldet, ...reif.map(([p]) => p.id)].slice(-60))); } catch {} };
+  const merken = () => { try { localStorage.setItem(GT_REIF_MERK, JSON.stringify([...gemeldet, ...reif.map(([p]) => p.id)].slice(-60))); } catch (e) { stillFehler(e); } };
   if (reif.length === 1) { const [p, l] = reif[0];
     const kraut = l.a.gruppe === "kraeuter";
     gtHinweis(`${kraut ? "🌿" : l.a.sym} ${l.a.dein} ${l.a.t} ${kraut ? "ist erntereif" : l.a.fertig}! Lust auf ${GT_REZEPTE[p.art].lust}?`, "📖 Rezept ansehen", () => gtRezept(p.art), 0, merken);
@@ -260,7 +279,16 @@ async function gartenStart(tuetchen = false) {
   gtStil(); gtAusSpeicher();
   if (GT.g) gtZeigen(); else blattAuf("gtBlatt", `<h3 style="margin:0">🌱 Mein Garten</h3><p class="hinweis">⏳ Der Garten wird geholt …</p>`);
   try { await gtLaden(true); gtZeigen(); } catch (e) { if (!GT.g) blattAuf("gtBlatt", `<h3 style="margin:0">🌱 Mein Garten</h3><p class="hinweis">⚠️ Gerade nicht erreichbar: ${esc(e?.message || String(e))}</p><div class="knoepfe"><button class="knopf haupt" onclick="fensterZu($('gtBlatt'))">Schließen</button></div>`); return; }
-  if (tuetchen && GT.g.offen > 0) gtTuetchen();
+  if (tuetchen && GT.g.offen > 0) return gtTuetchen();
+  await gtClubNachfragen();
+}
+// KC-CLUB-GARTEN-CLUBFRAGE-NACHHOLEN (Fund Hansi 1.1.2027: „Im Club-Garten gibt es keinen Garten von Karla“ – sie hatte ihr Neujahrstütchen gesät, die App
+// aber geschlossen, bevor die Frage „für den Club-Garten freigeben?“ kam; die Frage kam danach nie wieder): Wer Pflanzen hat und noch nie gefragt wurde,
+// wird beim nächsten Öffnen des Gartens gefragt. Die Antwort bleibt die Entscheidung des Mitglieds (nichts wird ungefragt freigegeben).
+async function gtClubNachfragen() {
+  const g = GT.g; if (!g || g.clubGefragt || !(g.pflanzen || []).length || !$("gtBlatt")) return;
+  const ja = await frage("🏡 Gibst du deine Pflanzen für den Club-Garten frei?\n\nDann sehen alle Mitglieder im Club-Garten deine Pflanzen mit deinem Vornamen. Du kannst das jederzeit wieder ausschalten.", { ja: "🏡 Ja, freigeben", nein: "Nein, nur für mich" });
+  try { gtMerken(await api("garten_club", { an: !!ja })); GT.club = null; gtZeigen(); if (ja) melde("🏡 Deine Pflanzen stehen jetzt im Club-Garten."); } catch (e) { meldeFehler(e); }
 }
 function gtZeigen() {
   const g = GT.g; if (!g) return;
@@ -286,11 +314,23 @@ function gtZeigen() {
     <p class="hinweis" style="margin:2px 0 6px">Keine Sorge: Deine Pflanzen gehen nie ein. Ohne Wasser wachsen sie nur langsamer.</p>
     <div class="knoepfe"><button class="knopf" onclick="gtClubgarten()">🏡 Club-Garten ansehen</button><button class="knopf haupt" onclick="fensterZu($('gtBlatt'))">Schließen</button></div>`);
 }
-function gtTuetchen() {
-  const g = GT.g; if (!g?.offen) return;
-  const da = new Set(g.pflanzen.map((p) => p.art));
+// 4.175.0 KC-CLUB-NEUJAHRSTUETCHEN: für den Neujahrsgruß (app.js): null = kein Tütchen da. Nicht in der Vorschau: gilt als gezeigt, die Erinnerung kommt frühestens in 3 Tagen
+async function gartenNeujahr(vorschau = false) {
+  if (vorschau) gtMerken(await api("garten_tag", { vorschau: true })); else await gtLaden(true);
+  const g = GT.g; if (!g?.neujahr || (!vorschau && !(g.offen > 0))) return null;
+  if (!vorschau) try { localStorage.setItem(GT_TUETE_MERK, JSON.stringify({ offen: g.offen, am: heuteIso(), mal: 0 })); } catch (e) { stillFehler(e); }
+  return { gaerten: g.neujahr.gaerten, pflanzen: g.neujahr.pflanzen, eigene: g.pflanzen.length };
+}
+async function gartenNeujahrWahl(vorschau = false) { await gartenStart(!vorschau); if (vorschau) gtTuetchen(true); }
+const gtVorschauWahl = () => melde("Vorschau – hier wird nichts gesät. Das Tütchen gibt es vom 1. bis 6. Januar.");
+function gtTuetchen(vorschau = false) {
+  const g = GT.g; if (!g?.offen && !vorschau) return;
+  const da = new Set(vorschau ? [] : g.pflanzen.map((p) => p.art)), nj = vorschau || !!g.neujahr;
+  const klee = vorschau || (g.taten || []).some((x) => String(x).startsWith("neujahr-")) ? GT_ARTEN.filter((a) => a.gruppe === "neujahr" && !da.has(a.id)) : []; // nur mit Neujahrstütchen, einmal
+  const wahl = vorschau ? "gtVorschauWahl" : "gtWahl", gruppen = nj ? [...GT_GRUPPEN].sort(([x], [y]) => (y === "kraeuter") - (x === "kraeuter")) : GT_GRUPPEN; // zu Neujahr Kräuter zuerst
   blattAuf("gtTuete", `<h3 style="margin:0">🎁 Dein virtuelles Samentütchen</h3><p class="hinweis" style="margin:4px 0 8px">Such dir aus, was in deinem Garten in der App wachsen soll (virtuell – nicht in echt):</p>
-    ${GT_GRUPPEN.map(([gr, titel]) => `<h4 style="margin:8px 0 4px">${titel}</h4><div class="gt-wahl">${GT_ARTEN.filter((a) => a.gruppe === gr).map((a) => `<button type="button" class="gt-wahl-k" ${da.has(a.id) ? 'disabled title="wächst schon bei dir"' : ""} onclick="gtWahl('${a.id}')">${gtSvg(a.id, 4)}<b>${a.sym} ${esc(a.t)}</b><small>${da.has(a.id) ? "wächst schon bei dir" : `gut ${Math.round(a.tage / 7)} Wochen`}</small></button>`).join("")}</div>`).join("")}
+    ${klee.map((a) => `<h4 style="margin:8px 0 4px">🥂 Nur zu Neujahr – selten</h4><button type="button" class="gt-wahl-k gt-nj" onclick="${wahl}('${a.id}')">${gtSvg(a.id, 4)}<b>${a.sym} ${esc(a.t)}</b><small>${esc(a.info)}</small><small>in ${a.tage} Tagen voll da · 📖 mit Rezept: ${esc(GT_REZEPTE[a.id].t)}</small></button>`).join("")}
+    ${gruppen.map(([gr, titel]) => `<h4 style="margin:8px 0 4px">${titel}</h4><div class="gt-wahl">${GT_ARTEN.filter((a) => a.gruppe === gr).map((a) => `<button type="button" class="gt-wahl-k" ${da.has(a.id) ? 'disabled title="wächst schon bei dir"' : ""} onclick="${wahl}('${a.id}')">${gtSvg(a.id, 4)}<b>${a.sym} ${esc(a.t)}</b><small>${da.has(a.id) ? "wächst schon bei dir" : nj && gr === "kraeuter" ? `reif in ${a.tage} Tagen · 📖 Rezept` : `gut ${Math.round(a.tage / 7)} Wochen`}</small></button>`).join("")}</div>`).join("")}
     <div class="knoepfe"><button class="knopf haupt" onclick="fensterZu($('gtTuete'))">Später</button></div>`);
   $("gtTuete").querySelector(".blatt-innen")?.classList.add("gt-tuete-auf");
 }
@@ -300,9 +340,9 @@ async function gtWahl(art) {
   let r; try { r = await api("garten_saeen", { art }); } catch (e) { return meldeFehler(e); }
   fensterZu($("gtTuete")); gtMerken(r);
   await gtSaeFilm(a);
-  gtZeigen(); melde(`🌱 Gesät! In den nächsten Tagen siehst du, wie deine ${a.t} wächst.`);
+  gtZeigen(); melde(`🌱 Gesät! In den nächsten Tagen siehst du, wie ${a.dein.toLowerCase()} ${a.t} wächst.`);
   if (!GT.g.clubGefragt) { // Wunsch Hansi: nach dem Säen fragen, ob die Pflanze in den Club-Garten darf
-    const ja = await frage(`🏡 Gibst du deine Pflanzen für den Club-Garten frei?\n\nDann sehen alle Mitglieder im Club-Garten deine ${a.t} mit deinem Vornamen. Du kannst das jederzeit wieder ausschalten.`, { ja: "🏡 Ja, freigeben", nein: "Nein, nur für mich" });
+    const ja = await frage(`🏡 Gibst du deine Pflanzen für den Club-Garten frei?\n\nDann sehen alle Mitglieder im Club-Garten deine Pflanze (${a.t}) mit deinem Vornamen. Du kannst das jederzeit wieder ausschalten.`, { ja: "🏡 Ja, freigeben", nein: "Nein, nur für mich" });
     try { gtMerken(await api("garten_club", { an: !!ja })); gtZeigen(); } catch (e) { meldeFehler(e); }
   }
 }
@@ -351,7 +391,7 @@ function gtGebBuehne(f, p, name = "") {
 }
 // 4.69.0 KC-CLUB-BLUMEN-FOTOS (Wunsch Hansi 16.12.2026 „Gibt es echte Fotos von den seltenen Blumen? … fest in der App unter Fotos, nur für mich“ –
 // „damit das morgen bei Klaus schon klappt“): je Geburtstagsblume ein echtes Foto (Wikimedia Commons, freie Lizenz) fest in der App (lib/blumen/<art>.jpg),
-// nur beim Antippen geladen, keine Abfrage. Admin: Album „🌸 Seltene Blumen“ unter Fotos; Geburtstagskind: „📷 Echtes Foto“ an der eigenen Geburtstagsblume.
+// nur beim Antippen geladen, keine Abfrage. Admin: Album „🌸 Seltene Blumen“ unter Fotos; „📷 Echtes Foto“ an der eigenen Geburtstagsblume und (4.113.0) an allen im Club-Garten.
 // Nennung von Fotograf und Lizenz immer unter dem Foto (Lizenzpflicht).
 const GT_FOTOS = {
   edelweiss: { datei: "Alpen_Edelweiß,_Leontopodium_alpinum_2.JPG", von: "Friedrich Böhringer", lizenz: "CC BY-SA 2.5" }, himalayamohn: { datei: "Himalayan_blue_poppy_in_a_Scottish_garden.jpg", von: "DeFacto", lizenz: "CC BY-SA 4.0" },
@@ -364,6 +404,8 @@ const GT_FOTOS = {
   jadewein: { datei: "Strongylodon_macrobotrys,_Bagong_Silang,_Los_Baños,_Laguna,_Philippines_1.jpg", von: "andrewholle (iNaturalist)", lizenz: "CC0" },
 }; // Fotograf und Lizenz laut Wikimedia-Commons-Dateiseite (geprüft 16.12.2026)
 const gtFotoDa = (art) => !!GT_FOTOS[art];
+// 4.113.0 KC-CLUB-GARTEN-FOTO-ALLE (Wunsch Hansi 22.12.2026): echtes Foto auch im Club-Garten, an den Geburtstagsblumen (und Ablegern) aller Mitglieder
+const gtFotoKnopf = (art) => gtFotoDa(art) ? `<button type="button" class="knopf klein" onclick="gtEchtesFoto('${esc(art)}')">📷 Echtes Foto</button>` : "";
 function gtFotoNennung(art) { const f = GT_FOTOS[art]; return f ? `📷 Foto: ${esc(f.von)} · ${esc(f.lizenz)} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.datei)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>` : ""; }
 function gtEchtesFoto(art) {
   const a = gtArt(art), f = GT_FOTOS[art]; if (!a || !f) return; gtStil();
@@ -415,7 +457,7 @@ async function gtClubgarten() {
 // KC-CLUB-GARTEN-CLUBANSICHT (Wunsch Hansi 28.11.2026 „A – nach Beeten, aber mit Auswahl: Annes Garten sehen, wer hat welche Pflanzen,
 // welche sind reif zum Ernten und können bald in ein Rezept“): Beete je Gruppe, jede Art nur einmal (Anzahl, ✂️ erntereif, aufklappbar mit Namen);
 // Auswahl: 🌿 Alle Beete · ✂️ Erntereif & bald reif · 👤 Garten von … · 🔎 Wer hat …  – passt immer auf eine Handyseite.
-const GT_BEETE = [["geburtstag", "🎂 Geburtstagsblumen"], ["kraeuter", "🌿 Kräuterbeet"], ["straeucher", "🍒 Sträucher"], ["baeume", "🍎 Obstbäume"], ["blumen", "🌸 Blumenwiese"]];
+const GT_BEETE = [["geburtstag", "🎂 Geburtstagsblumen"], ["neujahr", "🍀 Glücksklee zu Neujahr"], ["kraeuter", "🌿 Kräuterbeet"], ["straeucher", "🍒 Sträucher"], ["baeume", "🍎 Obstbäume"], ["blumen", "🌸 Blumenwiese"]];
 function gtClubDaten() {
   const j = Date.parse(GT.club?.jetzt) || Date.now();
   return (GT.club?.beete || []).flatMap((b) => b.pflanzen.map((p) => ({ p, b, l: gtLage({ ...p, geduengt: p.stand }, b.automatik, j) })));
@@ -432,13 +474,13 @@ function gtClubZeigen() {
   // eine Zeile je Art: Bild in der größten Stufe, Anzahl, erntereif, aufklappbar mit Namen
   const artZeile = (art, liste, offen = false) => { const a = gtArt(art), st = Math.max(...liste.map((x) => x.l.stufe)), nr = liste.filter((x) => x.l.stufe === 4).length;
     return `<details class="gt-art"${offen ? " open" : ""}><summary>${gtSvg(art, st)}<span><b>${a.sym} ${esc(a.t)} ×${liste.length}</b>${a.gruppe === "geburtstag" ? '<small class="gt-geb-zeile">🎂 Geburtstagsblume</small>' : ""}${nr ? `<small>${a.gruppe === "blumen" || a.gruppe === "geburtstag" ? `🌸 ${nr} blüh${nr === 1 ? "t" : "en"}` : `✂️ ${nr} reif`}</small>` : ""}${liste.some((x) => x.b.ich) ? "<small>⭐ auch bei dir</small>" : ""}</span></summary>
-      <p class="hinweis">${wer(liste)}</p>${nr && GT_REZEPTE[art] ? `<button type="button" class="knopf klein" onclick="gtRezept('${art}')">📖 ${esc(GT_REZEPTE[art].t)}</button>` : ""}</details>`; };
+      <p class="hinweis">${wer(liste)}</p>${nr && GT_REZEPTE[art] ? `<button type="button" class="knopf klein" onclick="gtRezept('${art}')">📖 ${esc(GT_REZEPTE[art].t)}</button>` : ""}${gtFotoKnopf(art)}</details>`; };
   const nachArt = (liste) => { const m = new Map(); for (const x of liste) { if (!m.has(x.p.art)) m.set(x.p.art, []); m.get(x.p.art).push(x); } return m; };
   let inhalt = "";
   if (!alle.length) inhalt = '<p class="hinweis">Noch hat niemand seine Pflanzen in den Club-Garten gestellt.</p>';
   else if (cf.modus === "person") {
     const meine = alle.filter((x) => x.b.name === cf.wert);
-    inhalt = meine.length ? `<div class="gt-wiese">${meine.map((x) => `<div class="gt-karte klein${x.l.a.gruppe === "geburtstag" ? (x.p.ableger ? " gt-ableger" : " gt-geb") : ""}">${gtSvg(x.p.art, x.l.stufe, x.l.haengt, false, !!x.p.ableger)}<b>${x.l.a.sym} ${esc(x.l.a.t)}</b>${gtGebZeile(x.p, x.l.a)}<small>${esc(x.l.text)}</small>${x.l.stufe === 4 && GT_REZEPTE[x.p.art] ? `<button type="button" class="knopf klein" onclick="gtRezept('${x.p.art}')">📖 Rezept</button>` : ""}</div>`).join("")}</div>` : '<p class="hinweis">Keine freigegebenen Pflanzen.</p>';
+    inhalt = meine.length ? `<div class="gt-wiese">${meine.map((x) => `<div class="gt-karte klein${x.l.a.gruppe === "geburtstag" ? (x.p.ableger ? " gt-ableger" : " gt-geb") : ""}">${gtSvg(x.p.art, x.l.stufe, x.l.haengt, false, !!x.p.ableger)}<b>${x.l.a.sym} ${esc(x.l.a.t)}</b>${gtGebZeile(x.p, x.l.a)}<small>${esc(x.l.text)}</small>${x.l.stufe === 4 && GT_REZEPTE[x.p.art] ? `<button type="button" class="knopf klein" onclick="gtRezept('${x.p.art}')">📖 Rezept</button>` : ""}${gtFotoKnopf(x.p.art)}</div>`).join("")}</div>` : '<p class="hinweis">Keine freigegebenen Pflanzen.</p>';
   } else if (cf.modus === "art") {
     const liste = alle.filter((x) => x.p.art === cf.wert);
     inhalt = liste.length ? artZeile(cf.wert, liste, true) : '<p class="hinweis">Diese Pflanze wächst gerade bei niemandem.</p>';
@@ -486,7 +528,7 @@ function gtStil() {
 .gt-geb-knopf{border:2px solid #d4a017;background:linear-gradient(90deg,#fff3c4,#ffe0ec)}.gt-tuete{font-size:2rem;animation:gtWackel 1.4s ease-in-out infinite}
 @keyframes gtWackel{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .gt-wahl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gt-wahl-k{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;border:1px solid #0002;background:var(--karte);color:inherit;cursor:pointer;font:inherit}
-.gt-wahl-k .gt-bild{width:64px}.gt-wahl-k small{font-size:.72rem;opacity:.75}.gt-wahl-k:disabled{opacity:.45;cursor:default}
+.gt-nj{width:100%;border:2px solid #4caf50;background:linear-gradient(#f0faef,var(--karte))}:root.dunkel .gt-nj{background:linear-gradient(#17301a,var(--karte))}.gt-wahl-k .gt-bild{width:64px}.gt-nj .gt-bild{width:96px}.gt-wahl-k small{font-size:.72rem;opacity:.75}.gt-wahl-k:disabled{opacity:.45;cursor:default}
 .gt-tuete-auf{animation:gtAuf .45s ease-out}@keyframes gtAuf{from{transform:scaleY(.6) translateY(-30px);opacity:0}to{transform:none;opacity:1}}
 .gt-hinweis{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:flex;gap:8px;align-items:center;max-width:min(94vw,520px);padding:10px 12px;border-radius:14px;background:var(--karte,#fff);color:inherit;box-shadow:0 6px 22px #0004;border-left:5px solid #4f8a4b;animation:gtAuf .35s ease-out}
 .gt-hinweis span{flex:1;font-weight:600}.gt-zu{border:0;background:none;font-size:1.1rem;cursor:pointer;color:inherit;padding:4px}
@@ -558,7 +600,7 @@ async function gtAblegerVerschenken() {
 }
 function gtAblegerWeg(id, weiter) {
   if (INIT?.ableger) INIT.ableger.geschenke = (INIT.ableger.geschenke || []).filter((y) => y.id !== id);
-  try { ilZeigen(); } catch {}
+  try { ilZeigen(); } catch (e) { stillFehler(e); }
   const n = weiter && INIT?.ableger?.geschenke?.[0]; if (n) setTimeout(() => gtAblegerGeschenk(n.id), 900); // weitere Ableger gleich danach
 }
 function gtAblegerGeschenk(id) {

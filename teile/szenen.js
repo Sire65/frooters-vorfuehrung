@@ -63,11 +63,11 @@ function jzbWeiter() {
 // Bedienung nur noch 12 (sieht gleich aus, die Bewegung rechnet mit der echten Zeit), Auflösung höchstens 1,5-fach.
 const JZB_FPS = 30, JZB_FPS_RUHE = 12, JZB_RUHE_MS = 45000, JZB_STEHEN_MS = 180000; // 2.361.0: nach 3 Min. ohne Bedienung steht das Bild ganz still
 ["pointerdown", "keydown", "wheel"].forEach((t) => addEventListener(t, () => { jzbBedient = Date.now(); }, { passive: true, capture: true }));
-try { navigator.getBattery?.().then((b) => { const f = () => { jzbAkkuKnapp = !b.charging && b.level < .3; }; f(); b.addEventListener("levelchange", f); b.addEventListener("chargingchange", f); }).catch(() => {}); } catch {}
+try { navigator.getBattery?.().then((b) => { const f = () => { jzbAkkuKnapp = !b.charging && b.level < .3; }; f(); b.addEventListener("levelchange", f); b.addEventListener("chargingchange", f); }).catch(stillFehler); } catch (e) { stillFehler(e); }
 // 2.337.0 KC-CLUB-AKKU-2 (Gesamtprüfung: Messung Startseite in Ruhe ≈ 8 % Rechenzeit, davon die Hälfte dauernd laufende Rahmen-„Ameisen“
 // und atmende Lämpchen): nach derselben Ruhezeit (oder bei knappem Akku) halten diese Endlos-Animationen an – sichtbar bleiben sie,
 // nur stehend. Beim ersten Antippen laufen sie sofort weiter.
-setInterval(() => { try { document.documentElement.classList.toggle("kc-ruhe", jzbAkkuKnapp || Date.now() - jzbBedient > JZB_RUHE_MS); } catch {} }, 5000);
+setInterval(() => { try { document.documentElement.classList.toggle("kc-ruhe", jzbAkkuKnapp || Date.now() - jzbBedient > JZB_RUHE_MS); } catch (e) { stillFehler(e); } }, 5000);
 addEventListener("pointerdown", () => document.documentElement.classList.remove("kc-ruhe"), { passive: true, capture: true });
 // 2.358.0 KC-CLUB-AKKU-3: eine Vorschau läuft nur noch 2 Minuten mit voller Bildrate (vorher dauerhaft), danach wie sonst sparsam;
 // nach 15 Minuten endet sie von selbst (vorher blieb sie bis „beenden“ oder Neustart – auch der Grund für Hansis 30 % Akku in kurzer Zeit)
@@ -81,7 +81,7 @@ const jzbFps = () => ((JZB.vorschau && Date.now() - (JZB.vorschauSeit || 0) < 12
 const jzbStehen = () => !(JZB.vorschau && Date.now() - (JZB.vorschauSeit || 0) < 120000) && !(JZB.saison === "kirmes" && jzbSimJueFeuerwerk()) && Date.now() - jzbBedient > JZB_STEHEN_MS; // 2.617.0: Sim-Jü-Feuerwerk läuft durch
 ["pointerdown", "keydown", "wheel"].forEach((t) => addEventListener(t, () => { if (JZB.steht) { JZB.steht = false; JZB.letzt = 0; jzbWeiter(); } }, { passive: true }));
 setInterval(() => { try { if ((JZB.vorschau || JZB.extra) && JZB.vorschauSeit && Date.now() - JZB.vorschauSeit > 15 * 60000) { JZB.vorschauSeit = 0; // still beenden – ohne auf die Startseite zu springen
-  JZB.vorschau = ""; JZB.extra = ""; JZB.eisName = null; JZB.eisStueck = null; JZB.nussName = null; if (aktuelleAnsicht === "start") jahreszeitKopf(); jzVorschauLeiste(); } } catch {} }, 30000);
+  JZB.vorschau = ""; JZB.extra = ""; JZB.eisName = null; JZB.eisStueck = null; JZB.nussName = null; if (aktuelleAnsicht === "start") jahreszeitKopf(); jzVorschauLeiste(); } } catch (e) { stillFehler(e); } }, 30000);
 function jzbBild(ts) {
   JZB.raf = 0;
   if (!JZB.cv?.isConnected) return jzbStop();
@@ -93,7 +93,7 @@ function jzbBild(ts) {
 }
 function jzbPhase(p) { JZB.phase = p; JZB.pt = 0; }
 function jzbLaufEnde() {
-  const J = JZB; J.lauf++; if (!J.vorschau) try { localStorage.setItem("kc_club_jzLauf", String(J.lauf)); } catch {}
+  const J = JZB; J.lauf++; if (!J.vorschau) try { localStorage.setItem("kc_club_jzLauf", String(J.lauf)); } catch (e) { stillFehler(e); }
   J.boden.fill(0); J.liegt = []; J.mann = null; J.iglu = null; J.sonne = null; J.wind = null; J.besuch = null; J.gegossen = false; J.welk = 0; J.halme = []; J.blumen = []; J.gaeste = J.gaeste.filter((g) => g.typ === "falter" || g.typ === "osterhase"); // 2.337.0: der Osterhase legt seine Eier zu Ende
   jzbPhase("anfang");
 }
@@ -733,9 +733,9 @@ const ROSE_KEY = "kc_club_rose", ROSE_MS = 4500; // 2.714.0: ≈5 s (Takt 5 s �
 // über die Benachrichtigung direkt im Chat/Termin und kamen nie 20 s auf die Startseite. Jetzt: 5 s ruhiger Bildschirm auf JEDER Seite (kein offenes
 // Fenster, in den letzten 4 s nicht getippt – ein Schreibfeld, das nur den Fokus hat, blockiert nicht mehr). Außerhalb der Startseite die Gruß-Variante.
 const ROSE = { ms: 0, letzt: 0, gezeigt: false };
-let ROSE_TIPP = 0; try { document.addEventListener("keydown", () => { ROSE_TIPP = Date.now(); }, true); document.addEventListener("input", () => { ROSE_TIPP = Date.now(); }, true); } catch {}
+let ROSE_TIPP = 0; try { document.addEventListener("keydown", () => { ROSE_TIPP = Date.now(); }, true); document.addEventListener("input", () => { ROSE_TIPP = Date.now(); }, true); } catch (e) { stillFehler(e); }
 const roseLs = () => { try { return JSON.parse(localStorage.getItem(ROSE_KEY) || "null"); } catch { return null; } };
-const roseLsSetzen = (w) => { try { localStorage.setItem(ROSE_KEY, JSON.stringify(w)); } catch {} };
+const roseLsSetzen = (w) => { try { localStorage.setItem(ROSE_KEY, JSON.stringify(w)); } catch (e) { stillFehler(e); } };
 const roseSzeneDa = () => !!(JZB.cv?.isConnected && JZB.saison === "kirmes" && JZB.imBild && JZB.w && jzSimJueZeit() && !SPAR?.an && jzbKirmesVariante() === "riesenrad"); // 2.654.0: nur wenn die Schießbude im Bild ist
 function roseFrei() {
   const tippt = Date.now() - ROSE_TIPP < 4000; // 2.714.0: gerade getippt (nicht bloß Fokus im Schreibfeld)
@@ -743,7 +743,7 @@ function roseFrei() {
 }
 function roseMelden() { // erst wenn sie gezeigt wurde; bei Fehler beim nächsten Start noch einmal
   const s = roseLs(); if (!s || s.gemeldet || !ICH || s.pid !== ICH.person_id) return;
-  api("rose_erhalten").then(() => { roseLsSetzen({ ...s, gemeldet: true }); if (INIT) INIT.rose = false; }).catch(() => {});
+  api("rose_erhalten").then(() => { roseLsSetzen({ ...s, gemeldet: true }); if (INIT) INIT.rose = false; }).catch(stillFehler);
 }
 function roseTakt() {
   const jetzt = Date.now(), d = ROSE.letzt ? Math.min(10000, jetzt - ROSE.letzt) : 0; ROSE.letzt = jetzt;
@@ -754,7 +754,7 @@ function roseTakt() {
   ROSE.gezeigt = true; roseLsSetzen({ pid: ICH.person_id, am: new Date().toISOString(), gemeldet: false });
   roseZeigen(ICH.vorname || String(ICH.name || "").split(" ")[0] || "", aktuelleAnsicht === "start" && roseSzeneDa() ? roseQuelle() : null); roseMelden(); // ohne Szene: Gruß-Variante
 }
-setInterval(() => { try { roseTakt(); } catch {} }, 5000);
+setInterval(() => { try { roseTakt(); } catch (e) { stillFehler(e); } }, 5000);
 function roseQuelle() { // Mitte der Schießbude im Kopfbild (siehe jzbSchiessbudeMalen)
   try { const r = JZB.cv.getBoundingClientRect(), k = JZB.k; return { x: r.left + JZB_RAND + 52 * k, y: r.top + JZB.h - 24 * k }; } catch { return null; }
 }
@@ -868,7 +868,7 @@ function roseZeigen(name, quelle) { // quelle = Punkt der Schießbude; null = Gr
       { duration: 2600, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
     s.animate([{ background: "rgba(20,0,6,0)" }, { background: "rgba(20,0,6,.72)" }], { duration: 1200, fill: "backwards" });
   }
-  setTimeout(() => { try { s.querySelector(".rose-danke").focus(); } catch {} }, still ? 50 : 2600);
+  setTimeout(() => { try { s.querySelector(".rose-danke").focus(); } catch (e) { stillFehler(e); } }, still ? 50 : 2600);
   return s;
 }
 // KC-CLUB-ROSE-ENDE
@@ -1130,7 +1130,7 @@ function jzbClownArt(n, maedchen, junge) { // → { kind, v }: abwechselnd Mädc
 }
 function jzbPlopp() { // 🔊 kurzes „Peng“ beim Platzen (nur ⚙️ Ton an, nicht in der Ruhezeit)
   if (!einst("ton", true) || document.hidden) return;
-  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch {}
+  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch (e) { stillFehler(e); }
   try {
     const A = audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.();
     const t0 = A.currentTime + .02, b = A.createBuffer(1, Math.floor(A.sampleRate * .12), A.sampleRate), d = b.getChannelData(0);
@@ -2968,7 +2968,7 @@ function jzbBsSchritt(F, dt) {
   // 3 – 2 – 1 (Piepton bei Ton an)
   for (const n of [0, 1, 2]) { const z = JZB_BS_ZAEHLEN + n * 1.1; if (t >= z && !W.piep[n]) { W.piep[n] = 1; jzbBsTon("piep", n); } }
   // 💥 Knall
-  if (t >= JZB_BS_KNALL && !W.knall) { W.knall = true; W.blitz = 1; jzbBsTon("knall"); setTimeout(jzbBsSprengen, 90); try { if (einst("ton", true)) navigator.vibrate?.([90, 40, 160]); } catch {} }
+  if (t >= JZB_BS_KNALL && !W.knall) { W.knall = true; W.blitz = 1; jzbBsTon("knall"); setTimeout(jzbBsSprengen, 90); try { if (einst("ton", true)) navigator.vibrate?.([90, 40, 160]); } catch (e) { stillFehler(e); } }
   W.blitz = Math.max(0, W.blitz - dt * 3);
 }
 // ---- Malen ----
@@ -3149,9 +3149,9 @@ function jzbBsSprengen() {
   document.body.appendChild(box);
   jzbBsGlasBruch(); // 2.622.0: danach sieht der ganze Bildschirm aus wie gesprungenes Handyglas
   h.style.visibility = "hidden";
-  try { document.querySelector("#v-start")?.animate([0, 1, 2, 3, 4, 5, 6].map((i) => ({ transform: i === 6 ? "none" : `translate(${z(-7, 7)}px,${z(-5, 5)}px)` })), { duration: 600 }); } catch {}
+  try { document.querySelector("#v-start")?.animate([0, 1, 2, 3, 4, 5, 6].map((i) => ({ transform: i === 6 ? "none" : `translate(${z(-7, 7)}px,${z(-5, 5)}px)` })), { duration: 600 }); } catch (e) { stillFehler(e); }
   setTimeout(() => box.remove(), 2700);
-  setTimeout(() => { h.style.visibility = ""; delete h.dataset.gesprengt; try { h.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: "ease-out" }); } catch {} }, JZB_BS_PAUSE * 1000);
+  setTimeout(() => { h.style.visibility = ""; delete h.dataset.gesprengt; try { h.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: "ease-out" }); } catch (e) { stillFehler(e); } }, JZB_BS_PAUSE * 1000);
 }
 // 2.622.0 KC-CLUB-BAUSTELLE-GLASBRUCH (Wunsch Hansi „nach der Sprengung, als wenn der ganze Handy-Bildschirm kaputt ist – das ganze Glas gesprungen,
 // Spider-App, wie wenn ein Handy runtergefallen ist“): über den ganzen Bildschirm legt sich ein Spinnennetz aus Sprüngen – vom Aufschlagpunkt
@@ -3187,14 +3187,14 @@ function jzbBsGlasBruch() {
       ${wege.map((w) => `<path class="bs-riss" d="${w.d}" pathLength="1" stroke="rgba(255,255,255,.9)" stroke-width="${w.w.toFixed(2)}"/>`).join("")}
     </g>${splitter}<circle cx="${ix}" cy="${iy}" r="5" fill="rgba(255,255,255,.55)"/></svg>`;
   document.body.appendChild(box);
-  try { box.querySelectorAll("path").forEach((p, i) => { p.style.strokeDasharray = "1"; p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 160 + (i % 9) * 22, easing: "ease-out", fill: "both" }); }); } catch {}
+  try { box.querySelectorAll("path").forEach((p, i) => { p.style.strokeDasharray = "1"; p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 160 + (i % 9) * 22, easing: "ease-out", fill: "both" }); }); } catch (e) { stillFehler(e); }
   setTimeout(() => { try { box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, fill: "forwards" }).onfinish = () => box.remove(); } catch { box.remove(); } }, 4600);
   setTimeout(() => box.remove(), 6500);
 }
 // 🔊 Ton (nur ⚙️ Ton an, nicht in der Ruhezeit): Piepen beim Zählen, Rumms + klirrendes Glas beim Knall
 function jzbBsTon(art, n = 0) {
   if (!einst("ton", true) || document.hidden) return;
-  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch {}
+  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch (e) { stillFehler(e); }
   let A; try { A = audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.(); } catch { return; }
   const t0 = A.currentTime + .02, sr = A.sampleRate, aus = A.destination;
   const rausch = (sek) => { const b = A.createBuffer(1, Math.max(1, Math.floor(sr * sek)), sr), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
@@ -4905,6 +4905,29 @@ function jahreszeitVorschau(art, extra) { // extra (2.249.0): nikolaus, regen, t
 // Ein Lauf ≈ 60 s: Schwarzlicht flackert an → DJ legt auf, Kugel dreht, 4 Tänzer → Twinkey-Solo im Spot → alle tanzen → Nebelmaschine, alles versinkt
 // im Nebel → Nebel lichtet sich, leer, Licht aus. Ein Zeichen-Baustein für Kopf (JZB, Spar-Regeln von jzbFps/jzbStehen) und Bühne (dsBuehne*).
 // Sparsam: höchstens 24 Lichtpunkte und 12 Nebelwolken, Leuchten ohne shadowBlur (breiter halbdurchsichtiger Strich darunter).
+const DISCO_LASER = [[8, 13], [29, 34]]; // Laser-Zeiten im Lauf (Sekunden)
+// KC-CLUB-DISCO-STROBO (Hansi 31.12.2026: „Stroboskop-Effekt in die Disco – aber nur kurz, nicht zu oft und nicht zusammen mit Laser“ → Konzept →
+// „vor Nebel, Schalter an, ja trotzdem laufen“): einmal je Lauf, 2 Sekunden, nach dem zweiten Laser und vor dem Nebel. Bewusst sanft: höchstens
+// 3 Blitze je Sekunde (anerkannte Grenze für Bildschirme), kein hartes Vollweiß, nur im Kopf bzw. auf der Bühne – nie über den ganzen Bildschirm.
+// Abschaltbar: ⚙️ → ✨ Effekte → „⚡ Stroboskop in der Disco“ (je Gerät, ab Werk an; läuft wie die ganze Szene auch bei „Bewegung reduzieren“).
+// Nachgebessert (Hansi 31.12.2026: „Der Stroboskop-Effekt kommt noch nicht gut zur Geltung! Das muss besser werden“): 3 statt 2 Sekunden; jeder Blitz
+// ist kurz und hell und klingt ab, dazwischen ist es fast schwarz; die Tänzer bewegen sich nur noch von Blitz zu Blitz (eingefrorene Einzelbilder –
+// das macht das Stroboskop aus); Spots und Lichtpunkte sind in der Zeit aus. Die Grenze von 3 Blitzen je Sekunde bleibt.
+// Zweite Nachbesserung (Hansi 31.12.2026: „Der Stroboskop-Effekt sollte kommen, wenn der Nebel da ist, und der Nebel muss rechts vom Discjockey aus
+// einer Nebelmaschine kommen“): Stroboskop jetzt im Nebel (Sekunde 41–44), die Blitze lassen den Nebel aufleuchten. Die Nebelmaschine steht rechts
+// neben dem DJ-Pult und pustet nach rechts über die Tanzfläche (discoNebelOrt).
+const discoNebelOrt = (w, h, k) => ({ x: w * .04 + Math.min(70 * k, w * .2) + 6 * k, y: h - 6 * k }); // linke untere Ecke der Maschine (Boden)
+const DISCO_STROBO = [41, 44], DISCO_STROBO_HZ = 3, DISCO_STROBO_AN = .12, DISCO_STROBO_NACH = .42, DISCO_STROBO_HELL = .85, DISCO_STROBO_DUNKEL = .88;
+const discoStroboAn = () => { try { return typeof einst !== "function" || einst("discoStrobo", true); } catch { return true; } };
+function discoStrobo(t) { // 0 = kein Stroboskop · > 0 = Blitz (Deckkraft Weiß) · < 0 = Dunkelphase zwischen den Blitzen (Deckkraft Schwarz)
+  if (t < DISCO_STROBO[0] || t >= DISCO_STROBO[1]) return 0;
+  const p = ((t - DISCO_STROBO[0]) * DISCO_STROBO_HZ) % 1; // Stelle im Takt: Blitz → Abklingen (die Szene ist kurz klar zu sehen) → dunkel
+  return p < DISCO_STROBO_AN ? DISCO_STROBO_HELL : p < DISCO_STROBO_NACH ? Math.max(.001, DISCO_STROBO_HELL * .5 * (1 - (p - DISCO_STROBO_AN) / (DISCO_STROBO_NACH - DISCO_STROBO_AN))) : -DISCO_STROBO_DUNKEL;
+}
+function discoStroboZeit(t, T) { // Tänzer-Zeit: im Stroboskop springt sie nur bei jedem Blitz weiter (sonst unverändert)
+  if (t < DISCO_STROBO[0] || t >= DISCO_STROBO[1] || !discoStroboAn()) return T;
+  return T - (((t - DISCO_STROBO[0]) * DISCO_STROBO_HZ) % 1) / DISCO_STROBO_HZ;
+}
 const DISCO_DAUER = 60, DISCO_SOLO = [16, 28], DISCO_NEBEL = [38, 50], DISCO_NEON = ["#ff3df2", "#39f3ff", "#b6ff3b", "#ffe14d", "#ff7a3d"];
 const DISCO_TAENZER = [{ x: .36, f: "#39f3ff", haut: "#f1c7a3", art: 0, haar: "#3b2416", zopf: false }, { x: .47, f: "#ff3df2", haut: "#c98d63", art: 1, haar: "#1d1d1d", zopf: true },
   { x: .6, f: "#b6ff3b", haut: "#f5d2b8", art: 2, haar: "#c98b3a", zopf: true }, { x: .71, f: "#ffe14d", haut: "#8d5a3b", art: 3, haar: "#1d1d1d", zopf: false }];
@@ -4916,7 +4939,7 @@ function discoSchritt(D, dt, w, h, k) { // gibt true zurück, wenn der Lauf zu E
   D.t += dt; const t = D.t;
   const dicht = t < DISCO_NEBEL[0] ? 0 : t < DISCO_NEBEL[1] ? (t - DISCO_NEBEL[0]) / (DISCO_NEBEL[1] - DISCO_NEBEL[0]) : Math.max(0, 1 - (t - DISCO_NEBEL[1]) / 5);
   if (t > DISCO_NEBEL[0] - 1 && t < DISCO_NEBEL[1] && (D.nebelUhr -= dt) <= 0) { // Maschine pustet: eine freie Wolke wird neu geboren
-    D.nebelUhr = .45; const n = D.nebel.find((x) => !x.an); if (n) Object.assign(n, { an: true, x: w - 34 * k, y: h - 10 * k, r: 8 * k, vx: -(22 + Math.random() * 20) * k, vy: -(2 + Math.random() * 5) * k }); }
+    D.nebelUhr = .45; const n = D.nebel.find((x) => !x.an); if (n) { const m = discoNebelOrt(w, h, k); Object.assign(n, { an: true, x: m.x + 30 * k, y: m.y - 8 * k, r: 9 * k, vx: (26 + Math.random() * 26) * k, vy: -(2 + Math.random() * 6) * k }); } }
   for (const n of D.nebel) { if (!n.an) continue; n.x += n.vx * dt; n.y = Math.max(h * .2, n.y + n.vy * dt * (1 + dicht * 3)); n.r = Math.min(70 * k, n.r + 9 * k * dt); n.vx *= 1 - .25 * dt;
     if (t > DISCO_NEBEL[1] + 5) n.an = false; }
   return t >= DISCO_DAUER;
@@ -4942,8 +4965,9 @@ function discoFigur(c, x, boden, s, f, tz, art, sicht, kochKopf) { // Tänzer (F
     c.fillStyle = d.haar; c.beginPath(); c.arc(hx, sch[1] - 7.5 * s, 5.2 * s, Math.PI, 0); c.fill(); if (d.zopf) { c.beginPath(); c.arc(hx + 5 * s, sch[1] - 4 * s, 2.4 * s, 0, 7); c.fill(); } }
   c.globalAlpha = 1;
 }
-function discoMalen(c, D, w, h, k, T, a = 1) { // ganze Szene; T: laufende Zeit für Drehungen; a: Gesamt-Deckkraft
+function discoMalen(c, D, w, h, k, T, a = 1, o = {}) { // ganze Szene; T: laufende Zeit für Drehungen; a: Gesamt-Deckkraft; o.kugelY/o.kugelR: Kugel tiefer/größer (Kopf)
   const t = D.t, flacker = t < 4 ? (t < 1 ? 0 : (Math.sin(t * 31) > .2 || t > 3.2 ? 1 : .25) * Math.min(1, (t - 1) / 2)) : t > DISCO_DAUER - 4 ? Math.max(0, (DISCO_DAUER - t) / 4) : 1;
+  const strobo = discoStroboAn() && discoStrobo(t) !== 0, Tt = discoStroboZeit(t, T); // KC-CLUB-DISCO-STROBO
   const uv = flacker * a, tanz = t > 4 && t < DISCO_NEBEL[1] + 1, solo = t >= DISCO_SOLO[0] && t < DISCO_SOLO[1];
   const dicht = t < DISCO_NEBEL[0] ? 0 : t < DISCO_NEBEL[1] ? (t - DISCO_NEBEL[0]) / (DISCO_NEBEL[1] - DISCO_NEBEL[0]) : Math.max(0, 1 - (t - DISCO_NEBEL[1]) / 5);
   const boden = h - 6 * k, s = k * 1.05;
@@ -4954,18 +4978,31 @@ function discoMalen(c, D, w, h, k, T, a = 1) { // ganze Szene; T: laufende Zeit 
   const fl = w * .3, fr = w * .8, n = 10, kw = (fr - fl) / n;
   for (let i = 0; i < n; i++) { c.globalAlpha = (tanz ? .5 : .14) * uv; c.fillStyle = DISCO_NEON[(i + Math.floor(T * 2.2)) % DISCO_NEON.length]; c.fillRect(fl + i * kw, boden + 1 * k, kw - 1, 5 * k); }
   // Lichtpunkte der Kugel (wandern über alles)
-  const kx = w * .5, ky = 14 * k;
-  if (tanz) for (const p of D.flecken) { const wi = p.a + T * .5; c.globalAlpha = .5 * uv; c.fillStyle = p.f; c.beginPath(); c.arc(kx + Math.cos(wi) * p.d * w * .55, ky + 24 * k + Math.sin(wi) * p.d * h * .45, 1.8 * k, 0, 7); c.fill(); }
-  // Diskokugel
-  c.globalAlpha = a; c.strokeStyle = "#8a8aa0"; c.lineWidth = 1; c.beginPath(); c.moveTo(kx, 0); c.lineTo(kx, ky - 8 * k); c.stroke();
-  c.save(); c.translate(kx, ky); c.beginPath(); c.arc(0, 0, 8 * k, 0, 7); c.clip(); const q = 3 * k;
-  for (let i = -3; i < 3; i++) for (let j = -3; j < 3; j++) { const v = (i * 3 + j * 5 + Math.floor(T * 5)) % 4; c.fillStyle = v === 0 ? "#ffffff" : v === 1 ? "#d6dcff" : v === 2 ? "#9aa0c0" : "#6c7290"; c.fillRect(i * q, j * q, q - .5, q - .5); }
+  // KC-CLUB-SILVESTER-SCHOENER (Hansi 31.12.2026 „Spiegelkugel und Spot sollen tiefer und besser zu sehen sein“): Kugel größer mit Lichthof, die
+  // Lichtpunkte größer und heller, und bunte Spots aus der Kugel schon beim Tanzen (nicht erst im Nebel). Der Kopf hängt sie über o.kugelY tiefer.
+  const kx = w * .5, ky = o.kugelY ?? 14 * k, kr = o.kugelR ?? 10 * k;
+  if (tanz && !strobo) { c.save(); c.globalCompositeOperation = "lighter"; // Spots: vier bunte Lichtkegel schwenken aus der Kugel über die Tanzfläche
+    for (let i = 0; i < 4; i++) { const wi = Math.sin(T * .9 + i * 1.7) * .75, b = .1; c.globalAlpha = .17 * uv; c.fillStyle = DISCO_NEON[(i + Math.floor(T * .5)) % DISCO_NEON.length];
+      c.beginPath(); c.moveTo(kx, ky); c.lineTo(kx + Math.sin(wi - b) * h * 2, ky + Math.cos(wi - b) * h * 2); c.lineTo(kx + Math.sin(wi + b) * h * 2, ky + Math.cos(wi + b) * h * 2); c.closePath(); c.fill(); } c.restore(); }
+  if (tanz && !strobo) for (const p of D.flecken) { const wi = p.a + T * .5; c.globalAlpha = .8 * uv; c.fillStyle = p.f; c.beginPath(); c.arc(kx + Math.cos(wi) * p.d * w * .55, ky + kr + Math.sin(wi) * p.d * Math.min(h * .45, h - ky - kr), 2.6 * k, 0, 7); c.fill(); }
+  // Diskokugel mit Lichthof
+  c.globalAlpha = a; c.strokeStyle = "#8a8aa0"; c.lineWidth = 1; c.beginPath(); c.moveTo(kx, 0); c.lineTo(kx, ky - kr); c.stroke();
+  { const hof = c.createRadialGradient(kx, ky, kr * .6, kx, ky, kr * 2.4); hof.addColorStop(0, `rgba(215,225,255,${.5 * uv})`); hof.addColorStop(1, "rgba(215,225,255,0)"); c.globalAlpha = a; c.fillStyle = hof; c.beginPath(); c.arc(kx, ky, kr * 2.4, 0, 7); c.fill(); }
+  c.save(); c.translate(kx, ky); c.beginPath(); c.arc(0, 0, kr, 0, 7); c.clip(); const q = kr * .36, nq = 4;
+  for (let i = -nq; i < nq; i++) for (let j = -nq; j < nq; j++) { const v = (((i * 3 + j * 5 + Math.floor(T * 5)) % 4) + 4) % 4; c.fillStyle = v === 0 ? "#ffffff" : v === 1 ? "#d6dcff" : v === 2 ? "#9aa0c0" : "#6c7290"; c.fillRect(i * q, j * q, q - .5, q - .5); }
   c.restore();
+  c.globalAlpha = .9 * uv; c.strokeStyle = "#f4f6ff"; c.lineWidth = 1.2; c.beginPath(); c.arc(kx, ky, kr, 0, 7); c.stroke();
   // DJ-Pult links mit Plattentellern, DJ mit Kopfhörer nickt im Takt
   const px = w * .04, pw = Math.min(70 * k, w * .2), ph = 22 * k, py = boden - ph;
   c.globalAlpha = a; c.fillStyle = "#1b1030"; c.fillRect(px, py, pw, ph); c.globalAlpha = .85 * uv; c.strokeStyle = "#39f3ff"; c.lineWidth = 1.4; c.strokeRect(px, py, pw, ph);
   for (const tx of [px + pw * .27, px + pw * .73]) { c.save(); c.translate(tx, py); c.globalAlpha = a; c.fillStyle = "#0d0d12"; c.beginPath(); c.ellipse(0, 0, pw * .2, 3 * k, 0, 0, 7); c.fill();
     c.rotate(tanz ? T * 6 : 0); c.fillStyle = "#ff3df2"; c.fillRect(-1, -1, 2, 2); c.restore(); }
+  { const m = discoNebelOrt(w, h, k), blaest = t > DISCO_NEBEL[0] - 1 && t < DISCO_NEBEL[1], mb = 20 * k, mh = 13 * k; // Nebelmaschine rechts neben dem Pult: Kasten mit Düse, Lämpchen leuchtet beim Pusten
+    c.globalAlpha = a; c.fillStyle = "#15101f"; c.fillRect(m.x, m.y - mh, mb, mh); c.fillStyle = "#3a3150"; c.fillRect(m.x + mb, m.y - mh * .85, 6 * k, mh * .5);
+    c.globalAlpha = .9 * uv; c.strokeStyle = "#ffa94d"; c.lineWidth = 1.4; c.strokeRect(m.x, m.y - mh, mb, mh);
+    c.globalAlpha = a; c.fillStyle = blaest ? "#ff5252" : "#5a2a2a"; c.beginPath(); c.arc(m.x + 5 * k, m.y - mh * .6, 2 * k, 0, 7); c.fill();
+    if (blaest) { const x0 = m.x + mb + 6 * k, y0 = m.y - mh * .6, sg = c.createLinearGradient(x0, 0, x0 + 60 * k, 0); sg.addColorStop(0, "rgba(240,236,252,.9)"); sg.addColorStop(1, "rgba(240,236,252,0)"); // Strahl aus der Düse
+      c.globalAlpha = a * (.75 + .25 * Math.sin(T * 9)); c.fillStyle = sg; c.beginPath(); c.moveTo(x0, y0 - 2 * k); c.lineTo(x0 + 60 * k, y0 - 16 * k); c.lineTo(x0 + 60 * k, y0 + 8 * k); c.lineTo(x0, y0 + 2 * k); c.closePath(); c.fill(); } }
   const nick = tanz ? Math.sin(T * 7.6) * 1.6 * k : 0, djx = px + pw / 2, djy = py - 2 * k;
   c.globalAlpha = a; c.fillStyle = "#e9e9ef"; c.fillRect(djx - 5 * k, djy - 14 * k, 10 * k, 14 * k); // Hemd (leuchtet im Schwarzlicht)
   c.globalAlpha = .35 * uv; c.fillStyle = "#c9b6ff"; c.fillRect(djx - 6.5 * k, djy - 15.5 * k, 13 * k, 17 * k);
@@ -4975,7 +5012,7 @@ function discoMalen(c, D, w, h, k, T, a = 1) { // ganze Szene; T: laufende Zeit 
   // Tänzer (beim Solo treten sie zur Seite und klatschen), Twinkey in der Mitte
   const sicht = Math.max(0, uv * (1 - dicht * .9));
   DISCO_TAENZER.forEach((d, i) => { const weg = solo ? (i < 2 ? -1 : 1) * Math.min(1, (t - DISCO_SOLO[0]) / 1.5, (DISCO_SOLO[1] - t) / 1.5) * w * .07 : 0;
-    discoFigur(c, w * d.x + weg, boden, s, d.f, tanz ? T : 0, solo ? 3 : d.art, sicht, false); });
+    discoFigur(c, w * d.x + weg, boden, s, d.f, tanz ? Tt : 0, solo ? 3 : d.art, sicht, false); });
   if (t > DISCO_SOLO[0] - 1 && t < DISCO_SOLO[1] + 1) { const ein = Math.max(0, Math.min(1, (t - DISCO_SOLO[0] + 1) / 1.2, (DISCO_SOLO[1] + 1 - t) / 1.2)), tx = w * .535;
     c.globalAlpha = .22 * ein * uv; c.fillStyle = "#fff6c8"; c.beginPath(); c.moveTo(kx - 3 * k, ky + 6 * k); c.lineTo(tx - 22 * s, boden + 3 * k); c.lineTo(tx + 22 * s, boden + 3 * k); c.closePath(); c.fill(); // Spot
     discoFigur(c, tx, boden, s * 1.08, "#ffffff", T, 4, ein * sicht, true); }
@@ -4984,15 +5021,25 @@ function discoMalen(c, D, w, h, k, T, a = 1) { // ganze Szene; T: laufende Zeit 
   // Lichtstrahlen im Nebel
   if (dicht > .15) { c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 3; i++) { const wi = Math.sin(T * .7 + i * 2.1) * .55, b = .13;
     c.globalAlpha = .1 * dicht * uv; c.fillStyle = DISCO_NEON[i]; c.beginPath(); c.moveTo(kx, ky); c.lineTo(kx + Math.sin(wi - b) * h * 2, ky + Math.cos(wi - b) * h * 2); c.lineTo(kx + Math.sin(wi + b) * h * 2, ky + Math.cos(wi + b) * h * 2); c.closePath(); c.fill(); } c.restore(); }
+  // KC-CLUB-SILVESTER-SCHOENER (Hansi 31.12.2026 „evtl. noch einen kurzen Laser-Effekt“): zweimal je Lauf für 5 Sekunden – dünne grüne und rote
+  // Strahlen fächern aus den oberen Ecken und schwenken schnell über die Tanzfläche (mit weichem Schein, an den Rändern ein- und ausgeblendet).
+  for (const [von, bis] of DISCO_LASER) { if (t < von || t > bis) continue; const ein = Math.min(1, (t - von) / .4, (bis - t) / .4);
+    c.save(); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+    for (const [sx, farbe, ph] of [[w * .06, "#39ff6a", 0], [w * .94, "#ff3b3b", 1.3]]) for (let i = 0; i < 5; i++) {
+      const wi = Math.sin(T * 2.6 + ph + i * .5) * .55 + (i - 2) * .16 + (sx < w / 2 ? .45 : -.45), ex = sx + Math.sin(wi) * h * 2.2, ey = 4 * k + Math.cos(wi) * h * 2.2;
+      c.strokeStyle = farbe; c.globalAlpha = .22 * ein * uv; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(sx, 4 * k); c.lineTo(ex, ey); c.stroke();
+      c.globalAlpha = .95 * ein * uv; c.lineWidth = 1.4 * k; c.beginPath(); c.moveTo(sx, 4 * k); c.lineTo(ex, ey); c.stroke(); }
+    c.restore(); }
   // Nebel: wenige weiche Wolken, zum Schluss deckt er alles zu
-  for (const nb of D.nebel) { if (!nb.an) continue; const ng = c.createRadialGradient(nb.x, nb.y, 0, nb.x, nb.y, nb.r); ng.addColorStop(0, `rgba(225,220,245,${.55 * Math.max(.25, dicht)})`); ng.addColorStop(1, "rgba(225,220,245,0)");
+  for (const nb of D.nebel) { if (!nb.an) continue; const ng = c.createRadialGradient(nb.x, nb.y, 0, nb.x, nb.y, nb.r); ng.addColorStop(0, `rgba(225,220,245,${.55 * Math.max(.45, dicht)})`); ng.addColorStop(1, "rgba(225,220,245,0)");
     c.globalAlpha = a; c.fillStyle = ng; c.beginPath(); c.arc(nb.x, nb.y, nb.r, 0, 7); c.fill(); }
   if (dicht > .55) { c.globalAlpha = a * Math.min(.85, (dicht - .55) * 1.9); c.fillStyle = "#d8d2ea"; c.fillRect(0, 0, w, h); }
+  { const sb = discoStroboAn() ? discoStrobo(t) : 0; if (sb) { c.globalAlpha = Math.abs(sb) * a; c.fillStyle = sb > 0 ? "#f4f6ff" : "#05020c"; c.fillRect(0, 0, w, h); } } // KC-CLUB-DISCO-STROBO: über dem Nebel – der Blitz lässt den Nebel aufleuchten
   c.restore();
 }
 // Kopf: Lauf im Rahmen der Themen-Bühne (jzbFest → jzbDsSchritt, jzbFestMalen → jzbDsMalen)
 function jzbDsSchritt(F, dt) { const J = JZB; F.ds = F.ds || discoNeu(); F.a = 1; if (discoSchritt(F.ds, dt, J.w, J.h, J.k)) { J.fest = null; return jzbLaufEnde(); } }
-function jzbDsMalen(c, F) { if (F.ds) discoMalen(c, F.ds, JZB.w, JZB.h, JZB.k, JZB.T); }
+function jzbDsMalen(c, F) { if (F.ds) discoMalen(c, F.ds, JZB.w, JZB.h, JZB.k, JZB.T, 1, { kugelY: JZB.h * .24, kugelR: 18 * JZB.k }); } // KC-CLUB-SILVESTER-SCHOENER: im Kopf tiefer (unter Griff und Begrüßung) und größer
 // ---------- KC-CLUB-SEE (10.11.2026, Wunsch Hansi „neue Szene: links ein Wasserfall, unten ein See, darauf ein paar Segelboote, ein Ruderboot,
 // zwischendurch ein Polizeiboot mit Blaulicht. Dann zieht ein Sturm auf, es regnet, dann Blitze – der Sturm pustet alles weg, dann fängt alles von vorne an“) ----------
 // Ein Lauf ≈ 72 s: ruhiger See mit Wasserfall, 2 Segelboote, Ruderboot, zweimal das Polizeiboot → ab 34 s Wolken und Dunkelheit → ab 40 s Regen →
@@ -5594,7 +5641,7 @@ function gfMalen(c, G, w, h, k, T, a = 1) { // ganze Szene; T: laufende Zeit; a:
 }
 function gfTon(art) { // nur bei ⚙️ Ton an, sichtbarer Seite und außerhalb der Ruhezeit – leise
   if (!einst("ton", true) || document.hidden) return;
-  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch {}
+  try { if (inRuheJetzt(INIT?.einstellungen?.ruhezeit)) return; } catch (e) { stillFehler(e); }
   let A; try { A = audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.(); } catch { return; }
   const t0 = A.currentTime + .02, sr = A.sampleRate, aus = A.createGain(); aus.gain.value = .6; aus.connect(A.destination);
   const rausch = (sek) => { const b = A.createBuffer(1, Math.max(1, Math.floor(sr * sek)), sr), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };

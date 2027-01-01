@@ -12,7 +12,7 @@ const sbbFertig = () => { SBB.an = false; SBB.adbWarten = null; };
 function sbbFrage({ kopf, satz, optionen = [], frei = false, hinweis = "", extra = [] }) {
   return new Promise((fertig) => {
     SB.antwort = fertig;
-    const zu = (w) => { if (SB.antwort !== fertig) return; SB.antwort = null; try { SB.erk?.abort(); } catch {} SB.erk = null; try { speechSynthesis.cancel(); } catch {} fensterZu($("sbBlatt")); fertig(w); };
+    const zu = (w) => { if (SB.antwort !== fertig) return; SB.antwort = null; try { SB.erk?.abort(); } catch (e) { stillFehler(e); } SB.erk = null; try { speechSynthesis.cancel(); } catch (e) { stillFehler(e); } fensterZu($("sbBlatt")); fertig(w); };
     const f = blattAuf("sbBlatt", `<h3 style="margin:0">${esc(kopf)}</h3>${hinweis ? `<p class="hinweis" style="margin:6px 0 0">${hinweis}</p>` : ""}
       ${optionen.length ? `<div class="sbb-optionen">${optionen.map((o, i) => `<button type="button" class="knopf sbb-opt" data-i="${i}">${o.sym ? `<span class="sbb-sym">${o.sym}</span>` : ""}<span>${esc(o.t)}</span></button>`).join("")}</div>` : ""}
       ${SB_WELLE}<p class="sb-gehoert" id="sbGehoert">${frei ? "Sag es einfach – oder tippe" : "Sag es – oder tippe"}</p>
@@ -56,14 +56,14 @@ function sbbAnreden(wer) {
 async function sbBrief(b = {}) {
   if (!buSchreiben()) { melde("✉️ Briefe schreibt das Büro der Clubleitung – dafür fehlt dir das Recht.", true); return sbSagen("Briefe schreibt das Büro der Clubleitung. Dafür fehlt dir das Recht."); }
   if (!(await sbEingabenOk())) return melde("✋ Alles bleibt, wie es ist");
-  if (!MITGLIEDER) await mitgliederHolen().catch(() => {});
+  if (!MITGLIEDER) await mitgliederHolen().catch(stillFehler);
   zeige("buero"); await new Promise((r) => setTimeout(r, 300));
-  let alt = null; try { alt = JSON.parse(localStorage.getItem("kc_club_brief_entwurf") || "null"); } catch {}
+  let alt = null; try { alt = JSON.parse(localStorage.getItem("kc_club_brief_entwurf") || "null"); } catch (e) { stillFehler(e); }
   buBrief();
   if (alt && (alt.text || "").trim() && alt.text !== BRIEF_VORLAGEN[alt.vorlage]?.text) {
     const neu = await sbFrage("✉️ Angefangener Brief", "Es gibt noch einen angefangenen Brief. Soll ich einen neuen beginnen?", "🆕 Neuer Brief", "✏️ Den alten weiter");
     if (neu === null) return;
-    if (neu) { const { absender, fuss, name, amt } = BRIEF; try { localStorage.removeItem("kc_club_brief_entwurf"); } catch {} BRIEF = null; buBrief(); Object.assign(BRIEF, { absender, fuss, name, amt }); }
+    if (neu) { const { absender, fuss, name, amt } = BRIEF; try { localStorage.removeItem("kc_club_brief_entwurf"); } catch (e) { stillFehler(e); } BRIEF = null; buBrief(); Object.assign(BRIEF, { absender, fuss, name, amt }); }
   }
   SBB.an = true; buZeigen(); window.scrollTo(0, 0);
   // 1) Art
@@ -150,11 +150,11 @@ async function sbbGruss() {
 function sbbAbbruch() { sbbFertig(); melde("✉️ Der Brief bleibt als Entwurf im Büro"); }
 function leitungStartSetzen(was, an) {
   const key = was === "tagesinfo" ? "kc_buero_frage_aus" : EKH_AUS;
-  try { an ? localStorage.removeItem(key) : localStorage.setItem(key, "1"); } catch {}
+  try { an ? localStorage.removeItem(key) : localStorage.setItem(key, "1"); } catch (e) { stillFehler(e); }
   melde(`${was === "tagesinfo" ? "📋 Tages-Übersicht" : "📥 Eingang-Hinweis"} beim Start ${an ? "an" : "aus"} (dieses Gerät)`);
 }
 function tiHeuteAus() {
-  try { localStorage.setItem(TI_HEUTE_AUS, heuteIso()); } catch {}
+  try { localStorage.setItem(TI_HEUTE_AUS, heuteIso()); } catch (e) { stillFehler(e); }
   $("buGruss")?.remove(); melde("🌙 Heute nicht mehr – morgen kommt die Übersicht wieder. Jederzeit über „📋 Übersicht“.");
 }
 
@@ -164,7 +164,7 @@ async function begruessungSenden(pid, vorname) {
   if (!(await frage(`Begrüßung an ${vorname} senden?\n\n„${text}“\n\nKommt als Nachricht mit Push.`, { ja: "✅ Senden", nein: "Nicht jetzt" }))) return;
   try {
     await api("nachricht_senden", { text, wege: ["push"], empfaenger: { personen: [pid], aemter: [], alle: false, vorstand: false }, betreff: "" });
-    await api("begruessung_vermerken", { person_id: pid }).catch(() => {});
+    await api("begruessung_vermerken", { person_id: pid }).catch(stillFehler);
     melde(`🎉 Begrüßung an ${vorname} ist unterwegs`);
   } catch (e) { meldeFehler(e); }
 }
@@ -210,7 +210,7 @@ async function lvJetzt() {
   try {
     if (!(await druckSeiteBauen())) return;
     const zoom = Math.min(1, (r.parentNode.clientWidth || 300) / ((DRUCK.quer ? 297 : 210) * 3.78 + 20));
-    r.onload = () => { try { r.style.height = Math.min(4000, r.contentDocument.documentElement.scrollHeight + 4) + "px"; } catch {} };
+    r.onload = () => { try { r.style.height = Math.min(4000, r.contentDocument.documentElement.scrollHeight + 4) + "px"; } catch (e) { stillFehler(e); } };
     r.srcdoc = druckHtml(true).replace("</style>", `html{zoom:${zoom.toFixed(3)}}body{padding:4px 0!important}</style>`);
   } catch (e) { r.srcdoc = `<p style="font:15px sans-serif;color:#666;padding:12px">${esc(fehlerText(e))}</p>`; r.style.height = "60px"; }
   finally { DRUCK = alt; }
@@ -332,7 +332,7 @@ async function buInformierenNein(id) {
 }
 async function svOeffnen() {
   let r; try { r = await api("sitzung_vorgaben", {}, { warten: true }); } catch (e) { return meldeFehler(e); }
-  if (!MITGLIEDER) try { await mitgliederHolen(); } catch {} // 2.753.0: für die Auswahl der Ämter
+  if (!MITGLIEDER) try { await mitgliederHolen(); } catch (e) { stillFehler(e); } // 2.753.0: für die Auswahl der Ämter
   const v = { ...SV_STANDARD, ...r.vorgaben }, zahlen = (id, von, bis, w, einh) => `<select id="${id}">${Array.from({ length: bis - von + 1 }, (_, i) => von + i).map((n) => `<option value="${n}"${n === w ? " selected" : ""}>${n} ${einh(n)}</option>`).join("")}</select>`;
   const tage = (n) => (n === 1 ? "Tag vorher" : n === 0 ? "Tage vorher (am Sitzungstag)" : "Tage vorher"), uhr = () => "Uhr";
   const aemter = [...new Set([v.vorbereiter_amt, ...(MITGLIEDER || []).flatMap((m) => m.aemter || [])].filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
@@ -379,7 +379,7 @@ function buAufgabeMerken(schluessel, bis) {
   const m = buAufgabeMerker(), jetzt = Date.now();
   for (const k of Object.keys(m)) if (m[k] !== "nie" && m[k] < jetzt) delete m[k]; // abgelaufene „Später“ wegräumen
   m[schluessel] = bis; if (Object.keys(m).length > 40) delete m[Object.keys(m)[0]];
-  try { localStorage.setItem(BU_AUFGABE_MERK, JSON.stringify(m)); } catch {}
+  try { localStorage.setItem(BU_AUFGABE_MERK, JSON.stringify(m)); } catch (e) { stillFehler(e); }
 }
 // nächste Aufgabe zum Fragen: Schritt ist dran, hat eine Frage und ruht nicht (Später/Nein)
 function buAufgabeFuer(t, merker = buAufgabeMerker(), jetzt = Date.now()) {
@@ -404,7 +404,7 @@ function buKontrolleFuer(t, merker = buAufgabeMerker(), jetzt = Date.now()) {
 }
 async function buAufgabePruefen(versuch = 0) {
   if (!buSchreiben() && !(buDarf() && (ICH?.vorstand || ICH?.admin))) return;
-  try { if (sessionStorage.getItem("kc_bu_aufgabe_gezeigt")) return; } catch {}
+  try { if (sessionStorage.getItem("kc_bu_aufgabe_gezeigt")) return; } catch (e) { stillFehler(e); }
   const besetzt = () => document.querySelector(FENSTER_OFFEN + ", .dlg, #rgSchicht") || aktuelleAnsicht !== "start";
   if (besetzt()) { if (versuch < 30) setTimeout(() => buAufgabePruefen(versuch + 1), 5000); return; } // erst wenn Tages-Übersicht & Co. zu sind
   let r; try { r = await api("buero_start", {}, { still: true }); } catch { return; } // ohne Verbindung keine Frage (nie raten)
@@ -412,7 +412,7 @@ async function buAufgabePruefen(versuch = 0) {
   if (!buIchBereite(r)) return (ICH?.vorstand || ICH?.admin) && buKontrolleZeigen(t, r, besetzt, versuch);
   const a = buSchreiben() ? buAufgabeFuer(t) : null; if (!a) return;
   if (besetzt()) { if (versuch < 30) setTimeout(() => buAufgabePruefen(versuch + 1), 5000); return; }
-  try { sessionStorage.setItem("kc_bu_aufgabe_gezeigt", "1"); } catch {}
+  try { sessionStorage.setItem("kc_bu_aufgabe_gezeigt", "1"); } catch (e) { stillFehler(e); }
   const f = blattAuf("buAufgabeBlatt", `<h3 style="margin:0">🗓️ ${esc(t.titel)} · ${esc(wann(t.beginn))}</h3>
     <p class="hinweis" style="margin:0">Deine Aufgaben für diese Sitzung – erledigte sind abgehakt.</p>
     ${buSchritteHtml(t, true)}
@@ -431,9 +431,9 @@ async function buAufgabePruefen(versuch = 0) {
 async function buKontrolleZeigen(t, r, besetzt, versuch) {
   const kk = buKontrolleFuer(t); if (!kk) return;
   // 2.753.0: die Mitgliederliste lädt die App erst bei Bedarf – ohne sie fehlte der Knopf „Clubsprecher anschreiben“ (Fund beim Film 29.10.)
-  if (!MITGLIEDER) try { await mitgliederHolen(); } catch {}
+  if (!MITGLIEDER) try { await mitgliederHolen(); } catch (e) { stillFehler(e); }
   if (besetzt()) { if (versuch < 30) setTimeout(() => buAufgabePruefen(versuch + 1), 5000); return; }
-  try { sessionStorage.setItem("kc_bu_aufgabe_gezeigt", "1"); } catch {}
+  try { sessionStorage.setItem("kc_bu_aufgabe_gezeigt", "1"); } catch (e) { stillFehler(e); }
   const wer = (t?.vorbereiter || r?.vorbereiter || []).map((id) => (MITGLIEDER || []).find((m) => m.person_id === id)).filter(Boolean)[0], amt = t?.vertretung ? "Vertretung" : svWerte().vorbereiter_amt;
   const f = blattAuf("buAufgabeBlatt", `<h3 style="margin:0">⚠️ Zur Kontrolle: ${esc(t.titel)} · ${esc(wann(t.beginn))}</h3>
     <p class="hinweis" style="margin:0">Für die Clubleitung – hier ist eine Frist überschritten:</p>
@@ -493,34 +493,66 @@ function buStartListeHtml() {
     </div>`) : ""}
     ${buBereich("mitglieder", "👥 Mitglieder", `<div class="mini-kacheln">${L ? k("kontakt", "👥", "Mitglieder kontaktieren", "Gruppe wählen · schreiben · anrufen", "buKontakt()") : ""}${k("feste", "🎂", "Geburtstage & Jubiläen", festBald ? `${festBald} in den nächsten 7 Tagen` : "gratulieren · Liste drucken", "buFeste()", festHeute.length ? '<span class="marke gelb">heute!</span>' : "")}${L ? k("fl", "🤍", "Freud & Leid", FL.d ? (FL.d.faelle.filter((f) => f.status === "offen").length ? `${FL.d.faelle.filter((f) => f.status === "offen").length} offen` : "Geburt, Hochzeit, Trauerfall …") : "Geburt, Hochzeit, Trauerfall …", "buFreudLeid()") : ""}${L ? k("liste", "📇", "Mitgliederliste drucken", "Übersicht · Telefon · Adressen · Unterschriften", "buListe()") : ""}</div>`)}
     ${!S ? "" : buBereich("schreiben", "✉️ Schreiben", `<div class="mini-kacheln">${k("brief", "✉️", "Briefbogen", "Brief mit Logo – Spende, Dank, Einladung …", "buBrief()")}</div>`)}
-    ${buBereich("drucken", "🖨️ Drucken & Vorlagen", `<div class="mini-kacheln">${k("drucker", "🖨️", "Alle Druckvorlagen", "Sitzung · Listen · Termine · Briefbogen …", "buDrucker()")}${L ? k("haendler", "🪪", "Händler-Ausweis", "Weihnachtsmarkt · Rabatt · QR-Code", "haStart()") : ""}${L ? k("preisetiketten", "🏷️", "Preisetiketten", "Foto · Preis · Allergene · QR", "peStart()") : ""}</div>`)} <!-- 2.691.0 KC-CLUB-DRUCKER-LISTE: auch in der Listen-Ansicht (Fund Hansi „wo sind die Ausweise“) -->
+    ${buBereich("drucken", "🖨️ Drucken & Vorlagen", `<div class="mini-kacheln">${k("drucker", "🖨️", "Alle Druckvorlagen", "Sitzung · Listen · Termine · Briefbogen …", "buDrucker()")}${L ? k("haendler", "🪪", "Händler-Ausweis", "Weihnachtsmarkt · Rabatt · QR-Code", "haStart()") : ""}${L ? k("preisetiketten", "🏷️", "Preisetiketten", "Foto · Preis · Allergene · QR", "peStart()") : ""}${ICH?.admin ? k("sprueche", "📜", "Sprüche", "nur für mich", "sprStart()") + k("dpdruck", "🗓️", "Dienstplan zum Drucken", "Wünsche + Lücken", "dpdStart()") : ""}</div>`)} <!-- 2.691.0 KC-CLUB-DRUCKER-LISTE: auch in der Listen-Ansicht (Fund Hansi „wo sind die Ausweise“) -->
     ${!L ? "" : buBereich("eingang", `📥 Eingang ${summe ? `<span class="marke gelb">${summe}</span>` : ""}`, `<button class="knopf haupt" style="width:100%;margin:0 0 8px" onclick="buEingang()">📥 Eingang öffnen – alles auf einen Blick erledigen</button>
     <div class="mini-kacheln">${eingang.map(([sym, t2, z, fn]) => `<button class="mini-kachel${z ? " mk-offen" : ""}" onclick="${fn}"><span class="mk-sym">${sym}</span><span class="mk-titel">${esc(t2)}</span><span class="mk-gross">${z || "–"}</span></button>`).join("")}</div>`)}`;
 }
 // ---------- KC-CLUB-BUERO-RAUM (1.65.0): Regal + Schreibtisch ----------
-// Registry der Ordner im Regal: wer sieht ihn (S = schreiben, L = Clubleitung, A = Admin), was passiert beim Antippen.
-// bereich = Teil der Listenansicht, der als „aufgeschlagener Ordner“ gezeigt wird (keine doppelte Oberfläche).
+// KC-CLUB-ORDNER-EINFACH Etappe 3 (Entscheidung Hansi 01.01.2027): im Aktenschrank stehen nur noch Akten – dieselben Club-Ordner wie im Archiv (gleiche
+// Namen, Farben, Zeichen) und das Inhaltsverzeichnis. Alles, womit man etwas tut, liegt getrennt darunter als Werkzeug (BU_WERKZEUGE).
+// recht: S = schreiben, L = Clubleitung, A = Admin. „Protokolle“ stehen beim Werkzeug Sitzung.
 const BU_REGAL = [
-  { id: "sitzung", sym: "🗂️", t: "Sitzung", farbe: "#6f7f6a", bereich: "sitzung" },
-  { id: "nachher", sym: "📸", t: "Nachbereitung", farbe: "#8a7560", bereich: "nachher", recht: "S" },
-  { id: "protokolle", sym: "📄", t: "Protokolle", farbe: "#5d6f82", fn: "zeige('protokolle')" },
-  { id: "feste", sym: "🎂", t: "Geburtstage", farbe: "#a1866f", fn: "buFeste()", recht: "oL" }, // 2.129.0: für die Clubleitung in „Freud & Leid“ (Wunsch Hansi), eigener Ordner nur noch für Büro ohne Clubleitung
-  { id: "fl", sym: "🤍", t: "Freud & Leid", farbe: "#7d6b7f", fn: "buFreudLeid()", recht: "L" },
-  { id: "liste", sym: "📇", t: "Mitglieder", farbe: "#6a7a74", fn: "buListe()", recht: "L" },
-  { id: "adressen", sym: "📒", t: "Adressbuch", farbe: "#6d7468", fn: "adbStart()", recht: "L" }, // KC-CLUB-BUERO-ADRESSEN (2.125.0): Original in KC Verwaltung
-  { id: "termine", sym: "📅", t: "Termine", farbe: "#8b6f5a", fn: "buTermine()", recht: "S" },
-  { id: "briefe", sym: "✉️", t: "Briefe", farbe: "#6e6a5c", fn: "buBrief()", recht: "S" },
-  { id: "schilder", sym: "🪧", t: "Schilder-Druckerei", farbe: "#7a5c3e", fn: "schStart()", recht: "L" },
-  { id: "anleitungen", sym: "📚", t: "Anleitungen", farbe: "#4f6d7a", fn: "anlStart()", recht: "L" }, // 2.822.0 KC-CLUB-ANLEITUNGEN (Wunschliste #68) // KC-CLUB-SCHILDER (2.150.0): Hinweise, Preislisten, Öffnungszeiten … // KC-CLUB-SCHILDER (2.150.0): Hinweise, Preislisten, Öffnungszeiten …
-  { id: "erstattung", sym: "💶", t: "Erstattung", farbe: "#7a7f5e", fn: "zeige('erstattung')", recht: "L" },
-  { id: "weihnachtsmarkt", sym: "🎄", t: "Weihnachtsmarkt", farbe: "#2e5d3a", fn: "arStartFest('weihnachtsmarkt')", recht: "L" }, // 2.147.0 (Wunsch Hansi): Ordner mit Jahren und Unterregistern
-  { id: "besprechungen", sym: "🤝", t: "Besprechungen", farbe: "#6b6f86", fn: "arStartFest('besprechungen')", recht: "L" }, // KC-CLUB-ARCHIV-KOPIEREN (2.59.0): Entwürfe/Unterlagen, bevor es ein Protokoll ist
-  { id: "chronik", sym: "📖", t: "Chronik", farbe: "#8a6d4e", fn: "arStartArt('chronik')" },
-  { id: "zeitungsartikel", sym: "📰", t: "Zeitungsartikel", farbe: "#6b5d4f", fn: "arStartFest('zeitungsartikel')" }, // KC-CLUB-ZEITUNGSARTIKEL (Wunsch Hansi 09.11.2026): Presseberichte über den Club
-  { id: "archiv", sym: "🗄️", t: "Archiv", farbe: "#5f5a57", fn: "arStart()" },
-  { id: "inhalt", sym: "🗂️", t: "Inhaltsverzeichnis", farbe: "#5d6b5a", fn: "ivAnsicht()" }, // 2.144.0: erst auf dem Bildschirm (antippbar), Drucken darin // KC-CLUB-INHALTSVERZEICHNIS (2.79.0): alle Ordner als PDF/Ausdruck
-  { id: "verwaltung", sym: "🔐", t: "Freigaben", farbe: "#55606b", fn: "buRechte()", recht: "A" },
+  ...Object.entries(AR_FEST_RUECKEN).filter(([k]) => k !== "protokolle").map(([k, [sym, farbe, leitung]]) => ({ id: k, sym, t: AR_FEST_TITEL[k], farbe: AR_FARBEN[farbe - 1], fn: `arStartFest('${k}')`, recht: leitung ? "L" : undefined })),
+  { id: "inhalt", sym: "🗂️", t: "Inhaltsverzeichnis", farbe: "#5d6b5a", fn: "ivAnsicht()" }, // 2.144.0: erst auf dem Bildschirm (antippbar), Drucken darin // KC-CLUB-INHALTSVERZEICHNIS (2.79.0)
 ];
+// Registry der Werkzeuge: teile = was darin steckt. Darf man nur eins davon, öffnet es sich direkt, sonst fragt ein kleines Fenster.
+// bereich = Teil der Listenansicht, der als „aufgeschlagener Ordner“ gezeigt wird (keine doppelte Oberfläche).
+const BU_WERKZEUGE = [
+  { id: "sitzung", sym: "🗂️", t: "Sitzung", teile: [
+    { id: "sitzung", sym: "🗂️", t: "Sitzung", u: "Tagesordnung · Einladung · Vorlage", farbe: "#6f7f6a", bereich: "sitzung" },
+    { id: "nachher", sym: "📸", t: "Nachbereitung", u: "Mitschrift · Aufgaben · veröffentlichen", farbe: "#8a7560", bereich: "nachher", recht: "S" },
+    { id: "protokolle", sym: "📄", t: "Protokolle", u: "lesen · schreiben", fn: "zeige('protokolle')" }] },
+  { id: "kontakte", sym: "📇", t: "Kontakte", teile: [
+    { id: "liste", sym: "📇", t: "Mitglieder", u: "Liste · Telefon · Adressen", fn: "buListe()", recht: "L" },
+    { id: "adressen", sym: "📒", t: "Adressbuch", u: "Lieferanten, Presse, Behörden …", fn: "adbStart()", recht: "L" }] }, // KC-CLUB-BUERO-ADRESSEN (2.125.0): Original in KC Verwaltung
+  { id: "termine", sym: "📅", t: "Termine", teile: [{ id: "termine", sym: "📅", t: "Termine", fn: "buTermine()", recht: "S" }] },
+  { id: "freudleid", sym: "🤍", t: "Freud & Leid", teile: [
+    { id: "fl", sym: "🤍", t: "Freud & Leid", u: "Geburt, Hochzeit, Trauerfall …", fn: "buFreudLeid()", recht: "L" },
+    { id: "feste", sym: "🎂", t: "Geburtstage", u: "und Jubiläen · gratulieren", fn: "buFeste()" }] },
+  { id: "schreiben", sym: "✉️", t: "Schreiben & Drucken", teile: [
+    { id: "briefe", sym: "✉️", t: "Briefe", u: "mit Briefkopf", fn: "buBrief()", recht: "S" },
+    { id: "schilder", sym: "🪧", t: "Schilder-Druckerei", u: "Hinweis · Preisliste · Öffnungszeiten", fn: "schStart()", recht: "L" }, // KC-CLUB-SCHILDER (2.150.0)
+    { id: "druckordner", sym: "🖨️", t: "Druckordner", u: "alles für den Weihnachtsmarkt", fn: "doStart()", recht: "L" },
+    { id: "blaetter", sym: "📚", t: "Anleitungen", u: "ansehen · an Mitglieder weitergeben", fn: "anlStart()", recht: "L" }, // 2.822.0 KC-CLUB-ANLEITUNGEN (Wunschliste #68)
+    { id: "sprueche", sym: "📜", t: "Sprüche", u: "nur für mich", fn: "sprStart()", recht: "A" }, // bis Etappe 3 im Archiv unter „Mein Ordner“
+    { id: "dpdruck", sym: "🗓️", t: "Dienstplan zum Drucken", u: "Wünsche + Lücken", fn: "dpdStart()", recht: "A" }] },
+  { id: "erstattung", sym: "💶", t: "Erstattung", teile: [{ id: "erstattung", sym: "💶", t: "Erstattung", fn: "zeige('erstattung')", recht: "L" }] },
+  { id: "freigaben", sym: "🔐", t: "Freigaben", teile: [{ id: "verwaltung", sym: "🔐", t: "Freigaben", fn: "buRechte()", recht: "A" }] },
+];
+const buTeile = () => BU_WERKZEUGE.flatMap((w) => w.teile);
+const buTeilFn = (x) => x.bereich ? `buOrdner('${x.id}')` : x.fn;
+// Zahl am Werkzeug und an seinen Teilen: was dort gerade wartet
+function buZahlen() {
+  const fest = BU_F ? BU_F.geburtstage.concat(BU_F.jubilaeen).filter((f) => f.tage >= 0 && f.tage <= 7).length : 0;
+  return { fl: FL.d ? FL.d.faelle.filter((f) => f.status === "offen").length : 0, feste: fest, nachher: buSchreiben() && buNachherTipp() ? 1 : 0, liste: AE.offen || 0 }; // 2.22.10: Änderungsmeldungen bei „Mitglieder“
+}
+function buWerkzeugeHtml() {
+  const zahl = buZahlen();
+  return `<div class="bu-werkzeuge" role="group" aria-label="Werkzeuge">${BU_WERKZEUGE.map((w) => ({ w, da: w.teile.filter(buRecht) })).filter((x) => x.da.length).map(({ w, da }) => {
+    const n = da.reduce((s, x) => s + (zahl[x.id] || 0), 0);
+    return `<button type="button" class="bu-werkzeug" onclick="buWerkzeug('${w.id}')"><span class="bu-wsym" aria-hidden="true">${w.sym}</span><span>${esc(w.t)}</span>${n ? `<span class="bu-ozahl" title="${n} neu">${n}</span>` : ""}</button>`; }).join("")}</div>`;
+}
+function buWerkzeug(id) {
+  const w = BU_WERKZEUGE.find((x) => x.id === id), da = w?.teile.filter(buRecht) || []; if (!da.length) return;
+  const los = (x) => new Function(buTeilFn(x))();
+  if (da.length === 1) return los(da[0]);
+  const zahl = buZahlen();
+  const f = blattAuf("buWerkzeugBlatt", `<h3 style="margin-top:0">${w.sym} ${esc(w.t)}</h3>
+    <div class="bu-wahl">${da.map((x, i) => `<button type="button" class="mini-kachel" data-i="${i}"><span class="mk-sym">${x.sym}</span><span class="mk-titel">${esc(x.t)}</span><span class="mk-unter">${esc(x.u || "")}</span>${zahl[x.id] ? `<span class="marke gelb">${zahl[x.id]} neu</span>` : ""}</button>`).join("")}</div>
+    <div class="knoepfe"><button type="button" class="knopf" data-zu="1">Abbrechen</button></div>`);
+  f.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => { f.remove(); los(da[Number(b.dataset.i)]); }));
+  f.querySelector("[data-zu]").onclick = () => f.remove();
+}
 // ---------- KC-CLUB-BUERO-ADRESSEN (2.125.0, Wunsch Hansi): Adressbuch im Büro ----------
 // Original = Adressverwaltung in KC Verwaltung. Hier nur LESEN (externe Adressen: Lieferant, Sponsor, Presse, Behörde …) und
 // Änderungen als MELDUNG schicken – KC Verwaltung übernimmt sie dort. Mitglieder stehen im Ordner „📇 Mitglieder“ (mit Freigaben).
@@ -626,7 +658,7 @@ async function adbZurueck(id) {
   if (!(await frage("Diese Meldung zurückziehen?"))) return;
   try { await api("buero_adresse_zurueckziehen", { id }, { warten: true }); melde("↩️ Zurückgezogen"); adbLaden(); } catch (e) { meldeFehler(e); }
 }
-const buRecht = (x) => !x.recht || (x.recht === "S" && buSchreiben()) || (x.recht === "L" && !!ICH?.vorstand) || (x.recht === "A" && !!ICH?.admin) || (x.recht === "oL" && !ICH?.vorstand);
+const buRecht = (x) => !x.recht || (x.recht === "S" && buSchreiben()) || (x.recht === "L" && !!ICH?.vorstand) || (x.recht === "A" && !!ICH?.admin);
 // ---------- 2.769.0 KC-CLUB-AKTENSCHRANK-JALOUSIE (Wunsch Hansi 30.10.2026 „Jalousie-Funktion ins Ordnerregal, von rechts nach links; rechts mittig ein
 // Pfeilschalter, der öffnet den Schrank, dann ändert sich der Pfeil und ist ganz links. Geschlossen komplett ein Einklapp-Bereich: nur eine Zeile
 // ‚Aktenschrank‘ mit Anzahl Ordner, ganz rechts der Einklapp-Pfeil; öffnet man ihn, geht der Aktenschrank von alleine auf. Vorne auf die Tür das Logo und
@@ -680,7 +712,7 @@ async function buSchrankKlick() {
     g.textContent = auf ? "▶" : "◀"; g.setAttribute("aria-label", auf ? "Aktenschrank schließen" : "Aktenschrank öffnen"); BU_SCHRANK_LAEUFT = false; };
   if (buSchrankRuhig() || !j.animate) { BU_SCHRANK_LAEUFT = true; return fertig(); }
   BU_SCHRANK_LAEUFT = true;
-  const lam = [...s.querySelectorAll(".bu-jal-lamelle")], warte = (a) => a.finished.catch(() => {});
+  const lam = [...s.querySelectorAll(".bu-jal-lamelle")], warte = (a) => a.finished.catch(stillFehler);
   const fahrt = { duration: BU_SCHRANK_FAHRT_MS, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" };
   const rechts = () => Math.max(6, k.clientWidth - 52) + "px"; // Pfeil fährt mit der Jalousie-Kante: rechts mittig ↔ ganz links
   try {
@@ -699,7 +731,7 @@ async function buSchrankKlick() {
       await Promise.all(lam.map((l, i) => warte(l.animate([{ transform: "rotateY(68deg)" }, { transform: "rotateY(0deg)" }], { duration: BU_SCHRANK_KLAPP_MS, delay: i * 12, fill: "forwards" }))));
       await new Promise((r) => setTimeout(r, BU_SCHRANK_TUER_MS));
     }
-  } catch {}
+  } catch (e) { stillFehler(e); }
   [j, g, ...lam].forEach((x) => x.getAnimations?.().forEach((a) => a.cancel())); g.style.left = g.style.right = "";
   fertig();
 }
@@ -707,14 +739,12 @@ function buRaumHtml() {
   const r = BU.start; if (!r) return '<div class="karte hinweis">Wird geladen …</div>';
   if (!Array.isArray(r.sitzungen) || !r.eingang) return '<div class="karte hinweis">⚠️ Das Büro ist gerade nicht abrufbar – bitte gleich noch einmal öffnen.</div>'; // 2.24.15: unvollständige Antwort nie als leer/OK zeigen
   const S = buSchreiben(), L = !!ICH?.vorstand, t = r.sitzungen[0], n = S ? buNaechster(t) : null, e = r.eingang;
-  const summe = Object.values(e).reduce((a, b) => a + b, 0), nt = S ? buNachherTipp() : null;
+  const summe = Object.values(e).reduce((a, b) => a + b, 0);
   const dr = S ? buDran(t) : null, dran = dr?.text, dranFn = dr?.fn; // 2.749.0 KC-CLUB-SITZUNG-SCHRITTE
   const fest = BU_F ? BU_F.geburtstage.concat(BU_F.jubilaeen).filter((f) => f.tage >= 0 && f.tage <= 7) : [], festHeute = fest.filter((f) => f.tage === 0);
-  const flOffen = FL.d ? FL.d.faelle.filter((f) => f.status === "offen").length : 0;
-  const zahl = { fl: flOffen + (L ? fest.length : 0), feste: fest.length, nachher: nt ? 1 : 0, liste: AE.offen }; // 2.22.10: Änderungsmeldungen im Ordner „Mitglieder“
   const ordner = BU_REGAL.filter(buRecht);
   // 2.930.0 KC-CLUB-ORDNER-SCHILD: data-schild = Text des waagerechten Namensschilds (Maus darüber, Tab, lange drücken)
-  const ruecken = (o) => `<button class="bu-ordner" style="--of:${o.farbe}" onclick="${o.bereich ? `buOrdner('${o.id}')` : o.fn}" aria-label="${esc(o.t)}" data-schild="${esc(`${o.sym} ${o.t}${zahl[o.id] ? ` · ${zahl[o.id]} neu` : ""}`)}"><span class="bu-osym">${o.sym}</span><span class="bu-otext">${esc(o.t)}</span>${zahl[o.id] ? `<span class="bu-ozahl">${zahl[o.id]}</span>` : ""}<span class="bu-oloch"></span></button>`;
+  const ruecken = (o) => `<button class="bu-ordner" style="--of:${o.farbe}" onclick="${o.fn}" aria-label="${esc(o.t)}" data-schild="${esc(`${o.sym} ${o.t}`)}"><span class="bu-osym">${o.sym}</span><span class="bu-otext${o.t.length > 16 ? " lang" : ""}">${esc(o.t)}</span><span class="bu-oloch"></span></button>`;
   const naechst = (r.sitzungen || []).find((x) => new Date(x.beginn) >= Date.now() - 6 * 3600000) || t;
   const kal = naechst ? new Date(naechst.beginn) : null;
   const ding = (cls, inhalt, label, fn, extra = "") => `<button class="bu-ding ${cls}" onclick="${fn}">${inhalt}<span class="bu-dlabel">${label}</span>${extra}</button>`;
@@ -723,6 +753,7 @@ function buRaumHtml() {
       ${!S ? '<div class="bu-tipp">👁️ Du hast im Büro <b>Leserechte</b>: ansehen und drucken.</div>' : ""}${naechst && !buVertretungAngebot(naechst) ? buVertretungHtml(naechst) : ""}</div>
     <div class="bu-raum">
       ${buSchrankHtml(`<div class="bu-wand"><div class="bu-regal">${ordner.map(ruecken).join("")}</div><div class="bu-brett"></div></div>`, ordner.length)}
+      ${buWerkzeugeHtml()}
       <div class="bu-tisch bu-tisch-neu">
         <div class="bu-pinnwand" aria-label="Pinnwand">
           <div class="bu-zettelreihe">
@@ -878,7 +909,7 @@ function bueZiehenAn() {
     if (!BUE.an) return; e.preventDefault(); e.stopPropagation();
     const leer = e.target.closest("[data-slot]"); if (leer && BUE.wahl) bueTauschen(BUE.wahl, null, leer.dataset.slot);
   }, true);
-  pl.addEventListener("pointerdown", (e) => { const d = e.target.closest("[data-ding]"); if (!BUE.an || !d) return; z = { d, x: e.clientX, y: e.clientY, weg: false, id: e.pointerId }; try { d.setPointerCapture(e.pointerId); } catch {} });
+  pl.addEventListener("pointerdown", (e) => { const d = e.target.closest("[data-ding]"); if (!BUE.an || !d) return; z = { d, x: e.clientX, y: e.clientY, weg: false, id: e.pointerId }; try { d.setPointerCapture(e.pointerId); } catch (e) { stillFehler(e); } });
   pl.addEventListener("pointermove", (e) => { if (!z || e.pointerId !== z.id) return; const dx = e.clientX - z.x, dy = e.clientY - z.y; if (!z.weg && Math.hypot(dx, dy) > 8) { z.weg = true; z.d.classList.add("bu-zieht"); } if (z.weg) { e.preventDefault(); z.d.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`; } });
   pl.addEventListener("pointerup", (e) => {
     if (!z || e.pointerId !== z.id) return; const { d, weg, x: x0, y: y0 } = z; zuruecksetzen();
@@ -954,7 +985,7 @@ function buUhrStellen() { if (BU_UHR) return; BU_UHR = setInterval(() => { const
 // Ordner aus dem Regal „aufschlagen“: zeigt genau den Bereich der Listenansicht (eine Oberfläche, nicht zwei)
 function buOrdner(id) { BU.sicht = "ordner"; BU.ordner = id; buZeigen(); window.scrollTo(0, 0); }
 function buOrdnerHtml() {
-  const o = BU_REGAL.find((x) => x.id === BU.ordner); if (!o) return buRaumHtml();
+  const o = buTeile().find((x) => x.bereich && x.id === BU.ordner); if (!o) return buRaumHtml();
   const tmp = document.createElement("div"); tmp.innerHTML = buStartListeHtml();
   const teil = tmp.querySelector(`[data-klappe="buero_${o.bereich}"]`);
   const inhalt = teil ? [...teil.children].filter((c) => c.tagName !== "SUMMARY").map((c) => c.outerHTML).join("") : '<p class="hinweis">Hier ist gerade nichts.</p>';
@@ -1028,10 +1059,12 @@ async function buNachrichtPerson(pid) {
 }
 // ---------- KC-CLUB-BUERO-SPRACHE (1.66.0, Wunsch Hansi): Sprachsteuerung im Büro – „Öffne Ordner Protokolle“, „Anrufen Erika“ ----------
 // Spracherkennung des Handys (Web Speech API, kostenlos; bei Chrome erkennt Google die Sprache – nur solange das Mikrofon an ist).
-// Befehle kommen aus Registries (Regal BU_REGAL + Schreibtisch BU_SPRACHE); Rechte gelten wie beim Antippen. Nichts wird ohne Antippen
+// Befehle kommen aus Registries (Werkzeuge BU_WERKZEUGE, Regal BU_REGAL + Schreibtisch BU_SPRACHE); Rechte gelten wie beim Antippen. Nichts wird ohne Antippen
 // verschickt – Sprache öffnet nur (Ordner, Telefon mit Person, Nachricht an Person).
 const BSPR = { geht: !!(window.SpeechRecognition || window.webkitSpeechRecognition), erk: null };
 const BU_SPRACHE = [
+  { w: ["archiv"], fn: "arStart()", t: "Archiv" },
+  { w: ["zeitung", "zeitungsartikel", "presse", "artikel"], fn: "arStartFest('chronik', 'Zeitungsartikel')", t: "Zeitungsartikel" },
   { w: ["eingang", "post", "ablage", "korb"], fn: "buEingang()", t: "Eingang", recht: "L" },
   { w: ["schreiben", "fuller", "fueller", "stift"], fn: "buFueller()", t: "Schreiben" },
   { w: ["drucken", "drucker", "ausdrucken"], fn: "buDrucker()", t: "Drucken" },
@@ -1040,24 +1073,25 @@ const BU_SPRACHE = [
   { w: ["zuruck", "zurueck", "regal", "buro", "buero", "schreibtisch"], fn: "BU.sicht !== 'start' ? buZurueck() : null", t: "Büro" },
 ];
 const BU_REGAL_WORTE = { sitzung: ["sitzung", "sitzungen", "vorbereiten", "einladung"], nachher: ["nachbereitung", "nachher", "mitschrift"], protokolle: ["protokoll", "protokolle"],
-  feste: ["geburtstag", "geburtstage", "jubilaum", "jubilaen", "feste"], fl: ["freud", "leid", "trauer", "hochzeit"], liste: ["mitglieder", "mitgliederliste", "adressen"],
+  feste: ["geburtstag", "geburtstage", "jubilaum", "jubilaen", "feste"], fl: ["freud", "leid", "trauer", "hochzeit"], liste: ["mitglieder", "mitgliederliste", "adressen"], adressen: ["adressbuch"],
   termine: ["termin", "termine", "kalender"], briefe: ["brief", "briefe", "briefbogen"], erstattung: ["erstattung", "kasse", "kosten", "parkausweis", "parkausweise", "parken", "fahrten", "sammelfreigabe"], chronik: ["chronik", "geschichte"],
-  archiv: ["archiv"], zeitungsartikel: ["zeitung", "zeitungsartikel", "presse", "artikel"], verwaltung: ["freigabe", "freigaben", "rechte"] };
+  weihnachtsmarkt: ["weihnachtsmarkt"], fahrten: ["ausflug", "ausfluge", "kreuzfahrt"], vertraege: ["vertrag", "vertrage", "vertraege", "finanzen", "versicherung", "versicherungen", "satzung"],
+  blaetter: ["anleitung", "anleitungen"], schilder: ["schild", "schilder"], druckordner: ["druckordner"], sprueche: ["spruch", "spruche", "sprueche"], inhalt: ["inhaltsverzeichnis", "verzeichnis"], verwaltung: ["freigabe", "freigaben", "rechte"] };
 const sprWorte = (t) => suNorm(t).replace(/[^a-z0-9ß ]/g, " ").split(/\s+/).filter(Boolean);
-// Text → Befehl { fn, t } oder null (rein, testbar). Reihenfolge: Anrufen/Nachricht mit Name → Regal-Ordner → Schreibtisch.
+// Text → Befehl { fn, t } oder null (rein, testbar). Reihenfolge: Anrufen/Nachricht mit Name → Werkzeuge → Regal-Ordner → Schreibtisch.
 function buSprachDeuten(text, mitglieder = [], darf = () => true) {
   const w = sprWorte(text); if (!w.length) return null;
   const hat = (...x) => x.some((y) => w.includes(y));
   const person = () => { const rest = w.filter((x) => x.length > 2); return mitglieder.find((m) => sprWorte(m.name).some((n) => rest.includes(n))) || null; };
   if (hat("anrufen", "anruf", "telefon", "telefonieren", "ruf", "rufe")) { const p = person(); return darf({ recht: "L" }) ? { fn: p ? `buTelPerson('${p.person_id}')` : "buTelefon()", t: p ? `Anrufen: ${p.name}` : "Telefon" } : { verboten: "Telefon" }; }
   if (hat("nachricht", "email", "mail", "whatsapp", "schreib", "schicke", "schick")) { const p = person(); if (p || !hat("schreib")) return darf({ recht: "L" }) ? { fn: p ? `buNachrichtPerson('${p.person_id}')` : "buNachricht()", t: p ? `Nachricht an ${p.name}` : "Nachricht" } : { verboten: "Nachricht" }; }
-  for (const o of BU_REGAL) if ((BU_REGAL_WORTE[o.id] || []).some((x) => w.includes(x))) return darf(o) ? { fn: o.bereich ? `buOrdner('${o.id}')` : o.fn, t: `Ordner ${o.t}` } : { verboten: o.t };
+  for (const o of [...BU_WERKZEUGE.flatMap((x) => x.teile), ...BU_REGAL]) if ((BU_REGAL_WORTE[o.id] || []).some((x) => w.includes(x))) return darf(o) ? { fn: o.bereich ? `buOrdner('${o.id}')` : o.fn, t: o.t } : { verboten: o.t };
   for (const b of BU_SPRACHE) if (b.w.some((x) => w.includes(x))) return darf(b) ? { fn: b.fn, t: b.t } : { verboten: b.t };
   return null;
 }
 async function buSprechen() {
   if (!BSPR.geht) return melde("Dieses Gerät kann leider keine Sprache erkennen.", true);
-  try { if (!MITGLIEDER) await mitgliederHolen(); } catch {}
+  try { if (!MITGLIEDER) await mitgliederHolen(); } catch (e) { stillFehler(e); }
   BSPR.erk?.abort?.();
   const Erk = window.SpeechRecognition || window.webkitSpeechRecognition, e = new Erk(); BSPR.erk = e;
   e.lang = "de-DE"; e.interimResults = true; e.maxAlternatives = 3;
@@ -1101,7 +1135,7 @@ const BR_RECHTE = { lesen: ["👁️", "Nur lesen", "ansehen und drucken – nic
 async function buRechte() {
   if (!ICH?.admin) return;
   BR = { liste: null, recht: null, wahl: new Set() }; BU.sicht = "rechte"; buZeigen(); window.scrollTo(0, 0);
-  try { const [r, a] = await Promise.all([api("buero_rechte", {}, { warten: true }), api("buero_ansicht").catch(() => null)]); BR.liste = r.mitglieder || []; BR.ansicht = a; } catch (e) { BR.liste = []; meldeFehler(e); }
+  try { const [r, a] = await Promise.all([api("buero_rechte", {}, { warten: true }), api("buero_ansicht").catch(stillNull)]); BR.liste = r.mitglieder || []; BR.ansicht = a; } catch (e) { BR.liste = []; meldeFehler(e); }
   buZeigen();
 }
 // ---------- 2.765.0 KC-CLUB-BUERO-ANSICHT (Wunsch Hansi 30.10.2026 „Schalter, dass ich heute Abend während der Clubsitzung das Büro für alle zur
@@ -1462,7 +1496,7 @@ async function buEingangLaden() {
   try { pk = (await api("buero_eingang_paket", { teile }))?.teile || null; } catch { pk = null; }
   if (!pk || !teile.every((t) => pk[t])) return buEingangLadenEinzeln();
   const teil = (t) => (pk[t]?.ok ? { status: "fulfilled", value: pk[t].daten } : { status: "rejected", reason: pk[t] });
-  if (pk.aenderungen_liste?.ok) try { AE.eingang = pk.aenderungen_liste.daten; AE.offen = AE.eingang.meldungen.filter((x) => x.wartetAufMich ?? x.status === "offen").length; } catch {} // wie aeEingangLaden (dort fängt allSettled Fehler ab)
+  if (pk.aenderungen_liste?.ok) try { AE.eingang = pk.aenderungen_liste.daten; AE.offen = AE.eingang.meldungen.filter((x) => x.wartetAufMich ?? x.status === "offen").length; } catch (e) { stillFehler(e); } // wie aeEingangLaden (dort fängt allSettled Fehler ab)
   if (pk.eingang_korb?.ok) BU_EIN.korb = pk.eingang_korb.daten;
   if (pk.buero_start?.ok) BU.start = pk.buero_start.daten;
   buEingangUebernehmen(teil("leihen_liste"), teil("vorschlaege_liste"), teil("hilfe_liste"), ICH?.protokolle === false ? { status: "rejected" } : teil("protokolle_liste"), teil("archiv_liste"));
@@ -1503,7 +1537,7 @@ function buEingangPosten() {
   if (ar?.darf) for (const d of (ar.dokumente || []).filter((x) => x.status === "pruefung")) {
     const o = (ar.ordner || []).find((y) => y.id === d.ordner_id); if (!o || o.besitzer) continue;
     P.push({ wer: d.von, datum: d.datum, sym: "🗄️", gruppe: `Archiv: zur Prüfung · ${o.titel || "Ordner"}`, titel: d.titel, unter: `eingereicht von ${d.von || "?"}`, auf: `arAnlage('${d.id}', true)`,
-      ordner: o.art === "chronik" ? ["📖", "Chronik", "arStartArt('chronik')"] : ["🗄️", "Archiv", "arStart()"],
+      ordner: o.art === "chronik" ? ["📖", "Chronik & Presse", "arStartFest('chronik')"] : ["🗄️", "Archiv", "arStart()"],
       schnell: [["✔ In den Ordner legen (annehmen)", `buEinArchiv('${d.id}', true)`, true], ["✖ Ablehnen", `buEinArchiv('${d.id}', false)`]] });
   }
   // KC-CLUB-AENDERUNG (2.22.8, Wunsch Hansi): Änderungsmeldungen der Mitglieder (nur die an mich gerichteten; Admin alle)
@@ -1604,7 +1638,7 @@ function ekfLeeren() { Object.assign(EKF, { jahr: "", monat: "", art: "", wer: "
 // ---------- KC-CLUB-DIENST-UEBERSICHT (2.23.39, Wunsch Hansi): alle Dienstzeiten quer – vorne Name, oben die Tage, Zeitbalken, Stunden ----------
 // Jedes Tagesfeld zeigt 8–24 Uhr: hellgrün = Kann, dunkelgrün = Wunsch, gelb = Wenn nötig, rot gestreift = Sperre. „Gesamt“ = Stunden Kann
 // (Kann ∪ Wunsch ∪ Wenn nötig, ohne Doppelzählung). Unten: Stunden und Personen je Tag. Drucken: A4 quer über den zentralen Druck-Kern.
-// 🗄️ Ablegen: jede Aufstellung in den Ordner des Mitglieds (Register „Dienstpläne“) und ins Büro „Dienstpläne <Jahr>“ (Wünsche) + Gesamtplan als Bild.
+// 🗄️ Ablegen: jede Aufstellung in den Ordner des Mitglieds (Register „Dienste“) und in den Club-Ordner „Weihnachtsmarkt“ (Planung & Dienste) + Gesamtplan als Bild.
 const DV = { daten: null, sort: "name" };
 const DV_TYP = { available: "kann", preferred: "wunsch", if_needed: "noetig", unavailable: "sperre" };
 const dvTage = (P) => { const alle = P.flatMap((x) => x.eintraege.map((e) => e.d)).sort(); if (!alle.length) return [];
@@ -1676,11 +1710,11 @@ function dvZoom(w, merken, fx, fy) {
   g.style.setProperty("--dvz", String(neu));
   r.scrollLeft = bx * r.scrollWidth - px; if (hoch && hAlt) hoch.scrollTop += py * (g.offsetHeight / hAlt - 1);
   const z = $("dvZoomWert"); if (z) z.textContent = `${Math.round(neu * 100)} %`;
-  if (merken) try { localStorage.setItem(DV_ZOOM.key, String(neu)); } catch {}
+  if (merken) try { localStorage.setItem(DV_ZOOM.key, String(neu)); } catch (e) { stillFehler(e); }
 }
 function dvZoomEinrichten() {
   const r = document.querySelector("#dvInhalt .dv-rahmen"); if (!r) return;
-  let w = 1; try { const v = parseFloat(localStorage.getItem(DV_ZOOM.key)); if (v >= DV_ZOOM.min && v <= DV_ZOOM.max) w = v; } catch {}
+  let w = 1; try { const v = parseFloat(localStorage.getItem(DV_ZOOM.key)); if (v >= DV_ZOOM.min && v <= DV_ZOOM.max) w = v; } catch (e) { stillFehler(e); }
   dvZoom(w, false);
   const abst = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), mitte = (t) => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
   r.addEventListener("touchstart", (e) => { DV_ZOOM.t = e.touches.length === 2 ? { a: abst(e.touches), w: dvZoomJetzt() } : null; }, { passive: true });
@@ -1709,7 +1743,7 @@ async function dvDrucken() {
   druckJetzt();
 }
 async function dvAblegen() {
-  if (!(await frage("Alle Dienstzeiten ablegen?\n\n• jede Aufstellung in den Ordner des Mitglieds (Register „Dienstpläne“)\n• ins Büro „Dienstpläne“ (Register „Wünsche“)\n• dazu diese Übersicht als Gesamtplan (Bild)\n\nSchon Abgelegtes wird nicht doppelt abgelegt.", { ja: "🗄️ Ablegen", nein: "Abbrechen" }))) return;
+  if (!(await frage("Alle Dienstzeiten ablegen?\n\n• jede Aufstellung in den Ordner des Mitglieds (Register „Dienste“)\n• in den Club-Ordner „Weihnachtsmarkt“ (Register „Planung & Dienste“)\n• dazu diese Übersicht als Gesamtplan (Bild)\n\nSchon Abgelegtes wird nicht doppelt abgelegt.", { ja: "🗄️ Ablegen", nein: "Abbrechen" }))) return;
   let r; try { r = await api("dienst_ablegen", {}, { warten: true }); } catch (e) { return meldeFehler(e); }
   let bild = false;
   try { // Gesamtplan als Bild (html2canvas liegt lokal in lib/)
@@ -1717,7 +1751,7 @@ async function dvAblegen() {
     const el = document.querySelector("#dvInhalt .dv-gantt");
     const c = await window.html2canvas(el, { scale: 2, backgroundColor: "#ffffff", logging: false, width: el.scrollWidth, height: el.scrollHeight, windowWidth: el.scrollWidth + 40, onclone: bfKlonGlaetten });
     const daten = c.toDataURL("image/png").split(",")[1], heute = isoBerlin(new Date());
-    await api("archiv_hochladen", { ordner_id: r.ordner_id, register: r.register, titel: `Gesamtplan Dienstzeiten ${DV.daten.veranstaltung} (Stand ${zeitKurz(new Date().toISOString())})`, datum: heute,
+    await api("archiv_hochladen", { ordner_id: r.ordner_id, register: r.register, jahr: r.jahr, ...(await arStandFassung(null, r.ordner_id, r.register, `Gesamtplan Dienstzeiten ${DV.daten.veranstaltung} (Stand x)`)), titel: `Gesamtplan Dienstzeiten ${DV.daten.veranstaltung} (Stand ${zeitKurz(new Date().toISOString())})`, datum: heute,
       stichworte: `Dienstplan, Gesamtplan, ${DV.daten.veranstaltung}`, name: `Dienstzeiten-Gesamtplan-${heute}.png`, mime: "image/png", daten }, { warten: true });
     bild = true;
   } catch (e) { console.warn("Gesamtplan-Bild", e); }
@@ -1794,13 +1828,13 @@ async function dwWunschplanPdf(still) {
 async function dwAbschliessen() {
   const k = BU_EIN.korb, n = Number(k?.dwOffenAlle) || 0;
   if (!n) return melde("Es liegen keine Dienstwünsche mehr im Eingang.");
-  if (!(await frage(`${k.dwVeranstaltung || "Veranstaltung"} abschließen?\n\n• ${n} ${n === 1 ? "Dienstwunsch kommt" : "Dienstwünsche kommen"} in den Ordner des jeweiligen Mitglieds (Register „${k.dwRegister || "Wunschplan"}“)\n• danach ${n === 1 ? "liegt er" : "liegen sie"} bei der ganzen Clubleitung nicht mehr im Eingang\n\nNichts wird gelöscht. Schon Abgelegtes wird nicht doppelt abgelegt.`, { ja: "🗄️ Abschließen & ablegen", nein: "Abbrechen" }))) return;
+  if (!(await frage(`${k.dwVeranstaltung || "Veranstaltung"} abschließen?\n\n• ${n} ${n === 1 ? "Dienstwunsch kommt" : "Dienstwünsche kommen"} in den Ordner des jeweiligen Mitglieds (Register „${k.dwRegister || "Dienste"}“)\n• danach ${n === 1 ? "liegt er" : "liegen sie"} bei der ganzen Clubleitung nicht mehr im Eingang\n\nNichts wird gelöscht. Schon Abgelegtes wird nicht doppelt abgelegt.`, { ja: "🗄️ Abschließen & ablegen", nein: "Abbrechen" }))) return;
   let r; try { r = await api("dienst_abschliessen", {}, { warten: true }); } catch (e) { return meldeFehler(e); }
   await ekNach();
   if (r.abgeschlossen) await dwWunschplanPdf(true); // KC-CLUB-WUNSCHPLAN-PDF (4.90.0): gleich als PDF mit Logo
   melde(`🗄️ ${r.abgeschlossen} ${r.abgeschlossen === 1 ? "Dienstwunsch" : "Dienstwünsche"} abgelegt (Register „${r.register}“)${r.vorhanden ? ` – ${r.vorhanden} lagen schon dort` : ""}${r.fehler ? ` · ⚠️ ${r.fehler} ging nicht und bleibt im Eingang` : ""}`, !!r.fehler);
 }
-async function ekNach(text) { if (text) melde(text); await buEingangLaden().catch(() => {}); }
+async function ekNach(text) { if (text) melde(text); await buEingangLaden().catch(stillFehler); }
 async function ekKenntnis(art, id) {
   try { await api("eingang_kenntnis", { art, id }); await ekNach("👁️ Zur Kenntnis genommen"); } catch (e) { return meldeFehler(e); }
   if (art === "dienstwunsch") ekAblage(art, id, "Erledigt – wo soll es abgelegt werden?");
@@ -1886,14 +1920,15 @@ async function ekDwBestaetigung(id) {
 const EK_WAHL_KEY = (art) => "kc_club_ek_ablage_" + art;
 async function ekAblage(art, id, frage) {
   let d; try { d = await api("eingang_ablage_ziele", { art, id }); } catch (e) { return meldeFehler(e); }
-  let w = null; try { w = JSON.parse(localStorage.getItem(EK_WAHL_KEY(art)) || "null"); } catch {}
-  const an = (o) => w ? (w.ordner || []).includes(o.id) : o.vorschlag, reg = (o) => (w?.reg?.[o.id] && o.register.includes(w.reg[o.id]) ? w.reg[o.id] : o.registerVor);
+  let w = null; try { w = JSON.parse(localStorage.getItem(EK_WAHL_KEY(art)) || "null"); } catch (e) { stillFehler(e); }
+  const merk = w && (w.ordner || []).some((i) => d.ordner.some((o) => o.id === i)) || w?.ordner?.length === 0; // gemerkte Ordner gibt es noch (sonst wieder der Vorschlag)
+  const an = (o) => merk ? w.ordner.includes(o.id) : o.vorschlag, reg = (o) => (w?.reg?.[o.id] && o.register.includes(w.reg[o.id]) ? w.reg[o.id] : o.registerVor);
   const f = blattAuf("ekAblageBlatt", `${einwHtml("b-ek-ablage")}<h3 style="margin-top:0">🗄️ ${esc(frage || "Wo ablegen?")}</h3>
     <p style="margin:0 0 6px"><b>${esc(d.titel)}</b></p>${d.schonAbgelegt ? `<p class="hinweis">Schon ${d.schonAbgelegt}× abgelegt (zuletzt ${esc(zeitKurz(d.zuletzt))}) – nochmal ablegen legt eine neue Fassung dazu.</p>` : ""}
     <p class="hinweis" style="margin:4px 0">Häkchen setzen – mehrere Ordner gehen.</p>
     ${d.mitglied ? `<label class="schalter"><span>👤 Im Ordner von <b>${esc(d.mitglied.name)}</b> (zum Nachvollziehen)</span><input type="checkbox" id="ekM"${w ? (w.mitglied ? " checked" : "") : " checked"}></label>` : ""}
     ${d.ordner.length ? d.ordner.map((o) => `<div class="ek-ordner" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--linie)">
-      <label style="flex:1;min-width:160px;display:flex;gap:8px;align-items:center"><input type="checkbox" data-o="${esc(o.id)}"${an(o) ? " checked" : ""}> ${esc(o.sym)} ${esc(o.titel)} ${esc(String(o.jahr))}</label>
+      <label style="flex:1;min-width:160px;display:flex;gap:8px;align-items:center"><input type="checkbox" data-o="${esc(o.id)}"${an(o) ? " checked" : ""}> ${esc(o.sym)} ${esc(o.titel)}${o.dauerhaft ? "" : " " + esc(String(o.jahr))}</label>
       <select data-r="${esc(o.id)}" aria-label="Register">${o.register.map((r) => `<option${r === reg(o) ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></div>`).join("")
       : '<p class="hinweis">Noch keine Club-Ordner – Clubsprecher oder Admin legen sie im 🗄️ Archiv an.</p>'}
     <label class="schalter"><span>👤 In meinen eigenen Ordner</span><input type="checkbox" id="ekMein"${w?.mein ? " checked" : ""}></label>
@@ -1904,7 +1939,7 @@ async function ekAblage(art, id, frage) {
     const regs = Object.fromEntries([...f.querySelectorAll("[data-r]")].map((s) => [s.dataset.r, s.value]));
     const mitglied = !!f.querySelector("#ekM")?.checked, mein = !!f.querySelector("#ekMein")?.checked;
     if (!ordner.length && !mitglied && !mein) return melde("Bitte mindestens einen Ordner ankreuzen.", true);
-    try { localStorage.setItem(EK_WAHL_KEY(art), JSON.stringify({ ordner, reg: regs, mitglied, mein })); } catch {}
+    try { localStorage.setItem(EK_WAHL_KEY(art), JSON.stringify({ ordner, reg: regs, mitglied, mein })); } catch (e) { stillFehler(e); }
     try {
       const r = await api("eingang_ablegen", { art, id, ziele: ordner.map((o) => ({ ordner_id: o, register: regs[o] })), mitglied, mein }, { warten: true });
       f.remove(); AR.daten = null;
@@ -1926,7 +1961,7 @@ async function buEinAufgabe(id) {
 }
 function buBrief() {
   const eb = INIT?.einstellungen?.briefbogen || {};
-  let entwurf = null; try { entwurf = JSON.parse(localStorage.getItem("kc_club_brief_entwurf") || "null"); } catch {}
+  let entwurf = null; try { entwurf = JSON.parse(localStorage.getItem("kc_club_brief_entwurf") || "null"); } catch (e) { stillFehler(e); }
   BRIEF = entwurf || { vorlage: "leer", empfaenger: "", ort: "Werne", datum: heuteIso(), betreff: "", anrede: BRIEF_ANREDEN[0], text: "", gruss: BRIEF_GRUESSE[0] };
   if (BRIEF.absender == null) BRIEF.absender = eb.absender || pjWort("Köcheclub Werne"); if (BRIEF.fuss == null) BRIEF.fuss = eb.fuss || ""; if (BRIEF.name == null) BRIEF.name = eb.name || ICH?.name || ""; if (BRIEF.amt == null) BRIEF.amt = eb.amt || (ICH?.aemter || [])[0] || "";
   BU.sicht = "brief"; buZeigen(); window.scrollTo(0, 0);
@@ -1934,7 +1969,7 @@ function buBrief() {
 }
 function briefFeld(k, el) { BRIEF[k] = el.value; briefMerken(); lvAuffrischen(); }
 let briefTimer = null;
-function briefMerken() { clearTimeout(briefTimer); briefTimer = setTimeout(() => { try { localStorage.setItem("kc_club_brief_entwurf", JSON.stringify(BRIEF)); } catch {} }, 400); }
+function briefMerken() { clearTimeout(briefTimer); briefTimer = setTimeout(() => { try { localStorage.setItem("kc_club_brief_entwurf", JSON.stringify(BRIEF)); } catch (e) { stillFehler(e); } }, 400); }
 async function briefVorlage(k) {
   const v = BRIEF_VORLAGEN[k]; if (!v) return;
   if ((BRIEF.text || "").trim() && BRIEF.text !== BRIEF_VORLAGEN[BRIEF.vorlage]?.text && !(await frage("Deinen bisherigen Text durch die Vorlage ersetzen?"))) return;
@@ -1962,12 +1997,12 @@ function buBriefHtml() {
 // 2.146.0 KC-CLUB-BRIEF-VERWERFEN (Wunsch Hansi): Entwurf ganz wegwerfen und zurück ins Büro – nichts wird gesendet, nichts gedruckt
 async function briefVerwerfen() {
   if (!(await frage("🗑️ Diesen Brief verwerfen?\n\nDer Entwurf wird gelöscht – er wurde nicht verschickt und nicht gedruckt.", { ja: "🗑️ Verwerfen", nein: "Behalten" }))) return;
-  clearTimeout(briefTimer); try { localStorage.removeItem("kc_club_brief_entwurf"); } catch {}
+  clearTimeout(briefTimer); try { localStorage.removeItem("kc_club_brief_entwurf"); } catch (e) { stillFehler(e); }
   BRIEF = null; sbbFertig(); BU.sicht = "start"; buLaden(); window.scrollTo(0, 0); melde("🗑️ Brief verworfen – der Entwurf ist gelöscht");
 }
 async function briefNeu() {
   if (!(await frage("Neuen, leeren Brief beginnen? Der jetzige Entwurf wird verworfen."))) return;
-  try { localStorage.removeItem("kc_club_brief_entwurf"); } catch {}
+  try { localStorage.removeItem("kc_club_brief_entwurf"); } catch (e) { stillFehler(e); }
   const { absender, fuss, name, amt } = BRIEF; BRIEF = null; buBrief(); Object.assign(BRIEF, { absender, fuss, name, amt }); buZeigen();
 }
 async function briefStandardSpeichern() {
@@ -2047,7 +2082,7 @@ async function buKontakt() {
   BU.sicht = "kontakt"; BU_K = { wahl: new Set(), gruppe: "", antworten: null }; buZeigen(); window.scrollTo(0, 0);
   try { await mitgliederHolen(); } catch (e) { return meldeFehler(e); }
   const t = BU.start?.sitzungen?.[0];
-  if (t) try { const s = await api("buero_sitzung", { treffen_id: t.id }); BU_K.antworten = new Map(s.mitglieder.map((m) => [m.person_id, m.antwort])); BU_K.sitzung = t; } catch {}
+  if (t) try { const s = await api("buero_sitzung", { treffen_id: t.id }); BU_K.antworten = new Map(s.mitglieder.map((m) => [m.person_id, m.antwort])); BU_K.sitzung = t; } catch (e) { stillFehler(e); }
   if (aktuelleAnsicht === "buero" && BU.sicht === "kontakt") buZeigen();
 }
 function buKGruppen() {
@@ -2318,7 +2353,7 @@ const ML_SPALTEN = { kurzname: "Name", kfz: "KFZ", ort: "Wohnort", anfahrt: "Anf
 let ML = { daten: null, art: "uebersicht", sort: "name", titel: "" };
 async function buListe() {
   BU.sicht = "liste"; buZeigen(); window.scrollTo(0, 0);
-  try { [ML.daten] = await Promise.all([api("buero_mitgliederliste"), ICH?.vorstand || ICH?.admin ? aeEingangLaden().catch(() => null) : null]); } catch (e) { return meldeFehler(e); }
+  try { [ML.daten] = await Promise.all([api("buero_mitgliederliste"), ICH?.vorstand || ICH?.admin ? aeEingangLaden().catch(stillNull) : null]); } catch (e) { return meldeFehler(e); }
   if (aktuelleAnsicht === "buero" && BU.sicht === "liste") buZeigen();
 }
 function mlZeilen() {
@@ -2337,7 +2372,7 @@ function mlWert(m, s, i) {
   const k = m.kontakt || {};
   if (s === "kurzname") return mlKurzname(m);
   if (s === "kfz") return m.kennzeichen || "";
-  return { ort: m.anfahrt?.ort || "", anfahrt: anfahrtText(m.anfahrt), nr: String(i + 1), name: m.name, aemter: (m.aemter || []).join(", "), eintritt: m.eintritt ? m.eintritt.split("-").reverse().join(".") : "", handy: k.handy || "", festnetz: k.festnetz || "", mail: k.mail || "", adresse: k.adresse || "", unterschrift: "", haken: "☐", notiz: "" }[s] ?? "";
+  return { ort: m.anfahrt?.ort || "", anfahrt: anfahrtText(m.anfahrt), nr: String(i + 1), name: m.name, aemter: (m.aemter || []).join(", "), eintritt: m.eintritt ? m.eintritt.split("-").reverse().join(".") : "offen", handy: k.handy || "", festnetz: k.festnetz || "", mail: k.mail || "", adresse: k.adresse || "", unterschrift: "", haken: "☐", notiz: "" }[s] ?? "";
 }
 function buListeHtml() {
   const d = ML.daten, a = ML_ARTEN[ML.art];
@@ -2515,7 +2550,7 @@ function buFallHtml() {
         : `<button class="mini-kachel" onclick="kartenBaukasten(null,'${flKartenAnlass(f.art)}',${esc(JSON.stringify(f.art === "tod_mitglied" ? "Familie " + (f.name || "").split(" ").slice(-1)[0] : (f.name || "").split(" ")[0]))})"><span class="mk-sym">💌</span><span class="mk-titel">Karte drucken</span><span class="mk-unter">Motiv und Spruch wählen</span></button>`}
       ${f.person_id && !leid ? `<button class="mini-kachel" onclick="direkt('${f.person_id}')"><span class="mk-sym">💬</span><span class="mk-titel">Nachricht an ${esc((f.name || "").split(" ")[0])}</span></button>` : ""}
       <button class="mini-kachel" onclick="flAngaben('${f.id}')"><span class="mk-sym">✏️</span><span class="mk-titel">Angaben ändern</span><span class="mk-unter">Termin · Ort · Betrag</span></button>
-      <button class="mini-kachel" onclick="flAbschliessen('${f.id}')"><span class="mk-sym">✅</span><span class="mk-titel">Fall abschließen</span><span class="mk-unter">wird im Archiv abgelegt</span></button></div>` : '<p class="hinweis">Abgeschlossen – liegt im Archiv (Ordner „Admin“, Register „Freud & Leid“).</p>'}
+      <button class="mini-kachel" onclick="flAbschliessen('${f.id}')"><span class="mk-sym">✅</span><span class="mk-titel">Fall abschließen</span><span class="mk-unter">wird im Archiv abgelegt</span></button></div>` : '<p class="hinweis">Abgeschlossen – liegt im Archiv (Ordner „Mitglieder“, Register „Freud & Leid“).</p>'}
     <div class="knoepfe"><button class="knopf" onclick="buFreudLeid()">🤍 Alle Fälle</button><button class="knopf" onclick="buZurueck()">🗂️ Büro</button></div>`;
 }
 async function flAendern(id, daten, meldung) {
@@ -2580,7 +2615,7 @@ function flKarte(id) {
 async function flAbschliessen(id) {
   const f = FL.d.faelle.find((x) => x.id === id);
   const offen = f ? f.schritte.length - f.erledigt : 0;
-  if (!(await frage(`Fall abschließen?${offen ? `\n\nNoch ${offen} Schritt(e) offen.` : ""}\n\nEr wird im Archiv abgelegt (Ordner „Admin“, Register „Freud & Leid“).`))) return;
+  if (!(await frage(`Fall abschließen?${offen ? `\n\nNoch ${offen} Schritt(e) offen.` : ""}\n\nEr wird im Archiv abgelegt (Ordner „Mitglieder“, Register „Freud & Leid“).`))) return;
   try { const r = await api("fl_abschliessen", { id }); melde(r.abgelegt ? "✅ Abgeschlossen und im Archiv abgelegt" : "✅ Abgeschlossen (Archiv-Ablage hat nicht geklappt)"); await flLaden(); buFreudLeid(); }
   catch (e) { meldeFehler(e); }
 }
@@ -2592,20 +2627,21 @@ async function flAbschliessen(id) {
 // (archiv_eingang_verteilen), Benachrichtigung mit Link (anleitung_senden, nur eingebaute Blätter – die haben einen festen Link), WhatsApp-Text mit Link, Drucken.
 const ANL = { blaetter: null, eigene: null, fehler: null, wahl: null };
 const anlOhneSym = (t) => String(t || "").replace(/^\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*\s+/u, ""); // „📲 Installieren …“ → „Installieren …“ (nur ein Symbol vorn)
-const ANL_REG = [["Push & E-Mail", "🔔"], ["Installieren", "📲"], ["Link & Anmelden", "🔑"], ["Sonstiges", "📝"]];
+const ANL_REG = [["Push & E-Mail", "🔔"], ["Installieren", "📲"], ["Link & Anmelden", "🔑"], ["Geräte", "🔧"], ["Sonstiges", "📝"]];
+const ANL_ALT = { "App & Anmelden": "Link & Anmelden", Maschinen: "Geräte" }; // Register im Club-Ordner → Gruppe im Blatt (KC-CLUB-ORDNER-EINFACH)
 const anlUrl = (datei) => APP_URL_CLUB + "dokumente/anleitungen/" + datei;
 async function anlStart() {
   blattAuf("anleitungBlatt", `<h3 style="margin:0">📚 Anleitungen</h3><p class="hinweis" style="margin:2px 0 8px">Ansehen, drucken oder an Mitglieder weitergeben. Nur für die Clubleitung.</p><div id="anlInhalt"><p class="hinweis">Wird geladen …</p></div>`);
   const [l, e] = await Promise.allSettled([fetch(`dokumente/anleitungen/liste.json?v=${APP_VERSION}`, { signal: zeitSignal(15000) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Liste fehlt")))), api("archiv_liste", {}, { still: true })]);
   ANL.blaetter = l.status === "fulfilled" ? (l.value.blaetter || []) : [];
   if (e.status === "fulfilled") { const r = e.value, ord = new Set((r.ordner || []).filter((o) => !o.geloescht_am && arIstFest(o, "anleitungen")) /* KC-CLUB-ORDNER-KENNUNG */.map((o) => o.id));
-    ANL.eigene = (r.dokumente || []).filter((d) => ord.has(d.ordner_id) && d.status === "ok" && d.datei); ANL.fehler = null; }
+    ANL.eigene = (r.dokumente || []).filter((d) => ord.has(d.ordner_id) && !SCH_REGISTER.anleitungen.includes(d.register) /* Schilder: in der Schilder-Druckerei */ && d.status === "ok" && !d.aktuell && d.datei); ANL.fehler = null; }
   else { ANL.eigene = []; ANL.fehler = "Eigene Anleitungen sind gerade nicht abrufbar."; }
   anlZeichnen();
 }
 function anlEintraege() {
   return [...(ANL.blaetter || []).map((b) => ({ art: "blatt", id: b.id, titel: b.titel, register: b.register, datei: b.datei })),
-    ...(ANL.eigene || []).map((d) => ({ art: "eigen", id: d.id, titel: d.titel || d.name, register: ANL_REG.some(([r]) => r === d.register) ? d.register : "Sonstiges", doc: d }))];
+    ...(ANL.eigene || []).map((d) => ({ art: "eigen", id: d.id, titel: d.titel || d.name, register: ANL_ALT[d.register] || (ANL_REG.some(([r]) => r === d.register) ? d.register : "Sonstiges"), doc: d }))];
 }
 const anlFinden = (art, id) => anlEintraege().find((x) => x.art === art && x.id === id);
 function anlZeichnen() {
@@ -2616,7 +2652,7 @@ function anlZeichnen() {
         <span class="anl-knoepfe"><button class="knopf klein" onclick="anlAnsehen('${x.art}','${esc(x.id)}')" aria-label="Ansehen: ${esc(x.titel)}">👁️</button><button class="knopf klein haupt" onclick="anlWeitergeben('${x.art}','${esc(x.id)}')">📤 Weitergeben</button></span></div>`).join("")
         : '<p class="hinweis" style="margin:6px 0">Noch nichts in diesem Register.</p>'}</details>`; }).join("")
     + (ANL.fehler ? `<p class="hinweis">⚠️ ${esc(ANL.fehler)}</p>` : "")
-    + '<p class="hinweis" style="margin:8px 0 0">➕ <b>Eigene Anleitung dazulegen:</b> Büro → 📥 Einlesen (oder Eingangskorb) → Ablage 🏢 Büro → <b>Anleitungen</b> → Register wählen.</p>'
+    + '<p class="hinweis" style="margin:8px 0 0">➕ <b>Eigene Anleitung dazulegen:</b> Büro → 📥 Einlesen (oder Eingangskorb) → Ablage 🏢 Büro → <b>Anleitungen &amp; Vorlagen</b> → Register wählen.</p>'
     + '<div class="knoepfe"><button class="knopf" onclick="$(\'anleitungBlatt\').remove()">Schließen</button></div>';
 }
 async function anlDatei(x) { // die Anleitung als Datei (für E-Mail-Anhang, Eingangskorb)
@@ -2693,9 +2729,9 @@ const eblDarf = () => !!(ICH?.admin || ICH?.vorstand || (ICH?.aemter || []).some
 const eblEur = (n) => (Math.round(n * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const eblKm = (n) => (Math.round(n * 10) / 10).toLocaleString("de-DE", { maximumFractionDigits: 1 });
 const eblTag = (d) => (d ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(2, 4)}` : "");
-function eblMerken() { try { localStorage.setItem("kc_club_ebl", JSON.stringify({ monat: EBL.monat, arten: EBL.arten, gruppe: EBL.gruppe, personen: EBL.personen, stand: EBL.stand, ansicht: EBL.ansicht, sort: EBL.sort, ab: EBL.ab, auf: EBL.auf })); } catch {} }
+function eblMerken() { try { localStorage.setItem("kc_club_ebl", JSON.stringify({ monat: EBL.monat, arten: EBL.arten, gruppe: EBL.gruppe, personen: EBL.personen, stand: EBL.stand, ansicht: EBL.ansicht, sort: EBL.sort, ab: EBL.ab, auf: EBL.auf })); } catch (e) { stillFehler(e); } }
 function eblLaden() { try { const g = JSON.parse(localStorage.getItem("kc_club_ebl") || "null"); if (g) Object.assign(EBL, { monat: +g.monat || 0, arten: Array.isArray(g.arten) ? g.arten : [], gruppe: String(g.gruppe || ""),
-  personen: Array.isArray(g.personen) ? g.personen : [], stand: ["alle", "offen", "erstattet"].includes(g.stand) ? g.stand : "alle", ansicht: ["mitglied", "konto"].includes(g.ansicht) ? g.ansicht : "buchung", sort: String(g.sort || "d"), ab: !!g.ab, auf: g.auf || {} }); } catch {} }
+  personen: Array.isArray(g.personen) ? g.personen : [], stand: ["alle", "offen", "erstattet"].includes(g.stand) ? g.stand : "alle", ansicht: ["mitglied", "konto"].includes(g.ansicht) ? g.ansicht : "buchung", sort: String(g.sort || "d"), ab: !!g.ab, auf: g.auf || {} }); } catch (e) { stillFehler(e); } }
 async function ersBuchOeffnen(jahr) {
   if (!eblDarf()) return melde("Die Buchungsliste sehen Kassenwart, Clubsprecher und Admin.", true);
   if (!EBL.jahr) eblLaden();

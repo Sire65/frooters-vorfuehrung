@@ -2221,7 +2221,7 @@ const M_fb_vorfuehrung = (() => {
   const LEER = { treffen_liste: { treffen: [], geburtstage: [] }, terminumfragen_liste: { umfragen: [] }, terminanfragen_liste: { anfragen: [] }, privattermine_liste: { privat: [] },
   // 5.18.0 (Fund Hansi: Termine → Kalender meldete einen Fehler): Kalender, To-do, Ferien, Archiv, Änderungswunsch, Eltern
   kalender: { treffen: [], aktionen: [], anfragen: [], dienste: [], fristen: [], geburtstage: [], privat: [], schulungen: [] }, todo_liste: { eintraege: [], kategorien: [] },
-  ferien: { liste: [] }, unterhaltungen: { unterhaltungen: [] }, archiv_liste: { ordner: [], arten: [], auto: [], alben: [] }, aenderung_start: { arten: [], meine: [] }, eltern_meine: { eltern: [] } };
+  ferien: { liste: [] }, unterhaltungen: { unterhaltungen: [] }, archiv_liste: { darf: false, vorstand: false, ich: null, arten: [], feste: [], papierkorbTage: 30, fassungen: {}, speicher: { belegt: 0, grenze: 0 }, register: [], freigabeMaxTage: 30, personen: [], gruppen: [], ordner: [], dokumente: [], auto: [], alben: [], autoWeg: [] } /* 5.20.0: neues Archiv (Club-App 4.238–4.242) */, aenderung_start: { arten: [], meine: [] }, eltern_meine: { eltern: [] } };
   const leereAntwort = (aktion) => ({ ok: true, vorfuehrung: true, ...JSON.parse(JSON.stringify(LEER[aktion] || {})) });
 // Eine Vorführung: Daten + Wer bin ich. api(aktion, daten) antwortet wie der Server (oder wirft { status, message }).
   function vorfuehrung(profil, gespeichert, personId, opt = {}) {
