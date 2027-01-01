@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.18.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.19.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -119,7 +119,7 @@ const TEILE_LISTE = {
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-yC+Q+ijNtO2sJyaJ6RcmE+F7Rn8d1/EkStubygw7kwmuzqEJqL2KmggGTX0Y5uA1" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-SpFTbEh2ZCkpMEJxuyaiUjMU/y3IRkXEbEzh/kKlfzcXXz16X7aCvveXFS628ihS" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-E4YzQdaeMkebla1OhAv192mSLGHbzhCKwiBz8W4f/5XJhMNy/mnN1NhiEvzwDm2H" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};

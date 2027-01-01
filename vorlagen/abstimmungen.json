@@ -1,0 +1,73 @@
+{
+  "hinweis": "2.555.0 KC-CLUB-ABSTIMMUNG-VORLAGE: fertige Abstimmungen für „📄 Vorlage“ (Vorschläge → ＋ Neu → 🗳️ Abstimmung). optionen fehlt = Ja/Nein/Enthaltung; wenn.nr = laufende Nummer der Frage ab 0 (über alle Bereiche); mehrfach = mehrere Antworten ankreuzen.",
+  "vorlagen": [
+    {
+      "titel": "🍽️ Weihnachtsessen – wohin gehen wir?",
+      "beschreibung": "Nach dem Weihnachtsmarkt gehen wir im Januar wieder gemeinsam essen. Den Termin suchen wir mit der Terminfindung unter Termine – hier geht es um das Restaurant und die Vorbereitung.\n\nBitte bei jeder Frage abstimmen.",
+      "bereiche": [
+        {
+          "name": "Restaurant",
+          "fragen": [
+            { "frage": "Welches Restaurant?", "beschreibung": "Mehrere Antworten möglich. Letztes Jahr waren wir in der Hornemühle.", "mehrfach": true, "optionen": ["Hornemühle (wie letztes Jahr)", "Wittenbrink's Hof", "Hotel-Restaurant Baumhove „Am Markt“", "Landgasthaus Heidekrug", "Anderer Vorschlag"] },
+            { "frage": "Welches Restaurant schlägst du vor?", "beschreibung": "Bitte Name und Ort eintragen.", "freitext": true, "wenn": { "nr": 0, "antwort": "Anderer Vorschlag" } }
+          ]
+        },
+        {
+          "name": "Essen",
+          "fragen": [
+            { "frage": "Brauchst du etwas Besonderes beim Essen?", "beschreibung": "Für die Absprache mit dem Restaurant. Mehrere Antworten möglich.", "mehrfach": true, "optionen": ["Nein, nichts Besonderes", "Vegetarisch", "Allergie oder Unverträglichkeit"] },
+            { "frage": "Welche Allergie oder Unverträglichkeit?", "beschreibung": "Mehrere Antworten möglich.", "mehrfach": true, "wenn": { "nr": 2, "antwort": "Allergie oder Unverträglichkeit" }, "optionen": ["Gluten (Weizen u. a.)", "Laktose / Milch", "Ei", "Nüsse", "Erdnüsse", "Fisch", "Krebstiere / Meeresfrüchte", "Soja", "Sellerie", "Senf", "Sesam", "Etwas anderes"] },
+            { "frage": "Was genau verträgst du nicht?", "beschreibung": "Bitte eintragen, damit wir es dem Restaurant sagen können.", "freitext": true, "wenn": { "nr": 3, "antwort": "Etwas anderes" } }
+          ]
+        },
+        {
+          "name": "Aufgaben",
+          "fragen": [
+            { "frage": "Wer übernimmt eine Aufgabe?", "beschreibung": "Mehrere Antworten möglich.", "mehrfach": true, "optionen": ["📞 Ich reserviere im Restaurant", "🍽️ Ich bespreche das Essen mit dem Restaurant", "🙋 Ich helfe gern mit", "Diesmal nicht"] }
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Technik, Bilderrechner, Abrechnung",
+      "beschreibung": "Für den kommenden Weihnachtsmarkt sollten im Vorfeld einige Entscheidungen getroffen werden. So ist sichergestellt, dass alle nach den gleichen Regeln arbeiten und keine Unsicherheiten entstehen. Alle, die bei Hansi in der Bilderrechner-Schulung waren, wurden über die verschiedenen Vorgehensweisen informiert.\n\nBitte bei jeder Frage abstimmen.",
+      "bereiche": [
+        {
+          "name": "Technik",
+          "fragen": [
+            { "frage": "Sollen Tablets und Halterungen schon jetzt beschafft werden (wie beschlossen) oder arbeiten wir dieses Jahr mit Leihgeräten?", "beschreibung": "Hansi stellt z. B. 1 Gerät zur Verfügung.", "optionen": ["Jetzt beschaffen (wie beschlossen)", "Dieses Jahr mit Leihgeräten", "Enthaltung"] },
+            { "frage": "Sollen der Stand bzw. die Geräte vernetzt werden, um alle Vorteile zu nutzen?", "beschreibung": "Die Geräte können automatisch Daten austauschen und, wenn nötig, auch in die Datenbank senden." }
+          ]
+        },
+        {
+          "name": "Bilderrechner",
+          "fragen": [
+            { "frage": "Sollen alle Verkäufe im Bilderrechner erfasst werden – auch einzelne, z. B. nur ein Eierpunsch?", "beschreibung": "Vorteil: nach dem Weihnachtsmarkt genaue Auswertung, Übersicht und Kalkulation." },
+            { "frage": "Sollen alle von Mitarbeitern verzehrten Speisen und Getränke – auch zum Mitnehmen – auf „Personal“ gebucht werden (ohne Namen)?" },
+            { "frage": "Sollen Speisen und Getränke für Helfer kostenlos abgegeben werden?" },
+            { "frage": "Wer zählt zu den Helfern?", "mehrfach": true, "wenn": { "nr": 4, "antwort": "Ja" },
+              "optionen": ["Bauhof", "Bühne", "Artisten und Künstler", "Feuerwehr", "Stromlieferant", "Stadtmarketing", "Küchenmitarbeiter Küche Dortmund", "Freunde", "Bekannte", "Gönner", "Weitere (bitte in der Sitzung nennen)"] },
+            { "frage": "Sollen andere Standbeschicker Speisen und Getränke vergünstigt bekommen – und wenn ja, um wie viel?", "optionen": ["Nein", "Ja, 10 % günstiger", "Ja, 20 % günstiger", "Ja, 50 % günstiger", "Ja, 100 % (gratis)", "Enthaltung"] },
+            { "frage": "Sollen Entnahmen aus der Kasse für Personalverpflegung (Speisen/Getränke) eingegeben und im Bilderrechner verbucht werden?" }
+          ]
+        },
+        {
+          "name": "Abrechnung",
+          "fragen": [
+            { "frage": "Sollen Kommen und Gehen per QR-Code erfasst werden, um die Stundenabrechnung zu vereinfachen?", "beschreibung": "Beides geht: mit dem Mitgliedsausweis oder mit dem QR-Code in der Club-App am Handy." },
+            { "frage": "Sollen Barcode-Erfassung und die passenden Metallschilder (siehe Muster) eingesetzt werden?" },
+            { "frage": "Sollen finanzielle Zuwendungen generell als Spende verbucht werden oder aufgeteilt nach Spende und Trinkgeld?", "optionen": ["Alles als Spende", "Aufteilen: Spende und Trinkgeld", "Enthaltung"] },
+            { "frage": "Und bei „Stimmt so“ und Aufrunden – wie soll das verbucht werden?", "optionen": ["Als Spende", "Als Trinkgeld", "Aufteilen: Spende und Trinkgeld", "Enthaltung"] }
+          ]
+        },
+        {
+          "name": "Verkauf",
+          "fragen": [
+            { "frage": "Sollen wir bei Bedarf unsere Logo-Gläser und Feuerzangen verkaufen?" },
+            { "frage": "Zu welchem Preis?", "beschreibung": "Bitte eintragen: Logo-Glas ___ € · Feuerzange ___ € · Bundle (Logo-Glas und Feuerzange zusammen) ___ €", "freitext": true, "wenn": { "nr": 12, "antwort": "Ja" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
