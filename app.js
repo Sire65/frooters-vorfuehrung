@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.20.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.22.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -585,7 +585,26 @@ const AV_TUCH = ["#c8102e", "#ffcc00", "#e8792b", "#2e7d4f", "#1d4f91", "#741521
 const AV_OHRRING = ["ohne", "Stecker gold", "Stecker silber", "Creolen gold", "Creolen silber", "Perle", "Hänger", "Strass"];
 const AV_KETTE = ["ohne", "Goldkette", "Silberkette", "Perlenkette", "Herz-Anhänger", "Kochlöffel-Anhänger"];
 const AV_PIERCING = ["ohne", "Nasenstecker", "Nasenring", "Septum", "Augenbraue", "Lippe", "Ohr oben"];
-const AV_JACKENSCHNITT = ["klassisch", "zweireihig", "schräg geknöpft", "mit Schürze"];
+const AV_JACKENSCHNITT = ["klassisch", "zweireihig", "schräg geknöpft", "mit Schürze", "Polo-Shirt", "T-Shirt", "Latzschürze"]; // KC-KERN-9 (5.21.0): 4–6 ohne Kochjacke/Halstuch
+// KC-KERN-9 (5.21.0, Hansi 01.01.2027 „Frooters ohne Kochmütze und ohne Koch-Uniform – keine Kochjacke, Polo-Shirt, T-Shirt, Latzschürze“):
+// Projekt-Regel aus dem Profil (projekt.json → avatar: { kopf: [erlaubte Kopfbedeckungen], kleidung: [erlaubte Schnitte] }). Ohne Regel (Köcheclub) bleibt alles wie bisher.
+// Jede Figur – auch fertige und früher gespeicherte – wird beim Zeichnen angepasst: nicht erlaubte Kopfbedeckung → „keine“, Kochjacke → passendes Oberteil.
+const avRegel = () => (typeof window !== "undefined" && window.KC_PROJEKT?.avatar) || null;
+const AV_SCHNITT_ERSATZ = [4, 5, 4, 6]; // klassisch → Polo, zweireihig → T-Shirt, schräg → Polo, mit Schürze → Latzschürze
+function avNachRegel(f) {
+  const r = avRegel(); if (!r || !f) return f;
+  const g = [...f], kl = (r.kleidung || []).map((n) => AV_JACKENSCHNITT.indexOf(n)).filter((i) => i >= 0);
+  if (Array.isArray(r.kopf) && !r.kopf.includes(g[3])) g[3] = "keine";
+  if (kl.length && !kl.includes(g[29] || 0)) { const e = AV_SCHNITT_ERSATZ[g[29] || 0]; g[29] = kl.includes(e) ? e : kl[0]; }
+  return g;
+}
+const avKopfErlaubt = (k) => { const r = avRegel(); return !r || !Array.isArray(r.kopf) || !k || r.kopf.includes(k); };
+const avSchnittErlaubt = (i) => { const r = avRegel(), kl = (r?.kleidung || []).map((n) => AV_JACKENSCHNITT.indexOf(n)).filter((x) => x >= 0); return !kl.length || kl.includes(i); };
+function avW(t) { // Texte rund um die Figur: mit Regel ohne Koch-Begriffe
+  if (!avRegel()) return t;
+  return String(t).replace(/Koch-Figuren/g, "Figuren").replace(/Koch-Figur/g, "Figur").replace(/Koch-Avatar/g, "Avatar").replace(/Kochjacke/g, "Oberteil").replace(/die bekannten Köche und Köchinnen/g, "Frauen und Männer")
+    .replace(/👩‍🍳 Köchinnen/g, "👩 Frauen").replace(/👨‍🍳 Köche/g, "👨 Männer").replace(/👨‍🍳 Koch/g, "👨 Mann").replace(/👩‍🍳 Köchin/g, "👩 Frau").replace(/🧑‍🍳/g, "🙂").replace(/Mütze/g, "Kopfbedeckung");
+}
 // 2.452.0 KC-CLUB-AVATAR-SCHUERZE (Wunschliste #19, Wunsch Hansi „Schürze braucht Bänder um den Hals, sonst fällt sie runter – Auswahl Schürze mit
 // Farben, Mustern, Nadelstreifen … und rechts klein die Initialen“): Code-Zeichen 32/33 = Schürzenfarbe/-muster (0 = wie bisher passend, uni)
 const AV_SCHUERZE_FARBE = [0, "#ffffff", "#f3ead8", "#1c1c1c", "#741521", "#1d3557", "#2e7d32", "#8d5a2b", "#c8102e", "#6c757d", "#4a6fa5"];
@@ -678,7 +697,7 @@ async function avfVorschau(datei) {
     <div style="display:grid;place-items:center;padding:8px 0"><div class="avf-buehne" id="avfBuehne"><img src="${url}" alt="Vorschau" class="avf-foto"><img id="avfHut" class="avf-hut versteckt" alt="" draggable="false"><div id="avfRahmen" class="avf-rahmen"></div></div></div>
     <p class="hinweis" style="margin:0">So sehen dich die anderen bei den Mitgliedern, im Chat und bei „Wer ist online“. Bitte nur ein Foto von dir selbst.</p>
     <div class="avf-deko"><b>🎩 Mütze aufsetzen</b> <span class="hinweis">(freiwillig – antippen, dann mit dem Finger verschieben)</span>
-      <div class="avf-chips">${AVF_HUETE.map((k) => `<button type="button" class="avf-chip${k ? "" : " an"}" data-hut="${k}" title="${k ? esc(AV_KOPF_NAME[AV_KOPF.indexOf(k)] || k) : "ohne"}" onclick="avfHut('${k}')">${k ? `<img src="${avHutBild(k)}" alt="">` : "ohne"}</button>`).join("")}</div>
+      <div class="avf-chips">${AVF_HUETE.filter(avKopfErlaubt).map((k) => `<button type="button" class="avf-chip${k ? "" : " an"}" data-hut="${k}" title="${k ? esc(AV_KOPF_NAME[AV_KOPF.indexOf(k)] || k) : "ohne"}" onclick="avfHut('${k}')">${k ? `<img src="${avHutBild(k)}" alt="">` : "ohne"}</button>`).join("")}</div>
       <div id="avfRegler" class="versteckt"><label class="avf-regler">Größe <input type="range" min="30" max="120" value="66" oninput="AVF.lage.s=this.value/100;avfHutLage()"></label><label class="avf-regler">Drehen <input type="range" min="-35" max="35" value="0" oninput="AVF.lage.r=this.value*Math.PI/180;avfHutLage()"></label></div>
       <b>🖼️ Rahmen</b><div class="avf-chips">${AVF_RAHMEN.map((r, i) => `<button type="button" class="avf-chip${i ? "" : " an"}" data-rahmen="${i}" onclick="avfRahmenWahl(${i})">${r[0]}</button>`).join("")}</div></div>
     <div class="na-pfeil-knoepfe"><button class="knopf haupt" onclick="avfSpeichern(this)">✅ Übernehmen</button><button class="knopf" onclick="fensterZu($('avfBlatt'))">Abbrechen</button></div>`);
@@ -891,7 +910,7 @@ function avatarSvg(code, gr = 40, ini = "") { // 2.27.2: ini = Initialen (klein 
   if (AVF_RE.test(code || "")) { const b = AVF.bild[code] || (INIT?.einstellungen?.avatar_foto?.code === code ? INIT.einstellungen.avatar_foto.bild : ""); // KC-CLUB-AVATAR-FOTO
     return `<img class="av-foto" data-avf="${code}" src="${/^data:image\/jpeg;base64,/.test(b) ? b : AVF_LEER}" alt="" width="${gr}" height="${gr}">`; }
   if (AVG_RE.test(code || "")) return `<img class="av-foto av-galerie" src="avatare/${code}.webp" alt="" width="${gr}" height="${gr}" loading="lazy" decoding="async">`; // 2.412.0 KC-CLUB-AVATAR-GALERIE
-  const f = avTeile(code); if (!f) return "";
+  const f = avNachRegel(avTeile(code)); if (!f) return ""; // KC-KERN-9: Projekt-Regel (Kopf, Kleidung)
   const [h, frisur, hf, kopf, bart, brille, bg, tuch, frau, augen, brauen, mund, wangen, bfarbe, jacke, knopf, kfarbe, kmuster, kform, brdeko, jmuster, jstreifen, kragen, ohren, nase, afarbe, ohrring, kette, piercing, jschnitt, prem, alter, sfarbe, smuster] = f, haut = AV_HAUT[h], dunkel = h >= 3;
   const pId = prem ? "avp" + ++AV_UID : ""; // 2.414.0 KC-CLUB-AVATAR-PREMIUM: Kennung für Licht/Schatten-Verläufe
   // 2.33.0: Farbe der Kopfbedeckung (0 = wie bisher je Art) und Muster als SVG-Muster
@@ -919,18 +938,27 @@ function avatarSvg(code, gr = 40, ini = "") { // 2.27.2: ini = Initialen (klein 
   const knopfF = AV_KNOPF[knopf] || (jTag ? jTag[2] : jacke >= 11 ? (avHell(jFarbe) ? "#5b4636" : "#ffffff") : jacke >= 3 ? (jacke === 6 ? "#1d3557" : "#ffffff") : jacke ? "rgba(255,255,255,.55)" : "#c9c2b6"), bF = AV_BRILLENFARBE[bfarbe] || "#2b2b2b"; // 2.414.0: neue Jacken (ab 11) mit Kontrastknöpfen
   // 2.414.0 KC-CLUB-AVATAR-PREMIUM: Jackenschnitt – 0 zeichnet genau wie bisher (vier Knöpfe)
   const kn = (x, y) => `<circle cx="${x}" cy="${y}" r="1.25" fill="${knopfF}" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`;
-  const knoepfe = jschnitt === 1 ? [25.2, 38.8].flatMap((x) => [53.4, 57.4, 61.4].map((y) => kn(x, y))).join("") + `<path d="M32 50 V64" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>`
+  // KC-KERN-9 (5.21.0): Polo-Shirt (Kragen + Knopfleiste), T-Shirt (runder Ausschnitt), Latzschürze über T-Shirt – ohne Halstuch und Kochjacken-Knöpfe
+  const shirt = jschnitt >= 4, jDunkler = avHell(jFarbe) ? "rgba(0,0,0,.22)" : "rgba(255,255,255,.35)";
+  const ausschnitt = !shirt ? "" : jschnitt === 4
+    ? `<path d="M28.2 46.6 L32 51.4 L35.8 46.6Z" fill="${haut}"/><path d="M25.8 46.4 Q28.6 45.6 29.4 47.6 L32 51.4 L28.4 53.6 Q25.4 50.6 25.8 46.4Z M38.2 46.4 Q35.4 45.6 34.6 47.6 L32 51.4 L35.6 53.6 Q38.6 50.6 38.2 46.4Z" fill="${jFarbe}" stroke="${jDunkler}" stroke-width=".5" stroke-linejoin="round"/>`
+      + `<path d="M32 51.4 V57.6" stroke="${jDunkler}" stroke-width=".6"/><circle cx="32.9" cy="53.4" r=".7" fill="${jDunkler}"/><circle cx="32.9" cy="56" r=".7" fill="${jDunkler}"/>`
+    : `<path d="M27 46.8 Q32 52.2 37 46.8Z" fill="${haut}"/><path d="M27 46.8 Q32 52.2 37 46.8" stroke="${jDunkler}" stroke-width="1" fill="none"/>`;
+  const knoepfe = shirt ? "" : jschnitt === 1 ? [25.2, 38.8].flatMap((x) => [53.4, 57.4, 61.4].map((y) => kn(x, y))).join("") + `<path d="M32 50 V64" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>`
     : jschnitt === 2 ? `<path d="M37.4 48.6 Q35.4 56 33.6 64" stroke="rgba(0,0,0,.2)" stroke-width=".6" fill="none"/>` + [[38.6, 52.2], [37.6, 56.6], [36.6, 61]].map(([x, y]) => kn(x, y)).join("")
     : [26.6, 37.4].flatMap((x) => [54.6, 59.6].map((y) => `<circle cx="${x}" cy="${y}" r="1.25" fill="${knopfF}" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`)).join("");
   // 2.452.0 KC-CLUB-AVATAR-SCHUERZE: Latzschürze mit Trägern um den Hals, Bund mit Bändern, Tasche; Farbe/Muster wählbar; Initialen klein rechts oben
   const sBasis = AV_SCHUERZE_FARBE[sfarbe] || (avHell(jFarbe) ? "#2a2a2a" : "#f3ead8"), sHell = avHell(sBasis), sLinie = sHell ? "rgba(0,0,0,.28)" : "rgba(255,255,255,.4)";
-  const sId = jschnitt === 3 && smuster ? "avs" + ++AV_UID : "", sFill = sId ? `url(#${sId})` : sBasis;
+  const sId = (jschnitt === 3 || jschnitt === 6) && smuster ? "avs" + ++AV_UID : "", sFill = sId ? `url(#${sId})` : sBasis;
   const sDef = !sId ? "" : `<defs><pattern id="${sId}" width="${[0, 2.2, 3, 3, 3, 1.6][smuster]}" height="${[0, 4, 4, 3, 3, 1.6][smuster]}" patternUnits="userSpaceOnUse"${smuster === 5 ? ' patternTransform="rotate(30)"' : ""}><rect width="4" height="4" fill="${sBasis}"/>${[
     "", `<rect x="1" width=".3" height="4" fill="${sLinie}"/>`, `<rect x="1" width="1.1" height="4" fill="${sLinie}"/>`,
     `<rect width="3" height=".8" fill="${sLinie}"/><rect width=".8" height="3" fill="${sLinie}"/>`, `<circle cx="1.5" cy="1.5" r=".55" fill="${sLinie}"/>`,
     `<rect width=".55" height="1.6" fill="rgba(255,255,255,.14)"/>`][smuster]}</pattern></defs>`;
   const sIni = ini && gr >= 26 ? `<text x="40.4" y="59.2" text-anchor="end" font-size="2.6" font-weight="800" font-family="Arial, sans-serif" fill="${sHell ? "#741521" : "#ffffff"}">${String(ini).replace(/[^A-ZÄÖÜa-zäöüß]/g, "").slice(0, 2).toUpperCase()}</text>` : "";
-  const schuerze = jschnitt === 3 ? `${sDef}<path d="M23.6 52.6 Q22.6 48.6 25.4 46.6 M40.4 52.6 Q41.4 48.6 38.6 46.6" stroke="${sBasis}" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M23.6 52.6 Q22.6 48.6 25.4 46.6 M40.4 52.6 Q41.4 48.6 38.6 46.6" stroke="rgba(0,0,0,.3)" stroke-width=".3" fill="none"/>`
+  const schuerze = jschnitt === 6 ? `${sDef}<path d="M25.4 50.4 L27.6 45.4 M38.6 50.4 L36.4 45.4" stroke="${sBasis}" stroke-width="1.3" stroke-linecap="round"/><path d="M25.4 50.4 L27.6 45.4 M38.6 50.4 L36.4 45.4" stroke="rgba(0,0,0,.3)" stroke-width=".3"/>`
+    + `<path d="M24.8 50 L39.2 50 L39.6 56.6 Q45.6 57.8 46.6 64 L17.4 64 Q18.4 57.8 24.4 56.6Z" fill="${sFill}" stroke="rgba(0,0,0,.3)" stroke-width=".4" stroke-linejoin="round"/>`
+    + `<path d="M22 57 Q32 55.8 42 57" stroke="${sHell ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.3)"}" stroke-width="1.1" fill="none"/><rect x="28.4" y="51.6" width="7.2" height="3.6" rx=".8" fill="rgba(0,0,0,.1)" stroke="${sLinie}" stroke-width=".3"/>${sIni}`
+    : jschnitt === 3 ? `${sDef}<path d="M23.6 52.6 Q22.6 48.6 25.4 46.6 M40.4 52.6 Q41.4 48.6 38.6 46.6" stroke="${sBasis}" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M23.6 52.6 Q22.6 48.6 25.4 46.6 M40.4 52.6 Q41.4 48.6 38.6 46.6" stroke="rgba(0,0,0,.3)" stroke-width=".3" fill="none"/>`
     + `<path d="M22.8 52.2 L41.2 52.2 L41.6 56.6 Q45.6 57.8 46.6 64 L17.4 64 Q18.4 57.8 22.4 56.6Z" fill="${sFill}" stroke="rgba(0,0,0,.3)" stroke-width=".4" stroke-linejoin="round"/>`
     + `<path d="M22 56.4 Q32 55.2 42 56.4" stroke="${sHell ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.3)"}" stroke-width="1.1" fill="none"/>`
     + `<rect x="27.4" y="59.4" width="9.2" height="4" rx=".8" fill="rgba(0,0,0,.1)" stroke="${sLinie}" stroke-width=".3"/>${sIni}` : "";
@@ -995,10 +1023,10 @@ function avatarSvg(code, gr = 40, ini = "") { // 2.27.2: ini = Initialen (klein 
     `<path d="M31.8 29.6 Q33.6 31.2 32.6 33.4 L31.2 34 Q32.2 34.8 33.6 34.1" stroke="${nS}" stroke-width=".7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
     `<path d="M32 30.4 V32.4" stroke="${nS}" stroke-width=".55" stroke-linecap="round"/><circle cx="32" cy="33.4" r="1.6" fill="${nF}" stroke="${nS}" stroke-width=".55"/><circle cx="30.6" cy="34" r=".7" fill="${nF}" stroke="${nS}" stroke-width=".45"/><circle cx="33.4" cy="34" r=".7" fill="${nF}" stroke="${nS}" stroke-width=".45"/>`][nase] || "";
   return `<svg viewBox="0 0 64 64" width="${gr}" height="${gr}" role="img" aria-hidden="true">${melDef}${kDef}${jDef}${jDef2}${pId ? avPremiumDefs(pId, bg) : ""}<circle cx="32" cy="32" r="32" fill="${bg}"/>${pId ? `<circle cx="32" cy="32" r="32" fill="url(#${pId}l)"/><circle cx="32" cy="32" r="31.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>` : ""}
-    <path d="M9 64 Q10 49 32 47 Q54 49 55 64Z" fill="${jId ? `url(#${jId})` : jId2 ? `url(#${jId2})` : jFarbe}"/>${pId ? `<path d="M9 64 Q10 49 32 47 Q54 49 55 64Z" fill="url(#${pId}j)"/><path d="M17 64 Q18.6 56 22.4 51.6 M47 64 Q45.4 56 41.6 51.6" stroke="rgba(0,0,0,.12)" stroke-width=".8" fill="none"/>` : ""}${kragenF ? `<path d="M22.6 47.2 Q32 51.6 41.4 47.2 L42.6 51 Q32 55.8 21.4 51Z" fill="${kragenF}" stroke="rgba(0,0,0,.25)" stroke-width=".4"/><path d="M32 53.6 V64" stroke="${kragenF}" stroke-width="1.1"/>` : ""}${knoepfe}${schuerze}
+    <path d="M9 64 Q10 49 32 47 Q54 49 55 64Z" fill="${jId ? `url(#${jId})` : jId2 ? `url(#${jId2})` : jFarbe}"/>${pId ? `<path d="M9 64 Q10 49 32 47 Q54 49 55 64Z" fill="url(#${pId}j)"/><path d="M17 64 Q18.6 56 22.4 51.6 M47 64 Q45.4 56 41.6 51.6" stroke="rgba(0,0,0,.12)" stroke-width=".8" fill="none"/>` : ""}${kragenF && !shirt ? `<path d="M22.6 47.2 Q32 51.6 41.4 47.2 L42.6 51 Q32 55.8 21.4 51Z" fill="${kragenF}" stroke="rgba(0,0,0,.25)" stroke-width=".4"/><path d="M32 53.6 V64" stroke="${kragenF}" stroke-width="1.1"/>` : ""}${knoepfe}${schuerze}
     ${hinten}<rect x="28" y="38" width="8" height="10" rx="3" fill="${haut}"/>${pId ? `<path d="M28 40.4 Q32 44.6 36 40.4 V43.6 Q32 47 28 43.6Z" fill="rgba(0,0,0,.16)"/>` : ""}
-    <g fill="${tuch}" stroke="rgba(0,0,0,.28)" stroke-width=".45" stroke-linejoin="round"><path d="M27.4 43.4 Q32 45.8 36.6 43.4 L37.2 47.4 Q32 50 26.8 47.4Z"/><path d="M24.6 46.4 Q32 50.6 39.4 46.4 L38 50.4 Q32 53 26 50.4Z"/><path d="M31 52 L27.6 61.4 L30.6 60.4 L32.6 52.6Z"/><path d="M33 52 L36.8 61 L33.8 60.2 L31.6 52.6Z"/><ellipse cx="32" cy="51.6" rx="2.7" ry="2.2"/></g>
-    <path d="M27.4 43.4 L26.8 47.4 L28.6 48.2 L29 44.3Z M36.6 43.4 L37.2 47.4 L35.4 48.2 L35 44.3Z" fill="rgba(0,0,0,.22)"/><path d="M28.4 44.6 Q32 46.6 35.6 44.6" stroke="rgba(255,255,255,.35)" stroke-width=".5" fill="none"/>${kette ? avKetteSvg(kette) : ""}
+    ${shirt ? ausschnitt : `<g fill="${tuch}" stroke="rgba(0,0,0,.28)" stroke-width=".45" stroke-linejoin="round"><path d="M27.4 43.4 Q32 45.8 36.6 43.4 L37.2 47.4 Q32 50 26.8 47.4Z"/><path d="M24.6 46.4 Q32 50.6 39.4 46.4 L38 50.4 Q32 53 26 50.4Z"/><path d="M31 52 L27.6 61.4 L30.6 60.4 L32.6 52.6Z"/><path d="M33 52 L36.8 61 L33.8 60.2 L31.6 52.6Z"/><ellipse cx="32" cy="51.6" rx="2.7" ry="2.2"/></g>`}
+    ${shirt ? "" : `<path d="M27.4 43.4 L26.8 47.4 L28.6 48.2 L29 44.3Z M36.6 43.4 L37.2 47.4 L35.4 48.2 L35 44.3Z" fill="rgba(0,0,0,.22)"/><path d="M28.4 44.6 Q32 46.6 35.6 44.6" stroke="rgba(255,255,255,.35)" stroke-width=".5" fill="none"/>`}${kette ? avKetteSvg(kette) : ""}
     ${ohrSvg}
     ${avGesichtForm(kform, `fill="${haut}"`)}${pId ? avGesichtForm(kform, `fill="url(#${pId}g)"`) + avGesichtForm(kform, `fill="none" stroke="rgba(60,30,20,.22)" stroke-width=".55"`) + `<ellipse cx="28.6" cy="21.6" rx="4.6" ry="2.4" fill="#fff" opacity=".14"/>` : ""}${vorne}${pId && vorne && !hintenAus ? `<path d="M25 18.6 Q29.6 15.8 35.4 16.6" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".26"/>` : ""}
     ${frau && frisur !== "locken" ? `<path d="M19.5 21 Q18 30 20.5 39 L23 38 Q21.5 30 22.5 22Z M44.5 21 Q46 30 43.5 39 L41 38 Q42.5 30 41.5 22Z" fill="${haar}"/>` : ""}${muetze}${iniSvg}
@@ -1321,7 +1349,7 @@ async function vorfBereit(person = VORF.person) {
 function vorfSichern(v) { try { localStorage.setItem(VORF_MERK + "_daten", JSON.stringify(v.daten)); } catch (e) { stillFehler(e); } }
 async function vorfApi(action, daten) {
   const v = await vorfBereit();
-  if (action === "init") { const p = v.ich(); return { ich: { person_id: p.person_id, name: p.name, admin: false, vorstand: false, aemter: [], zugang: "mitglied" }, adminName: PROJEKT?.kopf?.ansprechpartner || "", einstellungen: {}, moduleSchalter: {}, vorfuehrung: true }; }
+  if (action === "init") { const p = v.ich(); return { ich: { person_id: p.person_id, name: p.name, admin: false, vorstand: false, aemter: [], zugang: "mitglied" }, adminName: PROJEKT?.kopf?.ansprechpartner || "", einstellungen: {}, moduleSchalter: {}, freigaben: { avatar: "alle", avatar_baukasten: "alle", avatar_foto: "alle" } /* 5.21.0: Mein Bild in der Vorführung */, vorfuehrung: true }; }
   const n = v.mitteilungen.length, r = await v.api(action, daten);
   vorfSichern(v);
   for (const m of v.mitteilungen.slice(n)) melde(`📲 Mitteilung an ${m.an.slice(0, 3).join(", ")}${m.an.length > 3 ? " …" : ""}: ${m.titel}`); // so sieht man in der Vorführung, wer benachrichtigt würde
@@ -10972,7 +11000,7 @@ const KACHELN = {
     { id: "fb_rezepte", sym: "📖", t: "Rezepte & Allergene", u: "Mengen je Größe, Quiz", aktion: "fbRezepteStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.14.0)
     { id: "status", sym: "🟢", t: "Mein Status", u: "verfügbar, Urlaub …", aktion: "statusBlatt()" },
     // KC-CLUB-AVATAR (2.23.85, Wunsch Hansi): eigene Koch-Figur statt Buchstaben – später als Update selbst zusammenbauen
-    { id: "avatar", sym: "🧑‍🍳", t: "Mein Bild", u: () => (nurTest("avatar") ? "🔒 Test · " : "") + (INIT?.einstellungen?.avatar?.figur ? "Koch-Figur gewählt · ändern" : "Koch-Figur aussuchen"), aktion: "avWahl()", nur: () => frei("avatar") },
+    { id: "avatar", sym: avRegel() ? "🙂" : "🧑‍🍳", t: "Mein Bild", u: () => (nurTest("avatar") ? "🔒 Test · " : "") + avW(INIT?.einstellungen?.avatar?.figur ? "Koch-Figur gewählt · ändern" : "Koch-Figur aussuchen"), /* KC-KERN-9 */ aktion: "avWahl()", nur: () => frei("avatar") },
     // KC-CLUB-MEIN-DIENST (2.23.74, Wunsch Hansi): erweiterte Ansicht = EINE Kachel „🗓️ Mein Dienst“ (Wunsch → Soll → Ist);
     // die zwei bisherigen Kacheln bleiben für die einfache Ansicht und als Ziel der Knöpfe erhalten
     { id: "mein_dienst", sym: "🗓️", t: "Mein Dienst", u: () => mdUnter(), aktion: "mdStart()", nur: () => !einfach() },
@@ -16978,7 +17006,7 @@ function avWahl() {
   const alt = Object.keys(AV_FIGUREN), prem = frei("avatar_premium"), bau = frei("avatar_baukasten");
   const eigene = jetzt && /^[bcp]/.test(jetzt) && avGueltig(jetzt) && !AV_PREMIUM.some((x) => x.code === jetzt); // 2.414.0: auch angepasste hochwertige Figuren
   const pn = Object.fromEntries(AV_PREMIUM.map((x) => [x.code, x.name]));
-  const f = blattAuf("avBlatt", `<h3 style="margin:0">🧑‍🍳 Mein Bild</h3>
+  const f = blattAuf("avBlatt", avW(`<h3 style="margin:0">🧑‍🍳 Mein Bild</h3>
     <p class="hinweis" style="margin:4px 0 8px">Tippe eine Koch-Figur an – oben siehst du sie groß und kannst sie <b>übernehmen</b> oder <b>bearbeiten</b>. Sie erscheint bei den Mitgliedern, im Chat und bei „Wer ist online“. Ring und Abzeichen zeigen weiter, ob du gerade da bist.</p>
     <div id="avWahlVorschau" class="av-vorschau"></div>
     <div id="avJackeAuto"></div><div id="avVerlauf"></div>
@@ -16994,10 +17022,10 @@ function avWahl() {
       ${AVF_RE.test(jetzt || "") ? `<div class="av-raster" style="margin:6px 0 4px"><button type="button" class="an" aria-label="Dein Foto" onclick="avGross(ICH.person_id)">${avatarSvg(jetzt, 64)}</button></div>` : ""}
       <p class="hinweis" style="margin:2px 0 10px;font-size:.85rem">🤳 Selfie, 🖼️ Galerie und 📁 Datei findest du oben rechts neben deinem Bild.</p>` : ""}
     ${bau ? "" : '<p class="hinweis" style="margin:0 0 8px;font-size:.85rem">Demnächst: Figur selbst zusammenstellen (Frisur, Bart, Brille, Mütze …).</p>'}
-    <button class="knopf" onclick="fensterZu($('avBlatt'))">Schließen</button>`);
+    <button class="knopf" onclick="fensterZu($('avBlatt'))">Schließen</button>`)); // KC-KERN-9: avW
   f.classList.add("sc-blatt"); avWahlVorschau(); avJackeAutoZeigen(); avVerlaufLaden();
   try { klappenMerken(f); } catch (e) { stillFehler(e); } // 2.412.0: auf/zu wird gemerkt (wie die übrigen Klappbereiche)
-  if (prem) avgLaden().then((l) => { // 2.412.0 KC-CLUB-AVATAR-GALERIE: zusätzliche Bild-Figuren (Dateien), falls welche eingetragen sind
+  if (prem && !avRegel()) avgLaden().then((l) => { // KC-KERN-9: Bild-Figuren (Dateien) tragen Kochkleidung – mit Projekt-Regel nicht // 2.412.0 KC-CLUB-AVATAR-GALERIE: zusätzliche Bild-Figuren (Dateien), falls welche eingetragen sind
     const z = $("avGalerie"); if (!z || !l?.length) return;
     z.innerHTML = avRaster("🖼️ Weitere Bild-Figuren", l.map((x) => x.code), jetzt, Object.fromEntries(l.map((x) => [x.code, x.name])));
   });
@@ -17019,7 +17047,7 @@ function avJackeAutoZeigen() {
   const jetzt = INIT?.einstellungen?.avatar?.figur || null, t = jetzt && !AVF_RE.test(jetzt) ? avTeile(jetzt) : null;
   if (!t || !frei("avatar_baukasten")) { z.innerHTML = ""; return; }
   const an = t[14] === AV_JACKE_AUTO, heute = avJackeHeute();
-  z.innerHTML = `<label class="av-auto-zeile"><input type="checkbox" ${an ? "checked" : ""} onchange="avJackeAuto(this.checked, this)"><span><b>🔄 Kochjacke wechselt jeden Tag</b><small class="hinweis">Mo–So je eine andere Farbe mit passenden Knöpfen${an ? ` · heute (${heute[0]})` : ""}</small></span></label>`;
+  z.innerHTML = avW(`<label class="av-auto-zeile"><input type="checkbox" ${an ? "checked" : ""} onchange="avJackeAuto(this.checked, this)"><span><b>🔄 Kochjacke wechselt jeden Tag</b><small class="hinweis">Mo–So je eine andere Farbe mit passenden Knöpfen${an ? ` · heute (${heute[0]})` : ""}</small></span></label>`);
 }
 async function avJackeAuto(an, box) {
   const jetzt = INIT?.einstellungen?.avatar?.figur, t = avTeile(jetzt); if (!t) return;
@@ -17057,7 +17085,7 @@ let AVB = null;
 let AVB_P = false; // 2.414.0 KC-CLUB-AVATAR-PREMIUM: hochwertiger Stil (Code „p…“) an/aus
 function avBauen(start, teil) { // 2.23.98: start = gewählte Figur als Vorlage („✏️ Bearbeiten“), sonst das jetzige Bild; 2.414.0: teil = gleich zu diesem Teil springen
   const jetzt = start || INIT?.einstellungen?.avatar?.figur, t = avTeile(jetzt) || avTeile("w01"), haarf = Object.keys(AV_HAAR);
-  AVB = avTeileZuB(t); AVB_P = !!t[30] && frei("avatar_premium");
+  AVB = avTeileZuB(avNachRegel(t)); AVB_P = !!t[30] && frei("avatar_premium"); // KC-KERN-9: Projekt-Regel auch im Baukasten
   fensterZu($("avBlatt") || document.createElement("div"));
   const f = blattAuf("avbBlatt", `<h3 style="margin:0;display:flex;align-items:center;gap:8px">🧩 Figur zusammenstellen <button type="button" class="av-info-knopf" onclick="avKombiInfo()" title="Wie viele Figuren sind möglich?" aria-label="Wie viele Figuren sind möglich?">i</button>${nurTest("avatar_baukasten") ? ' <small class="hinweis">🔒 nur für dich (Test)</small>' : ""}</h3><div id="avbInhalt"></div>`);
   f.classList.add("sc-blatt"); avbZeigen();
@@ -17119,18 +17147,19 @@ function avbZufall() {
   AVB = [r(AV_HAUT.length), r(AV_FRISUREN.length), r(haarf.length), r(AV_KOPF.length), frau ? 0 : r(AV_BART.length), r(3) ? 0 : 1 + r(AV_BRILLE.length - 1), r(AV_BG.length), r(AV_TUCH.length), frau,
     r(AV_AUGEN.length), r(AV_BRAUEN.length), r(AV_MUND.length), r(AV_WANGEN.length), r(AV_BRILLENFARBE.length), r(4) ? 0 : [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14][r(13)], r(3) ? 0 : 1 + r(AV_KNOPF.length - 1), r(2) ? 0 : 1 + r(AV_KOPFFARBE.length - 1), r(3) ? 0 : 1 + r(AV_KOPFMUSTER.length - 1), r(AV_KOPFFORM.length), 0, r(6) ? 0 : 1, 0, r(3) ? 0 : 1 + r(AV_KOPFFARBE.length - 1), r(AV_OHREN.length), r(AV_NASE.length), r(AV_AUGENFARBE.length),
     r(3) ? 0 : 1 + r(AV_OHRRING.length - 1), r(4) ? 0 : 1 + r(AV_KETTE.length - 1), r(6) ? 0 : 1 + r(AV_PIERCING.length - 1), r(3) ? 0 : 1 + r(AV_JACKENSCHNITT.length - 1), r(3) ? 0 : 1 + r(AV_ALTER.length - 1), r(AV_SCHUERZE_FARBE.length), r(3) ? 0 : r(AV_SCHUERZE_MUSTER.length)]; // 2.414.0 // 2.452.0: Schürze
+  { const g = avNachRegel(avTeile((AVB_P ? "p" : "c") + AVB.map((x) => Math.max(0, x || 0).toString(36)).join(""))); if (g) AVB = avTeileZuB(g); } // KC-KERN-9: Zufall nur mit erlaubter Kopfbedeckung/Kleidung
   avbZeigen();
 }
 function avbZeigen() {
   const z = $("avbInhalt"); if (!z || !AVB) return;
   const punkt = (farbe) => `<span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${farbe};border:1px solid var(--linie);vertical-align:middle"></span>`;
   const haarPunkt = (k) => k === "meliert" ? `<span title="grau meliert" style="display:inline-block;width:20px;height:20px;border-radius:50%;background:repeating-linear-gradient(78deg,#8a6b43 0 1.1px,#e4e0d8 1.1px 1.5px,#8a6b43 1.5px 2.4px,#cfcac0 2.4px 2.75px,#8a6b43 2.75px 3.5px,#ece9e2 3.5px 3.85px);border:1px solid var(--linie);vertical-align:middle"></span>` : punkt(AV_HAAR[k]);
-  const reihe = (titel, i, werte) => `<div class="ps-schritt" data-teil="${i}"><b>${titel}</b><div class="hl-chips">${werte.map((w, n) => `<button type="button" class="chip${AVB[i] === n ? " an" : ""}" onclick="AVB[${i}]=${n};avbZeigen()">${w}</button>`).join("")}</div></div>`;
+  const reihe = (titel, i, werte) => `<div class="ps-schritt" data-teil="${i}"><b>${titel}</b><div class="hl-chips">${werte.map((w, n) => w === null ? "" : `<button type="button" class="chip${AVB[i] === n ? " an" : ""}" onclick="AVB[${i}]=${n};avbZeigen()">${w}</button>`).join("")}</div></div>`;
   // 2.414.0 KC-CLUB-AVATAR-PREMIUM: Auswahl mit kleinem Vorschaubild (so sieht man die Frisur, den Bart, die Brille … gleich am eigenen Gesicht)
   const mit = (i, n) => (AVB_P ? "p" : "c") + AVB.map((x, k) => Math.max(0, k === i ? n : x).toString(36)).join("");
-  const reiheB = (titel, i, werte, extra = "") => `<div class="ps-schritt av-b-reihe" data-teil="${i}"><b>${titel}</b><div class="av-b-chips">${werte.map((w, n) => `<button type="button" class="av-b-chip${AVB[i] === n ? " an" : ""}" onclick="AVB[${i}]=${n};avbZeigen()">${avatarSvg(mit(i, n), 44)}<small>${w}</small></button>`).join("")}</div>${extra}</div>`;
+  const reiheB = (titel, i, werte, extra = "") => `<div class="ps-schritt av-b-reihe" data-teil="${i}"><b>${titel}</b><div class="av-b-chips">${werte.map((w, n) => w === null ? "" : `<button type="button" class="av-b-chip${AVB[i] === n ? " an" : ""}" onclick="AVB[${i}]=${n};avbZeigen()">${avatarSvg(mit(i, n), 44)}<small>${w}</small></button>`).join("")}</div>${extra}</div>`;
   const kacheln = AV_KACHELN.filter((k) => k[2] !== "stil" || frei("avatar_premium")).map(([sym, n, t]) => `<button type="button" class="av-kachel${t === "eigene" ? " av-kachel-foto" : ""}" onclick="avbSpringen('${t}')"><span aria-hidden="true">${sym}</span>${n}</button>`).join("");
-  z.innerHTML = `<div class="av-b-kopf"><div class="av-gross-tipp" role="button" tabindex="0" title="Antippen = groß ansehen" onclick="avCodeGross(avbCode())">${avatarSvg(avbCode(), 160, initialen(ICH?.name))}</div><div class="av-b-kopf-knoepfe"><button type="button" class="knopf klein" style="margin:0" onclick="avbZufall()">🎲 Zufall</button>${frei("avatar_premium") ? `<button type="button" class="knopf klein${AVB_P ? " haupt" : ""}" style="margin:0" onclick="AVB_P=!AVB_P;avbZeigen()" data-teil="stil">${AVB_P ? "👑 Hochwertig" : "✏️ Klassisch"}</button>` : ""}</div></div>
+  z.innerHTML = avW(`<div class="av-b-kopf"><div class="av-gross-tipp" role="button" tabindex="0" title="Antippen = groß ansehen" onclick="avCodeGross(avbCode())">${avatarSvg(avbCode(), 160, initialen(ICH?.name))}</div><div class="av-b-kopf-knoepfe"><button type="button" class="knopf klein" style="margin:0" onclick="avbZufall()">🎲 Zufall</button>${frei("avatar_premium") ? `<button type="button" class="knopf klein${AVB_P ? " haupt" : ""}" style="margin:0" onclick="AVB_P=!AVB_P;avbZeigen()" data-teil="stil">${AVB_P ? "👑 Hochwertig" : "✏️ Klassisch"}</button>` : ""}</div></div>
     <details class="av-klappe" data-klappe="av_bau_kacheln" data-ohne-unten open><summary><span class="av-k-sym" aria-hidden="true">🧩</span><span class="av-k-text"><b>Was möchtest du ändern?</b><small>Antippen – springt direkt zur Auswahl.</small></span><span class="av-k-mini"></span></summary><div class="av-k-inhalt"><div class="av-kacheln">${kacheln}</div></div></details>
     ${frei("avatar_premium") ? `<div class="ps-schritt" data-teil="stil"><b>Stil</b><div class="hl-chips"><button type="button" class="chip${AVB_P ? "" : " an"}" onclick="AVB_P=false;avbZeigen()">✏️ klassisch (wie bisher)</button><button type="button" class="chip${AVB_P ? " an" : ""}" onclick="AVB_P=true;avbZeigen()">👑 hochwertig – mit Licht und Schatten</button></div></div>` : ""}
     ${reihe("Typ", 8, ["👨‍🍳 Koch", "👩‍🍳 Köchin"])}
@@ -17138,7 +17167,7 @@ function avbZeigen() {
     ${reihe("Kopfform", 18, AV_KOPFFORM)}
     ${reiheB("Frisur", 1, ["lang", "Zopf", "Dutt", "Bob", "Locken", "kurz", "wuschelig", "Seiten", "Glatze", "Afro", "Undercut", "Space-Buns", "Pferdeschwanz", "Seitenscheitel"])}
     ${reihe("Haarfarbe", 2, Object.keys(AV_HAAR).map(haarPunkt))}
-    ${reiheB("Auf dem Kopf", 3, AV_KOPF_NAME)}
+    ${reiheB("Auf dem Kopf", 3, AV_KOPF_NAME.map((w, n) => (avKopfErlaubt(AV_KOPF[n]) ? w : null)))}
     ${AV_KOPF[AVB[3]] !== "keine" ? reihe(`Farbe ${AV_KOPF_NAME[AVB[3]]}`, 16, ["passend", ...AV_KOPFFARBE.slice(1).map(punkt)]) + reihe(`Muster ${AV_KOPF_NAME[AVB[3]]}`, 17, AV_KOPFMUSTER) : ""}
     ${reiheB("Bart", 4, ["keiner", "Vollbart", "Schnurrbart", "Stoppeln", "Zwirbelbart", "Walross", "Schnauzer + Kinnbart", "Spitzbart", "langer Vollbart", "Koteletten", "Kinnbart-Band"])}
     ${reihe("Augen", 9, ["normal", "lachend", "groß", "mit Wimpern"])}
@@ -17153,22 +17182,22 @@ function avbZeigen() {
       `<p class="hinweis av-eigene-brille" data-teil="eigene">📷 <b>Eigene Brille:</b> Deine Brille ist nicht dabei? Mach ein Foto davon und schick es an Hansi – sie wird als eigene Form nachgezeichnet (so ist „randlos“ nach Hansis Foto entstanden).</p>`)}
     ${AVB[5] ? reihe("Brillenfarbe", 13, AV_BRILLENFARBE.map(punkt)) + reihe("Glitzer", 19, AV_BRILLENDEKO) : ""}
     ${reihe("Kochjacke", 14, ["weiß", "schwarz", "grau", "weinrot", "marineblau", "grün", "hellblau", "🔄 täglich wechselnd", "Nikolausrot", "orange", "pink", "creme", "anthrazit", "petrol", "senfgelb"])}
-    ${reiheB("Jackenschnitt", 29, AV_JACKENSCHNITT)}
-    <div class="ps-schritt av-b-reihe" data-teil="schuerze"><b>🧑‍🍳 Schürze</b> <span class="hinweis">– mit Trägern um den Hals, rechts oben deine Initialen</span><div class="av-b-chips">${["ohne", ...AV_SCHUERZE_FARBE_NAME].map((w, n) => { const an = n ? AVB[29] === 3 && (AVB[31] || 0) === n - 1 : AVB[29] !== 3;
+    ${reiheB(avRegel() ? "Kleidung" : "Jackenschnitt", 29, AV_JACKENSCHNITT.map((w, n) => (avSchnittErlaubt(n) ? w : null)))}
+    ${avRegel() ? (AVB[29] === 6 ? reihe("Schürzenfarbe", 31, AV_SCHUERZE_FARBE_NAME) : "") : `<div class="ps-schritt av-b-reihe" data-teil="schuerze"><b>🧑‍🍳 Schürze</b> <span class="hinweis">– mit Trägern um den Hals, rechts oben deine Initialen</span><div class="av-b-chips">${["ohne", ...AV_SCHUERZE_FARBE_NAME].map((w, n) => { const an = n ? AVB[29] === 3 && (AVB[31] || 0) === n - 1 : AVB[29] !== 3;
       const v = [...AVB]; v[29] = n ? 3 : (AVB[29] === 3 ? 0 : AVB[29]); if (n) v[31] = n - 1;
-      return `<button type="button" class="av-b-chip${an ? " an" : ""}" onclick="avbSchuerze(${n})">${avatarSvg((AVB_P ? "p" : "c") + v.map((x) => Math.max(0, x || 0).toString(36)).join(""), 44, initialen(ICH?.name))}<small>${w}</small></button>`; }).join("")}</div></div>
-    ${AVB[29] === 3 ? reihe("Schürzenmuster", 32, AV_SCHUERZE_MUSTER) : ""}
+      return `<button type="button" class="av-b-chip${an ? " an" : ""}" onclick="avbSchuerze(${n})">${avatarSvg((AVB_P ? "p" : "c") + v.map((x) => Math.max(0, x || 0).toString(36)).join(""), 44, initialen(ICH?.name))}<small>${w}</small></button>`; }).join("")}</div></div>`}
+    ${AVB[29] === 3 || AVB[29] === 6 ? reihe("Schürzenmuster", 32, AV_SCHUERZE_MUSTER) : ""}
     ${reihe("Jackenmuster", 20, AV_JACKENMUSTER)}
     ${AVB[20] === 1 ? reihe("Streifenfarbe", 21, ["passend", ...AV_KOPFFARBE.slice(1).map(punkt)]) : AVB[20] > 1 ? reihe("Musterfarbe", 21, ["passend", ...AV_KOPFFARBE.slice(1).map(punkt)]) : ""}
-    ${reihe("Kragen", 22, ["wie Jacke", ...AV_KOPFFARBE.slice(1).map(punkt)])}
+    ${avRegel() ? "" : reihe("Kragen", 22, ["wie Jacke", ...AV_KOPFFARBE.slice(1).map(punkt)])}
     ${AVB[14] === AV_JACKE_AUTO ? `<p class="hinweis" style="margin:-4px 2px 6px;font-size:.85rem">Jeden Tag eine andere Jacke: ${AV_JACKE_TAG.map(([t, j, k]) => `<span title="${t}" style="display:inline-flex;align-items:center;gap:2px;margin-right:6px">${t} <span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${j};border:1px solid var(--linie);position:relative"><i style="position:absolute;left:5px;top:5px;width:4px;height:4px;border-radius:50%;background:${k}"></i></span></span>`).join("")}</p>` : ""}
-    ${reihe("Knöpfe", 15, ["passend", ...AV_KNOPF.slice(1).map(punkt)])}
+    ${avRegel() ? "" : reihe("Knöpfe", 15, ["passend", ...AV_KNOPF.slice(1).map(punkt)])}
     ${reihe("Hintergrund", 6, AV_BG.map(punkt))}
-    ${reihe("Halstuch", 7, AV_TUCH.map(punkt))}
+    ${avRegel() ? "" : reihe("Halstuch", 7, AV_TUCH.map(punkt))}
     ${reiheB("Ohrringe", 26, AV_OHRRING)}
     ${reiheB("Halskette", 27, AV_KETTE)}
     ${reiheB("Piercing", 28, AV_PIERCING)}
-    <div class="na-pfeil-knoepfe bs-fuss"><button class="knopf haupt" onclick="avSetzen(avbCode());fensterZu($('avbBlatt'))">💾 Speichern</button><button class="knopf" onclick="fensterZu($('avbBlatt'))">Abbrechen</button></div>`;
+    <div class="na-pfeil-knoepfe bs-fuss"><button class="knopf haupt" onclick="avSetzen(avbCode());fensterZu($('avbBlatt'))">💾 Speichern</button><button class="knopf" onclick="fensterZu($('avbBlatt'))">Abbrechen</button></div>`); // KC-KERN-9: avW
 }
 async function avSetzen(figur) {
   try {

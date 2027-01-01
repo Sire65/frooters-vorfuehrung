@@ -236,7 +236,6 @@
       "garten",
       "hoernchen",
       "fitness",
-      "avatar",
       "clubjahr",
       "fotoalbum",
       "helfen_leihen",
@@ -258,6 +257,26 @@
       "orte",
       "aufwand"
     ],
+    "avatar": {
+      "kopf": [
+        "keine",
+        "kappe",
+        "kapperueck",
+        "stirnband",
+        "haarreif",
+        "spange",
+        "bandana",
+        "beanie",
+        "tuch",
+        "kopftuch",
+        "turban"
+      ],
+      "kleidung": [
+        "Polo-Shirt",
+        "T-Shirt",
+        "Latzschürze"
+      ]
+    },
     "organisation": {
       "ebenen": [
         "unternehmen",

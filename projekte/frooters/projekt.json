@@ -198,7 +198,6 @@
     "garten",
     "hoernchen",
     "fitness",
-    "avatar",
     "clubjahr",
     "fotoalbum",
     "helfen_leihen",
@@ -438,7 +437,28 @@
       "Mitarbeiter"
     ]
   ],
-  "_module_hinweis": "KC-KERN-3: module_aus = Module des Kern-Katalogs (MODULE in app.js), die frooters nicht sieht. dp2 = Adapter, kommt mit Stufe 4. Grundfunktionen (5.5.0): Clubabend Live aus (Köcheclub-eigen); Pinnwand, Vorschläge, Protokolle, Feedback, Runder Tisch bleiben an. KC-KERN-7 (5.15.0, Hansi 21.12.2026): Rezeptbuch des Vereins aus – frooters nutzt „📖 Rezepte & Allergene“ (Modul fb_rezepte). Anschlüsse (5.7.0): dp2, kasse, kc_manager nicht vorhanden.",
+  "_module_hinweis": "KC-KERN-3: module_aus = Module des Kern-Katalogs (MODULE in app.js), die frooters nicht sieht. dp2 = Adapter, kommt mit Stufe 4. Grundfunktionen (5.5.0): Clubabend Live aus (Köcheclub-eigen); Pinnwand, Vorschläge, Protokolle, Feedback, Runder Tisch bleiben an. KC-KERN-7 (5.15.0, Hansi 21.12.2026): Rezeptbuch des Vereins aus – frooters nutzt „📖 Rezepte & Allergene“ (Modul fb_rezepte). Anschlüsse (5.7.0): dp2, kasse, kc_manager nicht vorhanden. KC-KERN-8 (5.21.0, Hansi 01.01.2027 „es fehlt Avatar“): Koch-Figur/Mein Bild an.",
   "vorfuehrung": true,
-  "_vorfuehrung_hinweis": "KC-KERN-7 (5.12.0): true = auf der Anmeldeseite „🎬 Vorführung“ anbieten – Beispieldaten nur im Gerät, ohne Server, ohne echte Personen."
+  "_vorfuehrung_hinweis": "KC-KERN-7 (5.12.0): true = auf der Anmeldeseite „🎬 Vorführung“ anbieten – Beispieldaten nur im Gerät, ohne Server, ohne echte Personen.",
+  "avatar": {
+    "_hinweis": "KC-KERN-9 (5.21.0, Hansi 01.01.2027): keine Kochmütze, keine Kochjacke – Polo-Shirt, T-Shirt, Latzschürze. kopf = erlaubte Kopfbedeckungen (AV_KOPF in app.js), kleidung = erlaubte Schnitte (AV_JACKENSCHNITT).",
+    "kopf": [
+      "keine",
+      "kappe",
+      "kapperueck",
+      "stirnband",
+      "haarreif",
+      "spange",
+      "bandana",
+      "beanie",
+      "tuch",
+      "kopftuch",
+      "turban"
+    ],
+    "kleidung": [
+      "Polo-Shirt",
+      "T-Shirt",
+      "Latzschürze"
+    ]
+  }
 }
