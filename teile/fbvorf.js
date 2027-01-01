@@ -2218,7 +2218,10 @@ const M_fb_vorfuehrung = (() => {
 }
 
 // Antworten für Bereiche, die es in der Vorführung nicht gibt: leer, aber in der Form, die die App erwartet (sonst „ok“ ohne Inhalt).
-  const LEER = { treffen_liste: { treffen: [], geburtstage: [] }, terminumfragen_liste: { umfragen: [] }, terminanfragen_liste: { anfragen: [] }, privattermine_liste: { privat: [] } };
+  const LEER = { treffen_liste: { treffen: [], geburtstage: [] }, terminumfragen_liste: { umfragen: [] }, terminanfragen_liste: { anfragen: [] }, privattermine_liste: { privat: [] },
+  // 5.18.0 (Fund Hansi: Termine → Kalender meldete einen Fehler): Kalender, To-do, Ferien, Archiv, Änderungswunsch, Eltern
+  kalender: { treffen: [], aktionen: [], anfragen: [], dienste: [], fristen: [], geburtstage: [], privat: [], schulungen: [] }, todo_liste: { eintraege: [], kategorien: [] },
+  ferien: { liste: [] }, archiv_liste: { ordner: [], arten: [], auto: [], alben: [] }, aenderung_start: { arten: [], meine: [] }, eltern_meine: { eltern: [] } };
   const leereAntwort = (aktion) => ({ ok: true, vorfuehrung: true, ...JSON.parse(JSON.stringify(LEER[aktion] || {})) });
 // Eine Vorführung: Daten + Wer bin ich. api(aktion, daten) antwortet wie der Server (oder wirft { status, message }).
   function vorfuehrung(profil, gespeichert, personId, opt = {}) {

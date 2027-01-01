@@ -1,6 +1,6 @@
 # frooters Team-App – Vorführung
 
-Vorführung der frooters Team-App (KC-App-Kern 5.17.0) mit **erfundenen Beispieldaten**.
+Vorführung der frooters Team-App (KC-App-Kern 5.18.0) mit **erfundenen Beispieldaten**.
 Kein Server, keine Anmeldung, keine echten Personen – alles bleibt im Browser des Geräts.
 
 Öffnen → „🎬 Vorführung starten“ → eine Beispielperson wählen (Shopleitung, Mitarbeiterin, Inhaber, Hygieneberater …).
