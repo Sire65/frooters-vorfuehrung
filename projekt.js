@@ -264,6 +264,16 @@
       ]
     }
   };
+  (function () { // KC-KERN-7: eigener Gerätespeicher je Projekt
+    var S = window.Storage && Storage.prototype, V = "pj_" + P.kennung + ":";
+    if (!S || S._kcPj) return; S._kcPj = V;
+    var g = S.getItem, s = S.setItem, r = S.removeItem, k = S.key;
+    S.getItem = function (n) { return g.call(this, V + n); };
+    S.setItem = function (n, w) { return s.call(this, V + n, w); };
+    S.removeItem = function (n) { return r.call(this, V + n); };
+    S.clear = function () { for (var i = this.length - 1; i >= 0; i--) { var n = k.call(this, i); if (n && n.indexOf(V) === 0) r.call(this, n); } };
+    window.kcSpeicherNamen = function (sp) { sp = sp || localStorage; var a = [], i, n; for (i = 0; i < sp.length; i++) { n = k.call(sp, i); if (n && n.indexOf(V) === 0) a.push(n.slice(V.length)); } return a; };
+  })();
   // KC-KERN-2 Projekt-Wortschatz: KC_W("Köcheclub-Text") → Text des Projekts. Erst feste Texte (P.texte), dann die Regeln (P.ersetzen,
   // der Reihe nach, längere zuerst eintragen). HTML-Tags und &…; bleiben unberührt. Ohne Regeln (Köcheclub) kommt der Text unverändert zurück.
   // KC_W_ZURUECK merkt sich das Original – so findet die englische Bedienung (teile/sprache.js) ihr Wörterbuch weiter.

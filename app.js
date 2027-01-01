@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.16.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.17.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -24883,7 +24883,7 @@ const VB_TYP = "KC-SCHLUESSELBUND-1", VB_ANZAHL = 5, VBR = { warte: new Set(), f
 const vbName = (pid) => "kc_club_vbund:" + pid;
 const vbVorname = (p) => (p.person_id === ICH?.person_id ? "dir selbst" : String(p.name || "Partner").split(" ")[0]);
 function vbHolen(pid) { try { const b = JSON.parse(localStorage.getItem(vbName(pid)) || "null"); return Array.isArray(b?.schluessel) && b.schluessel.length ? b : null; } catch { return null; } }
-function vbAlle() { const r = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ""; if (k.startsWith("kc_club_vbund:")) { const b = vbHolen(k.slice(14)); if (b) r.push(b); } } } catch {} return r; }
+function vbAlle() { const r = []; try { const namen = window.kcSpeicherNamen ? kcSpeicherNamen() : Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) || ""); for (const k of namen) { if (k.startsWith("kc_club_vbund:")) { const b = vbHolen(k.slice(14)); if (b) r.push(b); } } } catch {} return r; } // KC-KERN-7 (5.17.0): nur eigene Namen
 function vbPartner() { // nur Zweier-Chats (und die Test-Unterhaltung mit sich selbst)
   if (!chatId || CHAT?.id !== chatId || CHAT.gruppe) return null;
   const a = (CHAT.teilnehmer || []).filter((x) => x.person_id !== ICH?.person_id);
@@ -25891,7 +25891,7 @@ async function geraetAbmelden() {
   if (!(await frage("Von diesem Gerät abmelden?\n\nDein Zugang und alle Club-Daten auf diesem Gerät werden gelöscht – auch Notfallpass, Entwürfe und Einstellungen. Auf deinen anderen Geräten und im Club bleibt alles. Wieder anmelden geht nur mit deinem Zugangslink.", { ja: "🚪 Abmelden", nein: "Abbrechen", gefahr: true }))) return;
   try { const r = await navigator.serviceWorker?.getRegistration?.(); const a = await r?.pushManager?.getSubscription(); await a?.unsubscribe(); } catch {}
   try { await kachelAbschied(); } catch {} // 2.566.0 KC-CLUB-KACHEL-EXTRAS: Abschied (vor dem Löschen der Einstellungen)
-  try { Object.keys(localStorage).filter((k) => /^(kc_club_|kc_buero_|kc-clubapp\.|kcclub)/.test(k) || /^(kc_wichtig_frage|kc_versand_immer|kc-einw-zu)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch {} // KC-CLUB-RC-PRUEFUNG (20.10.2026): auch „Wichtig“-Frage und Einweisung-zu
+  try { (window.kcSpeicherNamen ? kcSpeicherNamen() : Object.keys(localStorage)).filter((k) => /^(kc_club_|kc_buero_|kc-clubapp\.|kcclub)/.test(k) || /^(kc_wichtig_frage|kc_versand_immer|kc-einw-zu)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch {} // KC-CLUB-RC-PRUEFUNG (20.10.2026): auch „Wichtig“-Frage und Einweisung-zu
   try { sessionStorage.clear(); } catch {}
   try { await caches.delete("kcclub-geteilt"); } catch {}
   try { await caches.delete("kcclub-anhaenge"); } catch {} // 2.977.0 KC-CLUB-ANHANG-MERKEN: gemerkte Anlagen/Fotos dieses Geräts mit löschen
