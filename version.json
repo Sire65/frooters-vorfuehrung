@@ -1,0 +1,292 @@
+{
+  "version": "5.15.0",
+  "datum": "2026-12-21",
+  "stufe": "RC",
+  "mindest": "2.977.0",
+  "neu": [
+    "Kleine Systemanpassung"
+  ],
+  "verlauf": [
+    {
+      "version": "5.15.0",
+      "datum": "2026-12-21",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.14.0",
+      "datum": "2026-12-21",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.13.0",
+      "datum": "2026-12-21",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.12.0",
+      "datum": "2026-12-21",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.11.0",
+      "datum": "2026-12-21",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.10.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.9.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.8.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.7.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.6.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.5.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.4.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.3.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.1.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "5.0.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.98.0",
+      "datum": "2026-12-20",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.97.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.96.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.95.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.94.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.93.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.92.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.91.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.90.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.89.0",
+      "datum": "2026-12-19",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.88.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.87.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.86.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.85.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.84.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.83.0",
+      "datum": "2026-12-18",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.82.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.81.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.80.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.79.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.78.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.77.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    },
+    {
+      "version": "4.76.0",
+      "datum": "2026-12-17",
+      "neu": [
+        "Kleine Systemanpassung"
+      ]
+    }
+  ],
+  "verlaufVoll": "verlauf.json"
+}
