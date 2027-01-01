@@ -1,0 +1,441 @@
+{
+  "_hinweis": "KC-KERN-1 Projekt-Profil (Entwurf). Design nach frooters.de und frooters-Testversion 0.19.1 – verbindlich erst nach Freigabe durch frooters (Besprechung 19.01.2027).",
+  "kennung": "frooters",
+  "art": "filialbetrieb",
+  "pakete": [
+    "filialbetrieb"
+  ],
+  "name": {
+    "lang": "frooters Team",
+    "kurz": "frooters",
+    "ort": null,
+    "spruch": null,
+    "app": "Team-App"
+  },
+  "bild": {
+    "logo": "projekte/frooters/logo.svg",
+    "symbol_192": "projekte/frooters/icon-192.png",
+    "symbol_512": "projekte/frooters/icon-512.png",
+    "bildmarke": "projekte/frooters/bildmarke.svg",
+    "bildmarke_kreis": "projekte/frooters/bildmarke-kreis.svg"
+  },
+  "farben": {
+    "marke": {
+      "salbei": "#A3A983",
+      "rot": "#C10230",
+      "gruen": "#76BC21",
+      "text": "#1D1D1B"
+    },
+    "hell": {
+      "hintergrund": "#fafaf6",
+      "flaeche": "#ffffff",
+      "text": "#1d1d1b",
+      "gedaempft": "#5d604f",
+      "linie": "#e2e3d6",
+      "gruen": "#4f8a12",
+      "gruen_sanft": "#eef6e2",
+      "rot": "#c10230",
+      "rot_sanft": "#fbe5ea",
+      "gelb": "#a8650a",
+      "gelb_sanft": "#fdf0db",
+      "salbei": "#a3a983",
+      "toenung": "#f1f1ea"
+    },
+    "dunkel": {
+      "hintergrund": "#191a16",
+      "flaeche": "#22231e",
+      "text": "#ececE6",
+      "gedaempft": "#b5b89f",
+      "linie": "#393b31",
+      "gruen": "#8fd13a",
+      "gruen_sanft": "#28361a",
+      "rot": "#ff6f89",
+      "rot_sanft": "#3c1a22",
+      "gelb": "#f0b456",
+      "gelb_sanft": "#3a2c14",
+      "salbei": "#b8bd98",
+      "toenung": "#2b2c25"
+    },
+    "haupt": "#C10230",
+    "zweit": "#A3A983",
+    "manifest": "#a3a983",
+    "_hinweis": "Grün #76BC21 nur als Markenfarbe (Logo); für Text/Knöpfe das dunklere #4f8a12 (Kontrast)."
+  },
+  "schriften": {
+    "ueberschrift": {
+      "name": "Arvo",
+      "dateien": [
+        "projekte/frooters/schriften/arvo-latin-400-normal.woff2",
+        "projekte/frooters/schriften/arvo-latin-700-normal.woff2"
+      ],
+      "ersatz": "Rockwell, Georgia, serif"
+    },
+    "text": {
+      "name": "Didact Gothic",
+      "dateien": [
+        "projekte/frooters/schriften/didact-gothic-latin-400-normal.woff2"
+      ],
+      "ersatz": "Segoe UI, Roboto, Arial, sans-serif"
+    },
+    "lizenz": "SIL Open Font License 1.1 (kostenlos)"
+  },
+  "helfer": {
+    "name": "Frootie",
+    "symbol": "🍓",
+    "bild": "projekte/frooters/frootie.svg",
+    "frage": "Frag Frootie",
+    "_offen": "Fragebogen Nr. 14: „Ja, mit Änderungen“ – welche, klären am 19.01.2027"
+  },
+  "wortschatz": {
+    "mitglied": "Mitarbeiter",
+    "mitglieder": "Mitarbeiter",
+    "verein": "frooters",
+    "sitzung": "Teamsitzung",
+    "dienst": "Schicht",
+    "leitung": "Shopleitung",
+    "vorsitz": "Inhaber",
+    "kasse": "Buchhaltung",
+    "standort": "Filiale"
+  },
+  "organisation": {
+    "org_id": "FROOTERS",
+    "ebenen": [
+      "unternehmen",
+      "betreiber",
+      "marke",
+      "standort"
+    ],
+    "unternehmen": {
+      "kennung": "frooters-unternehmen",
+      "name": "frooters"
+    },
+    "betreiber": [
+      {
+        "kennung": "frooters-eigen",
+        "name": "Eigene Filialen",
+        "art": "eigen"
+      }
+    ],
+    "marken": [
+      "frooters",
+      "Pick-Nick",
+      "Bowls & Smoothie / Café"
+    ],
+    "standorte": [
+      {
+        "kennung": "ochtrup",
+        "name": "Ochtrup Outlet",
+        "art": "fest",
+        "marke": "frooters",
+        "pilot": true
+      },
+      {
+        "kennung": "oberhausen",
+        "name": "Oberhausen Centro",
+        "art": "fest",
+        "marke": "frooters"
+      },
+      {
+        "kennung": "sinsheim",
+        "name": "Sinsheim Therme",
+        "art": "fest",
+        "marke": "frooters"
+      },
+      {
+        "kennung": "osnabrueck",
+        "name": "Osnabrück",
+        "art": "fest",
+        "marke": "Bowls & Smoothie / Café"
+      },
+      {
+        "kennung": "road-runner",
+        "name": "Road Runner",
+        "art": "mobil",
+        "marke": "frooters"
+      }
+    ],
+    "_quelle": "Antworten Fragebogen 11/2026 (docs/kc-app-kern/frooters-vorlage/ANTWORTEN-FRAGEBOGEN-2026-11.md); Pick-Nick: Zuordnung klären",
+    "_betreiber_hinweis": "KC-KERN-5: Franchisenehmer als weitere Betreiber mit art \"franchise\" eintragen und beim Standort \"betreiber\" angeben (Fragebogen klären)."
+  },
+  "rollen": [
+    "mitarbeiter",
+    "aushilfe",
+    "springer",
+    "stellvertretung",
+    "shopleitung",
+    "bezirksleitung",
+    "qualitaet_pflege",
+    "hygieneberater_extern",
+    "inhaber"
+  ],
+  "module_pilot": [
+    "anmeldung",
+    "personen",
+    "zugang",
+    "standorte",
+    "personal",
+    "nachrichten",
+    "pinnwand",
+    "termine",
+    "push",
+    "dienste",
+    "stechuhr",
+    "shop_tablet",
+    "abwesenheit",
+    "steuerberater_export",
+    "hygiene",
+    "rezepte",
+    "hilfe",
+    "helfer_figur",
+    "einstellungen",
+    "update",
+    "sicherheit",
+    "sicherung_spiegel"
+  ],
+  "module_aus": [
+    "spiele",
+    "tippspiel",
+    "garten",
+    "hoernchen",
+    "fitness",
+    "avatar",
+    "clubjahr",
+    "fotoalbum",
+    "helfen_leihen",
+    "ausfluege",
+    "fahrten",
+    "prospekt",
+    "programme",
+    "magazin",
+    "videos",
+    "raetsel",
+    "szenen_koeche",
+    "advent",
+    "clubabend",
+    "dp2",
+    "kasse",
+    "kc_manager",
+    "rezepte"
+  ],
+  "technik": {
+    "app_url": null,
+    "_app_url_hinweis": "KC-KERN-6: eigene Adresse der App, z. B. https://team.example.de/ (mit / am Ende). Dann zeigen Hilfetexte, Manifest und Zugangslinks dorthin.",
+    "supabase_url": null,
+    "neon_projekt": null,
+    "region": "Frankfurt (eu-central-1)",
+    "tarif": "kostenlos (Start)",
+    "konten": "gemeinsam mit frooters anlegen, Inhaber frooters",
+    "zeitzone": "Europe/Berlin",
+    "sprachen": [
+      "de",
+      "en (später)"
+    ],
+    "supabase_schluessel_oeffentlich": null,
+    "_technik_hinweis": "KC-KERN-4: nach dem Anlegen des eigenen Supabase-Projekts hier eintragen: supabase_url = https://<ref>.supabase.co, supabase_schluessel_oeffentlich = sb_publishable_… (NIE den geheimen Schlüssel). Dann: node tools/kern/paket-projekt.mjs frooters"
+  },
+  "kopf": {
+    "titel": "frooters Team",
+    "name": "frooters Team",
+    "name_gross": "FROOTERS TEAM",
+    "logo": "projekte/frooters/bildmarke-kreis.svg",
+    "logo_alt": "frooters",
+    "seit": "",
+    "webseite_titel": "Zur Internetseite von frooters",
+    "laden_text": "Die Team-App wird geladen …",
+    "theme_color": "#5d604f",
+    "ansprechpartner": "deiner Shopleitung"
+  },
+  "cd": {
+    "name": "frooters",
+    "zeile": "",
+    "weinrot": "#C10230",
+    "beige": "#f1f1ea",
+    "beigeRand": "#e2e3d6",
+    "text": "#1d1d1b",
+    "grau": "#5d604f",
+    "gold": "#A3A983",
+    "logo": "projekte/frooters/logo.svg",
+    "logoForm": "frei",
+    "schrift": "Arvo,Rockwell,Georgia,serif",
+    "briefAmt": "Inhaber",
+    "briefAmtVorgabe": "",
+    "_hinweis": "Schlüsselnamen wie im Programm (KC_CD): weinrot = Hauptfarbe (frooters-Rot), beige = Tönung, gold = Salbei."
+  },
+  "design": {
+    "id": "frooters",
+    "name": "frooters",
+    "deko": [
+      "#76BC21",
+      "#C10230"
+    ],
+    "tag": {
+      "rot": "#c10230",
+      "rot2": "#d4204a",
+      "rot3": "#e2405f",
+      "gold": "#76BC21",
+      "hero1": "#4a4d3c",
+      "hero4": "#a3a983",
+      "bg": "#fafaf6",
+      "karte": "#ffffff",
+      "karte2": "#f1f1ea",
+      "linie": "#e2e3d6",
+      "text": "#1d1d1b",
+      "grau": "#5d604f"
+    },
+    "nacht": {
+      "rot": "#c10230",
+      "rot2": "#d4204a",
+      "rot3": "#ff6f89",
+      "gold": "#8fd13a",
+      "hero1": "#1f2019",
+      "hero4": "#5d604f",
+      "bg": "#191a16",
+      "karte": "#22231e",
+      "karte2": "#2b2c25",
+      "linie": "#393b31",
+      "text": "#ecece6",
+      "grau": "#b5b89f"
+    },
+    "verlauf": {
+      "tag": "linear-gradient(135deg, #4a4d3c 0%, #6f7452 45%, #8a8f68 75%, #a3a983 100%)",
+      "nacht": "linear-gradient(135deg, #1f2019 0%, #3a3c2f 50%, #5d604f 100%)"
+    }
+  },
+  "design_standard": "frooters",
+  "schriften_laufzeit": [
+    {
+      "familie": "Arvo",
+      "datei": "projekte/frooters/schriften/arvo-latin-400-normal.woff2",
+      "gewicht": 400
+    },
+    {
+      "familie": "Arvo",
+      "datei": "projekte/frooters/schriften/arvo-latin-700-normal.woff2",
+      "gewicht": 700
+    },
+    {
+      "familie": "Didact Gothic",
+      "datei": "projekte/frooters/schriften/didact-gothic-latin-400-normal.woff2",
+      "gewicht": 400
+    }
+  ],
+  "schrift_text": "\"Didact Gothic\", \"Segoe UI\", Roboto, Arial, sans-serif",
+  "schrift_titel": "Arvo, Rockwell, Georgia, serif",
+  "_texte_hinweis": "KC-KERN-2: texte = ganzer Programmtext → eigener Text (genau gleich geschrieben). ersetzen = Regeln [alt, neu] der Reihe nach – Längeres zuerst (z. B. „Mitglieder“ vor „Mitglied“). Gilt nur für Programmtexte, nie für Inhalte der Mitarbeiter.",
+  "texte": {
+    "Der Fehler wurde automatisch an Hansi gemeldet – er sieht, woran es liegt, und kann dir helfen.": "Der Fehler wurde automatisch gemeldet – so sieht man, woran es liegt, und kann dir helfen."
+  },
+  "ersetzen": [
+    [
+      "Köcheclubs Werne",
+      "frooters Teams"
+    ],
+    [
+      "Köcheclub Werne",
+      "frooters Team"
+    ],
+    [
+      "Köcheclub Edition",
+      "frooters Edition"
+    ],
+    [
+      "Köcheclub-Termin",
+      "Team-Termin"
+    ],
+    [
+      "Köcheclub-App",
+      "Team-App"
+    ],
+    [
+      "KÖCHECLUB WERNE",
+      "FROOTERS TEAM"
+    ],
+    [
+      "Köcheclubs",
+      "frooters"
+    ],
+    [
+      "Köcheclub",
+      "frooters"
+    ],
+    [
+      "Club-App",
+      "Team-App"
+    ],
+    [
+      "Clubsprecher",
+      "Inhaber"
+    ],
+    [
+      "Clubleitung",
+      "Shopleitung"
+    ],
+    [
+      "Clubabend",
+      "Teamabend"
+    ],
+    [
+      "Clubchat",
+      "Teamchat"
+    ],
+    [
+      "Clubdaten bleiben im Club",
+      "Teamdaten bleiben im Team"
+    ],
+    [
+      "Der Club ",
+      "Das Team "
+    ],
+    [
+      "der Club ",
+      "das Team "
+    ],
+    [
+      "den Club",
+      "das Team"
+    ],
+    [
+      "unseren Club",
+      "unser Team"
+    ],
+    [
+      "einen Club",
+      "ein Team"
+    ],
+    [
+      "Club",
+      "Team"
+    ],
+    [
+      "Mitgliedschaft",
+      "Teamzugehörigkeit"
+    ],
+    [
+      "Jedes Mitglied",
+      "Jeder Mitarbeiter"
+    ],
+    [
+      "jedes Mitglied",
+      "jeder Mitarbeiter"
+    ],
+    [
+      "Das Mitglied",
+      "Der Mitarbeiter"
+    ],
+    [
+      "das Mitglied",
+      "der Mitarbeiter"
+    ],
+    [
+      "Mitglieder",
+      "Mitarbeiter"
+    ],
+    [
+      "Mitglied",
+      "Mitarbeiter"
+    ]
+  ],
+  "_module_hinweis": "KC-KERN-3: module_aus = Module des Kern-Katalogs (MODULE in app.js), die frooters nicht sieht. dp2 = Adapter, kommt mit Stufe 4. Grundfunktionen (5.5.0): Clubabend Live aus (Köcheclub-eigen); Pinnwand, Vorschläge, Protokolle, Feedback, Runder Tisch bleiben an. KC-KERN-7 (5.15.0, Hansi 21.12.2026): Rezeptbuch des Vereins aus – frooters nutzt „📖 Rezepte & Allergene“ (Modul fb_rezepte). Anschlüsse (5.7.0): dp2, kasse, kc_manager nicht vorhanden.",
+  "vorfuehrung": true,
+  "_vorfuehrung_hinweis": "KC-KERN-7 (5.12.0): true = auf der Anmeldeseite „🎬 Vorführung“ anbieten – Beispieldaten nur im Gerät, ohne Server, ohne echte Personen."
+}
