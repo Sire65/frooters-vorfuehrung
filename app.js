@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.15.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.16.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -1218,6 +1218,9 @@ const DESIGNS = [
 // KC-KERN-1: Projekt-Profil (projekt.js) – eigenes Farbdesign des Projekts vorn in die Liste, Standard-Design aus dem Profil.
 // Ohne Profil oder ohne eigenes Design (Köcheclub) bleibt alles wie bisher: Standard „klassik“.
 const PROJEKT = (typeof window !== "undefined" && window.KC_PROJEKT) || null;
+// KC-KERN-7 (5.16.0): Zugangsschlüssel je Projekt – mehrere Apps unter derselben Adresse (z. B. sire65.github.io/KC-Clubapp und …/frooters-vorfuehrung)
+// teilen sich den Gerätespeicher; ohne eigenen Namen nähme eine fremde App den Köcheclub-Zugang mit. Köcheclub behält den bisherigen Namen (nichts ändert sich).
+const KEY_MERK = PROJEKT?.kennung && PROJEKT.kennung !== "koecheclub" ? "kc_club_key_" + PROJEKT.kennung : "kc_club_key";
 if (PROJEKT?.design?.id && !DESIGNS.some((d) => d.id === PROJEKT.design.id)) DESIGNS.unshift(PROJEKT.design);
 const DESIGN_STANDARD = DESIGNS.some((d) => d.id === PROJEKT?.design_standard) ? PROJEKT.design_standard : "klassik";
 // ---------- KC-KERN-5 (Stufe 5, 5.9.0): Organisation – nur bei Profilen mit Standorten (Filialbetrieb). Ein Verein (Köcheclub) hat eine Einheit:
@@ -8942,7 +8945,7 @@ async function kurzcodeEinloesen(hier) {
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.k) throw new Error(d.error || "Das hat nicht geklappt – bitte nochmal.");
     a.textContent = "✅ Angemeldet – die App startet …";
-    try { localStorage.setItem("kc_club_key", d.k); } catch {}
+    try { localStorage.setItem(KEY_MERK, d.k); } catch {}
     location.href = location.pathname + "?k=" + d.k;
   } catch (e) { kcWarten(false); a.textContent = "⚠️ " + (e?.name === "TimeoutError" || e?.name === "AbortError" ? "Das Netz ist gerade zu langsam – bitte gleich nochmal versuchen." : e.message); $("kcCodeKnopf").disabled = false; $("kcCode").select?.(); KC_LAEUFT = false; }
 }
@@ -9055,7 +9058,7 @@ function linkUebernehmen(text) {
   const t = String(text ?? $("linkEinfuegen").value).trim();
   const k = (/[?&]k=([0-9a-f]{32,96})/i.exec(t) || /^([0-9a-f]{32,96})$/i.exec(t) || [])[1];
   if (!k) return melde("Das sieht nicht wie ein persönlicher Link aus. Bitte den ganzen Link aus der Mail/WhatsApp kopieren.", true);
-  try { localStorage.setItem("kc_club_key", k.toLowerCase()); } catch {}
+  try { localStorage.setItem(KEY_MERK, k.toLowerCase()); } catch {}
   location.href = location.pathname + "?k=" + k.toLowerCase();
 }
 async function linkAusZwischenablage() {
@@ -15767,7 +15770,7 @@ async function neuesGeraetFragen() {
     await api("neues_geraet_antwort", { antwort: wahl }, { warten: true }); INIT.neuesGeraet = null;
     if (wahl === "nein") { let endpoint = ""; try { const r = await navigator.serviceWorker?.getRegistration?.(); endpoint = (await r?.pushManager?.getSubscription())?.endpoint || ""; } catch {}
       const r = await api("andere_geraete_abmelden", { endpoint }, { warten: true });
-      if (r?.k) { KEY = r.k; try { localStorage.setItem("kc_club_key", r.k); } catch {} if (r.rtKanal && INIT) { INIT.rtKanal = r.rtKanal; try { rtVerbinden(); } catch {} } }
+      if (r?.k) { KEY = r.k; try { localStorage.setItem(KEY_MERK, r.k); } catch {} if (r.rtKanal && INIT) { INIT.rtKanal = r.rtKanal; try { rtVerbinden(); } catch {} } }
       melde("🔒 Danke! Alle anderen Geräte sind abgemeldet – nur dieses bleibt. Hansi weiß Bescheid."); }
     else melde("✅ Danke – alles in Ordnung.");
   } catch (e) { meldeFehler(e); }
@@ -25902,7 +25905,7 @@ async function andereGeraeteAbmelden() {
   try {
     const r = await api("andere_geraete_abmelden", { endpoint }, { warten: true });
     if (!r?.k) throw new Error("Das hat gerade nicht geklappt – bitte gleich noch einmal versuchen.");
-    KEY = r.k; try { localStorage.setItem("kc_club_key", r.k); } catch {}
+    KEY = r.k; try { localStorage.setItem(KEY_MERK, r.k); } catch {}
     if (r.rtKanal && INIT) { INIT.rtKanal = r.rtKanal; try { rtVerbinden(); } catch {} } // 2.426.0 KC-CLUB-RT-KANAL-WECHSEL: dieses Gerät sofort auf die neue direkte Leitung
     melde("🔒 Alle anderen Geräte sind abgemeldet. Dieses Gerät bleibt angemeldet.");
   } catch (e) { meldeFehler(e); }
@@ -42167,7 +42170,8 @@ const EMO_NEU = "🪞🪪🪧🪟🫧🩺🪑🩹🪩🫑🛟🪔🫣🪄🪐�
 // bittet um Dauer-Speicher (navigator.storage.persist: der Browser räumt dann nicht von selbst auf). Fehlt der Schlüssel beim Start, holt die App
 // ihn still zurück. Löscht jemand ALLE Website-Daten, hilft das nicht – dann erklärt die Anmeldeseite den Weg (KC-CLUB-ZUGANG-HILFE).
 // Kein Cookie: der Schlüssel ginge sonst bei jedem Seitenabruf an den Webserver.
-const SK_DB = "kcclub-sicher", SK_CACHE = "kcclub-sicher", SK_URL = "/kcclub-sicher/schluessel";
+const SK_NAME = KEY_MERK === "kc_club_key" ? "kcclub-sicher" : "kcclub-sicher-" + PROJEKT.kennung; // KC-KERN-7: Zweitablage je Projekt (gleicher Gerätespeicher)
+const SK_DB = SK_NAME, SK_CACHE = SK_NAME, SK_URL = "/" + SK_NAME + "/schluessel";
 const skGut = (k) => typeof k === "string" && /^[0-9a-f]{32,96}$/.test(k);
 function skDb() {
   return new Promise((ok, nein) => { try { const r = indexedDB.open(SK_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => nein(r.error); } catch (e) { nein(e); } });
@@ -42221,7 +42225,7 @@ async function gastStart(token) {
   // 2.776.0 KC-CLUB-RUNDER-TISCH-GAST: Gast-Link „?g=tg_…“ → eigener, schmaler Start (nichts aus dem Mitglieder-Speicher, kein App-Start, nur der Tisch)
   let g = url.searchParams.get("g"); try { g = g || sessionStorage.getItem("kc_tischgast"); } catch {}
   if (g && /^tg_[0-9a-f]{48}$/.test(g)) { url.searchParams.delete("g"); history.replaceState(null, "", url.pathname); return gastStart(g); }
-  try { if (k) localStorage.setItem("kc_club_key", k); KEY = k || localStorage.getItem("kc_club_key") || ""; } catch { KEY = k || ""; }
+  try { if (k) localStorage.setItem(KEY_MERK, k); KEY = k || localStorage.getItem(KEY_MERK) || ""; } catch { KEY = k || ""; }
   if (k) try { localStorage.removeItem("kc_club_pin"); localStorage.setItem("kc_club_pin_fehl", "0"); } catch {} // 2.726.0 KC-CLUB-LIEGEN-SCHUTZ: persönlicher Link = „PIN vergessen“ gelöst
   if (k) { url.searchParams.delete("k"); history.replaceState(null, "", url.pathname + url.hash); }
   if (window.KCFP) KCFP.version = APP_VERSION;
