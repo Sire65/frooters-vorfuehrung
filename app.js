@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.28.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.29.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -154,10 +154,10 @@ const TEILE_LISTE = {
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-/oFrabDGWY2e7nKk7Un6gg/wDnRFdoxPAnXVwu6UKGxZDW2vf3DaN4qvMRHR9gqq" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
   personal: { einstieg: ["fbPersonalStart"], sri: "sha384-DmNgZycjVA88MdTAofe5Yp/jtreVyFiJgZrRg1keN1W9PyCRvGrLzPceU9XdLLF2" }, // KC-KERN-13 (5.25.0): „👥 Personal“ – anlegen, Excel/CSV einlesen, Zugang senden
   fbueberblick: { einstieg: ["fbUeberblickStart"], sri: "sha384-hwbqoL2XqOLWx3tsnjlCwJ4/BX6DkE74kChBryfG1VZyQ4HpGraEwtuTApd1nKWN" }, // KC-KERN-11 (5.24.0): „🚦 Filialen im Blick“ – Ampel je Filiale, Filiale wählen
-  schulung: { einstieg: ["fbSchulungStart", "schulPflichtPruefen"], sri: "sha384-PTs7aoNb4cyolQ3UDYkHBbCddSTOFb6VKABdKP4GMy6XcxRmGToB4/CY/aSSkOnC" }, // KC-KERN-15 (5.27.0): „🎬 Hygiene-Schulung“ – Pflicht-Film (nicht vorspulbar) + Fragen, neu und jährlich, 5× später
+  schulung: { einstieg: ["fbSchulungStart", "schulPflichtPruefen", "schMeinNachweisOeffnen", "schNachweisOeffnen"], sri: "sha384-h1igZVqXO5fgxzUROT7M77xZ6uQSrsbeZcmgZ1yMIWoxV6BeGGSkMGE/XL5FCUSM" }, // KC-KERN-15 (5.27.0): „🎬 Hygiene-Schulung“ – Pflicht-Film (nicht vorspulbar) + Fragen, neu und jährlich, 5× später
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-R2cjxpLoPULE34ufAKuLi0isXQHKOUej+tWH7LE3lut8m7nF5BuMpg7AbrJ7CAYg" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-shvb2QEgBmc4kin596DhfejJkOTCS8NYixEKD6VgjdLR7z6lfHHRSW/Xy+hZsbur" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};
@@ -2182,9 +2182,9 @@ const FB_EINFACH = ["vorf", "filiale", "fb_stechuhr", "fb_dienste", "fb_hygiene"
 // KC-KERN-11 (5.24.0): Startseite je Rolle (Startgruppe aus orgStartGruppe) – Reihenfolge der Kacheln in der einfachen Ansicht
 const FB_START = {
   team: FB_EINFACH,
-  leitung: ["vorf", "fb_ueberblick", "fb_dienste", "fb_stechuhr", "fb_hygiene", "fb_schulung", "fb_abwesenheit", "fb_rezepte", "fb_personal", "filiale"], // KC-KERN-15: + Schulung
-  blick: ["vorf", "fb_ueberblick", "filiale", "fb_hygiene", "fb_schulung", "fb_rezepte", "fb_dienste", "fb_abwesenheit", "fb_personal"],
-  personal: ["vorf", "fb_personal", "filiale"],
+  leitung: ["vorf", "fb_ueberblick", "fb_dienste", "fb_stechuhr", "fb_hygiene", "fb_schulung", "fb_abwesenheit", "fb_rezepte", "fb_personal", "archiv", "filiale"], // KC-KERN-15: + Schulung · KC-KERN-17: + Ordner (Büro je Shop)
+  blick: ["vorf", "fb_ueberblick", "filiale", "fb_hygiene", "fb_schulung", "fb_rezepte", "fb_dienste", "fb_abwesenheit", "fb_personal", "archiv"],
+  personal: ["vorf", "fb_personal", "archiv", "filiale"],
 };
 let ANSICHT = (() => { try { return localStorage.getItem("kc_club_ansicht") === "erweitert" ? "erweitert" : "einfach"; } catch { return "einfach"; } })();
 const einfach = () => ANSICHT === "einfach" || teamKnapp(); // KC-KERN-14: einfache Mitarbeiter immer einfach
@@ -2821,6 +2821,7 @@ async function gbvMerken(datum, pid, wert) {
 }
 async function gbVorschlagPruefen() {
   if (!meldungAn("a_einladungen")) return; // 4.17.0 KC-CLUB-MELDUNGEN
+  if (!modulAn("spiele")) return; // KC-KERN-17 (5.29.0, Fund frooters-Vorführung): Projekt ohne Spiele (module_aus) – keine Einladung zum Spielen
   if (!ICH?.admin || GBV.lauf || GBV.gefragt) return;
   if (document.querySelector(FENSTER_OFFEN + ", .dlg, #rgSchicht") || aktuelleAnsicht !== "start") { GBV.offen = true; if (++GBV.versuche < 100) setTimeout(gbVorschlagPruefen, 3000); return; }
   GBV.offen = false; GBV.lauf = true;
@@ -11143,7 +11144,7 @@ const ZUGANG_AKTIONEN = {
     "ort_lage", // KC-CLUB-ORT: Aushilfen nur Markt-Stand, keine Clubtreffen
     "fb_start", "fb_ueberblick", "fb_dienst_woche", "fb_dienst_wunsch", "fb_dienst_meine", "fb_dienst_vorschlag", "fb_dienst_setzen", "fb_dienst_loeschen", "fb_dienst_kandidaten", "fb_dienst_freigeben", "fb_tausch_liste", "fb_tausch_anbieten", "fb_tausch_uebernehmen", "fb_tausch_entscheiden", "fb_tausch_zurueck",
     "fb_stempel_stand", "fb_stempel_setzen", "fb_stempel_woche", "fb_stempel_bestaetigen", "fb_stempel_aendern", "fb_stunden_konto", "fb_stunden_monatsliste", "fb_abw_liste", "fb_abw_beantragen", "fb_abw_entscheiden", "fb_abw_zurueck", "fb_hyg_tag", "fb_hyg_abhaken", "fb_hyg_umverteilen", "fb_hyg_bericht", "fb_hyg_regel_schalten", "fb_hyg_regeln",
-    "fb_hyg_schul_stand", "fb_hyg_schul_spaeter", "fb_hyg_schul_start", "fb_hyg_schul_gesehen", "fb_hyg_schul_quiz", "fb_hyg_schul_antworten", "fb_hyg_schul_liste", "fb_hyg_schul_katalog", "fb_hyg_schul_unterschrift", "fb_hyg_schul_papier", "fb_hyg_schul_bescheinigung", // KC-KERN-15 · KC-KERN-16
+    "fb_hyg_schul_stand", "fb_hyg_schul_spaeter", "fb_hyg_schul_start", "fb_hyg_schul_gesehen", "fb_hyg_schul_quiz", "fb_hyg_schul_antworten", "fb_hyg_schul_liste", "fb_hyg_schul_katalog", "fb_hyg_schul_unterschrift", "fb_hyg_schul_papier", "fb_hyg_schul_bescheinigung", "fb_hyg_schul_mein_nachweis", // KC-KERN-15 · KC-KERN-16 · KC-KERN-17
     "fb_rz_liste", "fb_rz_rezept", "fb_rz_quiz", "fb_rz_entwurf", "fb_rz_freigaben", "fb_rz_freigeben", // KC-KERN-7 (5.12.0–5.14.0): Paket Filialbetrieb – Rechte je Filiale prüft fb-aktionen.js
     "org_meine", "sondereinsatz_zusage", "stunden_melden", "mein_ausweis", "dienst_stand", "dienst_buchen", "dienst_korrigieren", "dienst_tausch_liste", "dienst_tausch_anbieten", "dienst_tausch_aktion", "dp_einzelplan", "ist_offen", "ist_antworten", "ist_feedback"], // 2.590.0 KC-CLUB-DIENST-STEMPEL; 2.606.0 KC-CLUB-DIENST-TAUSCH
 };
@@ -37976,6 +37977,7 @@ const DRUCKARTEN = {
   chat: { bauen: () => druckChat() }, // 2.23.80: ganzer Chat
   schulnachweis: { bauen: () => (typeof schNachweisDruck === "function" ? schNachweisDruck() : null) }, // KC-KERN-16 (5.28.0): Nachweis Belehrung § 43 IfSG + Hygiene-Schulung je Filiale
   schulpapier: { bauen: () => (typeof schPapierDruck === "function" ? schPapierDruck() : null) }, // KC-KERN-16: Unterschriftenliste zum Ausdrucken
+  schulmein: { bauen: () => (typeof schMeinDruck === "function" ? schMeinDruck() : null) }, // KC-KERN-17: eigener Nachweis (Mein Ordner)
   meinedaten: { bauen: () => druckMeineDaten() }, // KC-CLUB-MEINE-DATEN (2.23.82)
   advent_preise: { bauen: () => AK_GEMELDET.druck && { titel: `Adventskalender ${AK_GEMELDET.druck.jahr} – wer bekommt was`, unter: "Austeilen beim Weihnachtsessen im Januar", html: AK_GEMELDET.druck.html } }, // 2.947.0 KC-CLUB-ADVENT-PREISE
   rezept: { bauen: (o, id) => druckRezept(id) },
@@ -41326,7 +41328,8 @@ const arName = (o) => o?.eigen ? "Mein Ordner" : o?.besitzer ? o.titel : (arMehr
 const arJahrSpanne = (o) => { const j = [...new Set((o.register || []).map((r) => String(r).split(AR_TRENN)[0]).filter((x) => /^\d{4}$/.test(x)))].sort(); return j.length ? (j.length > 1 ? `${j[0]}–${j[j.length - 1]}` : j[0]) : String(o.jahr); };
 const arImRegister = (x, reg) => !reg || x.register === reg || String(x.register || "").startsWith(reg + AR_TRENN);
 const AR_FARBEN = ["#8b1e2d", "#1f5f99", "#2e7d4f", "#b36b00", "#5b3f8c", "#3f4a54", "#0f7c80", "#a33b6b"];
-const AR_AUTO = { treffen: ["📅", "Termine"], protokoll: ["📄", "Protokolle"], abstimmung: ["🗳️", "Abstimmungen"], aktion: ["🧳", "Aktionen"], pinnwand: ["📌", "Pinnwand"], anhang: ["📎", "Anhänge"], dienst: ["🗓️", "Dienste"] };
+const AR_AUTO = { treffen: ["📅", "Termine"], protokoll: ["📄", "Protokolle"], abstimmung: ["🗳️", "Abstimmungen"], aktion: ["🧳", "Aktionen"], pinnwand: ["📌", "Pinnwand"], anhang: ["📎", "Anhänge"], dienst: ["🗓️", "Dienste"],
+  schulung: ["🎓", "Urkunden & Schulungen"], schulnachweis: ["📋", "Schulungen & Belehrungen"], vorlage: ["📘", "Maschinen"] }; // KC-KERN-17: Einträge mit „ziel“ liegen im eigenen bzw. im Shop-Ordner, nicht im Clubleben
 let AR = { ziel: null, daten: null, ordner: null, register: "", suche: "", jahr: "", korb: false, datei: null };
 try { const f = JSON.parse(localStorage.getItem("kc_club_archiv_filter") || "null"); if (f) AR.jahr = f.jahr || ""; } catch (e) { stillFehler(e); }
 const arFilterMerken = () => { try { localStorage.setItem("kc_club_archiv_filter", JSON.stringify({ jahr: AR.jahr })); } catch (e) { stillFehler(e); } };
@@ -41466,8 +41469,17 @@ const arFassungHinweis = (r) => r?.fassungenBleiben ? ` · ${r.fassungenBleiben}
 const arDokuVon = (o) => AR.daten.dokumente.filter((x) => x.ordner_id === o.id);
 // KC-CLUB-ORDNER-EINFACH Etappe 3: Clubleben ist EIN Ordner für alle Jahre (oben im Ordner der Jahresfilter), nicht mehr einer je Jahr
 const AR_CLUBLEBEN = "auto:alle";
-const arAutoOrdner = () => ({ id: AR_CLUBLEBEN, auto: true, dauerhaft: true, titel: "Clubleben", farbe: 0, register: Object.keys(AR_AUTO).map((k) => AR_AUTO[k][1]) });
-const arAlleOrdner = () => [...(AR.daten.auto.length ? [arAutoOrdner()] : []), ...AR.daten.ordner];
+const arClubleben = () => AR.daten.auto.filter((x) => !x.ziel); // KC-KERN-17
+// KC-KERN-17: feste Anleitungen aus dem Profil (vorlagen) – in jedem passenden Shop-Ordner und im eigenen Ordner jedes Mitarbeiters zum Nachlesen
+const arVorlagenFuer = (o) => (PROJEKT?.vorlagen || []).filter((v) => (o.shop && o.shop.art === v.shop) || (o.eigen && v.eigen))
+  .map((v) => ({ art: "vorlage", id: v.id, titel: v.titel, datum: v.datum, text: v.text || "", register: o.eigen ? v.eigen : v.register, datei: v.datei, _auto: true }));
+const arZielAuto = (o) => [...(AR.daten.auto || []).filter((x) => x.ziel && x.ziel === (o.eigen ? "eigen" : o.shop ? `shop:${o.shop.id}:${o.shop.art}` : "-")).map((x) => ({ ...x, _auto: true })), ...arVorlagenFuer(o)];
+function arVorlageOeffnen(id) {
+  const v = (PROJEKT?.vorlagen || []).find((x) => x.id === id); if (!v) return;
+  dokAnzeigen({ id: "vorlage:" + v.id, t: v.titel, url: new URL(v.datei + "?v=" + APP_VERSION, location.href).href });
+}
+const arAutoOrdner = () => ({ id: AR_CLUBLEBEN, auto: true, dauerhaft: true, titel: "Clubleben", farbe: 0, register: Object.keys(AR_AUTO).filter((k) => !["schulung", "schulnachweis"].includes(k)).map((k) => AR_AUTO[k][1]) });
+const arAlleOrdner = () => [...(arClubleben().length ? [arAutoOrdner()] : []), ...AR.daten.ordner];
 const arFarbe = (o) => o.auto ? "#6b5b53" : AR_FARBEN[(o.farbe || 1) - 1] || AR_FARBEN[0];
 const arSym = (o) => o.auto ? "🤖" : o.besitzer ? (o.eigen ? "👤" : "🤝") : o.sym || AR.daten.arten[o.art]?.sym || "🗂️";
 function arPasst(o) { // Jahresfilter: in Ordnern für alle Jahre steht das Jahr am Eintrag; persönliche Ordner sind immer zu sehen
@@ -41488,6 +41500,7 @@ function arZeigen() {
   $("arInhalt").innerHTML = kopf;
   arListeZeigen();
 }
+const AR_SHOP_REIHE = ["hygiene", "anleitungen", "dienstplaene", "mitarbeiter"]; // KC-KERN-17: wie SHOP_ORDNER im Server
 function arListeZeigen() {
   const d = AR.daten, q = AR.suche;
   if (arSuchLang(q)) return arSuchErgebnis(q);
@@ -41501,7 +41514,7 @@ function arListeZeigen() {
     + (geteilt.length ? block("🤝 Mit mir geteilt", geteilt.map(arRuecken).join("")) : "");
   // Reihenfolge: feste Ordner wie im Server (FESTE_ORDNER), dann Clubleben, dann selbst angelegte (neueste zuerst)
   const rang = (o) => { const i = Object.keys(d.feste || AR_FEST_TITEL).indexOf(o.kennung); return o.auto ? 98 : i < 0 ? 99 : i; };
-  const club = arAlleOrdner().filter((o) => !o.besitzer && arPasst(o)).sort((a, b) => rang(a) - rang(b) || (b.jahr || 0) - (a.jahr || 0) || a.titel.localeCompare(b.titel, "de"));
+  const club = arAlleOrdner().filter((o) => !o.besitzer && !o.shop && arPasst(o)).sort((a, b) => rang(a) - rang(b) || (b.jahr || 0) - (a.jahr || 0) || a.titel.localeCompare(b.titel, "de"));
   const alle = club.filter((o) => !o.nur_vorstand), leitung = club.filter((o) => o.nur_vorstand);
   const alben = arAlben(false).filter((a) => !AR.jahr || String(a.jahr) === AR.jahr).sort((a, b) => b.jahr - a.jahr); // KC-CLUB-FOTO-ALBEN
   const leer = (text) => `<div class="karte hinweis">${AR.jahr ? `Aus ${esc(AR.jahr)} gibt es hier nichts. <button class="knopf klein" onclick="AR.jahr='';arFilterMerken();arZeigen()">✕ Alle Jahre</button>` : text}</div>`;
@@ -41512,7 +41525,10 @@ function arListeZeigen() {
     + (d.vorstand || leitung.length ? block("🔒 Nur Clubleitung", leitung.map(arRuecken).join(""), leitung.length ? "" : leer("Hier ist noch nichts." + (d.darf ? " Tippe oben auf „＋ Ordner“." : ""))) : "");
   const adminSicht = d.persoenlich?.length ? `<details class="karte" style="margin-top:12px"><summary><b>👤 Persönliche Ordner der Mitglieder (${d.persoenlich.length}) – nur Übersicht, kein Inhalt</b></summary>
       ${d.persoenlich.map((x) => `<div class="ar-dok"><span class="sym">👤</span><div><b>${esc(x.name)}</b><div class="hinweis">${x.anzahl} ${x.anzahl === 1 ? "Dokument" : "Dokumente"} · ${arGroesse(x.groesse) || "0 KB"}</div></div><span></span></div>`).join("")}</details>` : "";
-  $("arListe").innerHTML = pers + verein + adminSicht;
+  // KC-KERN-17 (5.29.0): Ordner je Shop – Hygiene, Anleitungen, Dienstpläne, Mitarbeiter (je nach Rolle)
+  const shops = [...new Map(d.ordner.filter((o) => o.shop).map((o) => [o.shop.id, o.shop.name])).entries()].sort((a, b) => a[1].localeCompare(b[1], "de"));
+  const shopBlock = shops.map(([id, name]) => block(`🏪 ${esc(name)}`, d.ordner.filter((o) => o.shop?.id === id).sort((a, b) => AR_SHOP_REIHE.indexOf(a.shop.art) - AR_SHOP_REIHE.indexOf(b.shop.art)).map(arRuecken).join(""))).join("");
+  $("arListe").innerHTML = pers + shopBlock + verein + adminSicht;
 }
 // ---------- KC-CLUB-INHALTSVERZEICHNIS (2.79.0, Wunsch Hansi): Inhaltsverzeichnis aller Ordner zum Ausdrucken / als PDF ----------
 // Je Person genau das, was sie im Archiv sieht (Server: archiv_liste). Gegliedert: Bereich (persönlich / öffentlich) → Ordner → Register →
@@ -41521,17 +41537,22 @@ const IV = { ordner: null };
 const IV_BEREICHE = [ // Reihenfolge = Reihenfolge im Ausdruck; sicht: wofür der Filter „persönlich/öffentlich“ gilt
   { id: "eigen", sicht: "privat", titel: "👤 Persönlich – meine Ordner", hinweis: "Nur du siehst diese Ordner.", gilt: (o) => o.eigen },
   { id: "geteilt", sicht: "privat", titel: "🤝 Persönlich – mit mir geteilt", hinweis: "Ordner anderer Mitglieder, die dir auf Zeit freigegeben sind (nur die freigegebenen Register).", gilt: (o) => !!o.besitzer && !o.eigen },
-  { id: "club", sicht: "oeffentlich", titel: "🗄️ Öffentlich – Clubarchiv", hinweis: "Für alle Mitglieder sichtbar.", gilt: (o) => !o.besitzer && !o.auto && !o.nur_vorstand },
-  { id: "leitung", sicht: "oeffentlich", titel: "🔒 Clubarchiv – nur Clubleitung", hinweis: "Nur für die Clubleitung sichtbar.", gilt: (o) => !o.besitzer && !o.auto && !!o.nur_vorstand },
+  { id: "shop", sicht: "oeffentlich", titel: "🏪 Shops", hinweis: "Ordner der Shops, die du sehen darfst.", gilt: (o) => !!o.shop }, // KC-KERN-17
+  { id: "club", sicht: "oeffentlich", titel: "🗄️ Öffentlich – Clubarchiv", hinweis: "Für alle Mitglieder sichtbar.", gilt: (o) => !o.besitzer && !o.auto && !o.shop && !o.nur_vorstand },
+  { id: "leitung", sicht: "oeffentlich", titel: "🔒 Clubarchiv – nur Clubleitung", hinweis: "Nur für die Clubleitung sichtbar.", gilt: (o) => !o.besitzer && !o.auto && !o.shop && !!o.nur_vorstand },
   { id: "auto", sicht: "oeffentlich", titel: "🤖 Clubleben (automatisch)", hinweis: "Füllt sich von selbst aus Terminen, Protokollen, Abstimmungen …", gilt: (o) => !!o.auto },
 ];
 // reine Funktion (getestet): daten = archiv_liste, opt = { umfang: alle|privat|oeffentlich, ordner: id|null, auto: bool }
 function ivGliedern(daten, opt = {}) {
-  const auto = (daten.auto || []).length ? [{ id: "auto:alle", auto: true, dauerhaft: true, titel: "Clubleben", register: Object.values(typeof AR_AUTO === "undefined" ? {} : AR_AUTO).map((a) => a[1]) }] : []; // wie arAutoOrdner
+  const auto = (daten.auto || []).some((x) => !x.ziel) ? [{ id: "auto:alle", auto: true, dauerhaft: true, titel: "Clubleben", register: Object.values(typeof AR_AUTO === "undefined" ? {} : AR_AUTO).map((a) => a[1]) }] : []; // wie arAutoOrdner
   const autoReg = (x) => (typeof AR_AUTO === "undefined" ? {} : AR_AUTO)[x.art]?.[1] || "Sonstiges";
   const alle = [...(daten.ordner || []), ...auto].filter((o) => (opt.ordner ? o.id === opt.ordner : opt.auto || !o.auto));
-  const eintraegeVon = (o) => o.auto ? (daten.auto || []).map((x) => ({ titel: x.titel, datum: x.datum, register: autoReg(x), id: x.id, art: x.art, auto: true, text: x.text, voll: x.voll, mime: x.mime, groesse: x.groesse }))
-    : (daten.dokumente || []).filter((d) => d.ordner_id === o.id && d.status !== "abgelehnt" && (opt.frueher || !d.aktuell)); // KC-CLUB-FASSUNGEN: frühere nur beim Suchen
+  const zielVon = (o) => (o.eigen ? "eigen" : o.shop ? `shop:${o.shop.id}:${o.shop.art}` : null); // KC-KERN-17: Nachweise im eigenen/Shop-Ordner
+  const autoZeile = (x) => ({ titel: x.titel, datum: x.datum, register: x.register || autoReg(x), id: x.id, art: x.art, auto: true, text: x.text });
+  const vorlagenVon = (o) => (typeof PROJEKT === "undefined" ? [] : PROJEKT?.vorlagen || []).filter((v) => (o.shop && o.shop.art === v.shop) || (o.eigen && v.eigen)).map((v) => autoZeile({ ...v, art: "vorlage", register: o.eigen ? v.eigen : v.register }));
+  const eintraegeVon = (o) => o.auto ? (daten.auto || []).filter((x) => !x.ziel).map((x) => ({ titel: x.titel, datum: x.datum, register: autoReg(x), id: x.id, art: x.art, auto: true, text: x.text, voll: x.voll, mime: x.mime, groesse: x.groesse }))
+    : [...(daten.dokumente || []).filter((d) => d.ordner_id === o.id && d.status !== "abgelehnt" && (opt.frueher || !d.aktuell)), // KC-CLUB-FASSUNGEN: frühere nur beim Suchen
+      ...(zielVon(o) ? (daten.auto || []).filter((x) => x.ziel === zielVon(o)).map(autoZeile) : []), ...vorlagenVon(o)];
   const datumSort = (a, b) => String(a.datum || "9999").localeCompare(String(b.datum || "9999")) || String(a.titel || "").localeCompare(String(b.titel || ""), "de");
   return IV_BEREICHE.filter((b) => !opt.umfang || opt.umfang === "alle" || opt.umfang === b.sicht).map((b) => ({ ...b,
     ordner: alle.filter(b.gilt).sort((x, y) => (y.art === "chronik") - (x.art === "chronik") || (y.jahr || 0) - (x.jahr || 0) || String(x.titel).localeCompare(String(y.titel), "de")).map((o) => {
@@ -41877,7 +41898,7 @@ async function arChronikAnlegen() {
   try { const r = await api("archiv_ordner_speichern", { art: "chronik", jahr, titel: AR_FEST_TITEL.chronik, farbe: 4, register: AR.daten?.feste?.chronik?.register, einreichen: true, kennung: "chronik" }); melde("📖 Clubchronik angelegt"); await arLaden(); arOrdnerOeffnen(r.id); }
   catch (e) { meldeFehler(e); }
 }
-function arAnzahl(o) { return o.auto ? AR.daten.auto.length : o.anzahl; }
+function arAnzahl(o) { return o.auto ? arClubleben().length : (o.anzahl || 0) + arZielAuto(o).length; } // KC-KERN-17: + automatische Nachweise
 function arRuecken(o) {
   const n = arAnzahl(o), geteilt = o.besitzer && !o.eigen;
   return `<button class="ordner" style="--of:${arFarbe(o)}" onclick="arOrdnerOeffnen('${o.id}', AR.jahr)" title="${esc(arName(o))}">
@@ -41906,8 +41927,8 @@ function arZurueck() {
 }
 function arOrdnerAktuell() { return arAlleOrdner().find((o) => o.id === AR.ordner); }
 function arEintraege(o, mitFrueheren = false) {
-  if (o.auto) return AR.daten.auto.map((x) => ({ ...x, register: AR_AUTO[x.art][1] }));
-  return AR.daten.dokumente.filter((x) => x.ordner_id === o.id && (mitFrueheren || !x.aktuell)); // KC-CLUB-FASSUNGEN
+  if (o.auto) return arClubleben().map((x) => ({ ...x, register: AR_AUTO[x.art][1] }));
+  return [...AR.daten.dokumente.filter((x) => x.ordner_id === o.id && (mitFrueheren || !x.aktuell)), ...arZielAuto(o)]; // KC-CLUB-FASSUNGEN · KC-KERN-17: + automatische Nachweise
 }
 const arImJahr = (x) => !AR.ordnerJahr || x.status === "pruefung" || arDokJahr(x) === AR.ordnerJahr; // Wartendes ist immer zu sehen
 function arOrdnerZeigen() {
@@ -41923,12 +41944,13 @@ function arOrdnerZeigen() {
   if (AR.register && !reg.some((r) => r === AR.register || r.startsWith(AR.register + AR_TRENN))) AR.register = "";
   if (o.art === "chronik") eintraege.sort((a, b) => String(a.datum || "9999").localeCompare(String(b.datum || "9999"))); // KC-CLUB-CHRONIK: Zeitleiste alt → neu
   const aufZahl = o.auto || !arRegNeuErlaubt(o, d) ? 0 : arFassungVorschlaege(d, o).zahl; // KC-CLUB-FASSUNGEN
-  const art = o.auto ? "automatisch aus der App" : o.eigen ? "Dein persönlicher Ordner · nur du siehst ihn"
+  const art = o.auto ? "automatisch aus der App" : o.shop ? `${o.shop.name} · ${o.shop.art === "mitarbeiter" ? "nur Leitung und Personalabteilung" : "für das Team des Shops"}${o.pflegen ? " · du kannst ablegen" : ""}` : o.eigen ? "Dein persönlicher Ordner · nur du siehst ihn"
     : o.besitzer ? `freigegeben bis ${arBisText((o.geteilt || []).map((f) => f.bis).sort().pop())} · ${arDarfHinein(o) ? "ansehen + hineinlegen (zur Prüfung)" : "nur ansehen"}` : o.dauerhaft ? "Ein Ordner für alle Jahre" : (d.arten[o.art]?.t || "");
   $("arInhalt").innerHTML = `<div class="ar-kopf" style="--of:${arFarbe(o)}"><span class="sym">${arSym(o)}</span><div><b>${esc(arName(o))}</b><div class="klein">${esc(art)}${o.nur_vorstand ? " · 🔒 nur Clubleitung" : ""}</div></div><img class="muetze" src="kc-kochmuetze-weiss.webp" alt=""></div>
     ${o.eigen ? `<div class="knoepfe" style="margin:8px 0"><button class="knopf klein haupt" onclick="arDokForm()">＋ Dokument</button><button class="knopf klein" onclick="arFreigabeForm('${o.id}')">🔓 Freigeben</button><button class="knopf klein" onclick="arOrdnerForm('${o.id}')">✏️ Register</button><button class="knopf klein" onclick="arOrdnerLoeschen('${o.id}')">🗑️ Ordner</button></div>
         ${o.pruefung ? `<div class="karte hinweis" style="border:2px solid #d68910">⏳ <b>${o.pruefung} ${o.pruefung === 1 ? "Dokument wartet" : "Dokumente warten"} auf deine Prüfung</b> – unten annehmen oder ablehnen.</div>` : ""}${arFreigabenListe(o)}`
       : o.besitzer ? (arDarfHinein(o) ? `<div class="knoepfe" style="margin:8px 0"><button class="knopf klein haupt" onclick="arDokForm()">📥 Dokument hineinlegen</button></div><p class="hinweis" style="margin:0 4px 8px">Was du hineinlegst, sieht ${esc(o.titel)} erst nach Prüfung – angenommen oder abgelehnt bekommst du Bescheid.</p>` : "")
+      : o.shop ? (o.pflegen ? `<div class="knoepfe" style="margin:8px 0"><button class="knopf klein haupt" onclick="arDokForm()">＋ Dokument</button></div>` : "") // KC-KERN-17: Shop-Ordner sind fest (keine Register ändern, nicht löschen)
       : !o.auto && d.darf ? `<div class="knoepfe" style="margin:8px 0"><button class="knopf klein haupt" onclick="arDokForm()">＋ Dokument</button><button class="knopf klein" onclick="arOrdnerForm('${o.id}')">✏️ Ordner</button><button class="knopf klein" onclick="arOrdnerLoeschen('${o.id}')">🗑️ Ordner</button></div>`
       : !o.auto && o.einreichen ? `<div class="knoepfe" style="margin:8px 0"><button class="knopf klein haupt" onclick="arDokForm()">📥 Beitrag einreichen</button></div>` : ""}
     ${(o.auto ? eintraege.length : o.art === "chronik" || eintraege.some((x) => x.status === "ok")) ? `<button class="knopf haupt ar-blaettern" onclick="blOrdner('${o.id}')">📖 Blättern${o.art === "chronik" ? " – die Chronik wie ein Buch" : ""}</button>` : ""}
@@ -42038,16 +42060,16 @@ const arGroesse = (b) => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1).replac
 const arTag = (d) => d ? fTagDe(String(d).slice(0, 10)) : "";
 function arZeile(x, auto, mitOrt, m) {
   const mk = (t) => suMarkiert(t, m); // KC-CLUB-ARCHIV-SUCHE: Treffer markieren
-  if (auto) {
-    const [sym] = AR_AUTO[x.art];
-    const klick = x.art === "protokoll" ? `protokollOeffnen('${x.id}')` : x.art === "aktion" ? `aktionOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "anhang" ? `arAnlage('${x.id}')` : "";
+  if (auto || x._auto) {
+    const [sym] = AR_AUTO[x.art] || ["🤖"];
+    const klick = x.art === "vorlage" ? `arVorlageOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "schulung" ? "schMeinNachweisOeffnen()" : x.art === "schulnachweis" ? `schNachweisOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "protokoll" ? `protokollOeffnen('${x.id}')` : x.art === "aktion" ? `aktionOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "anhang" ? `arAnlage('${x.id}')` : "";
     const mehr = x.art === "anhang" ? `arAnhMenue('${x.id}')` : x.art === "protokoll" ? `arProtMenue('${x.id}')` : ""; // 2.644.0 KC-CLUB-ARCHIV-ALLES
     return `<div class="ar-dok${klick ? " klickbar" : ""}"${x.art === "anhang" ? ` data-anh="${esc(x.id)}"` : ""} ${klick ? `onclick="${klick}"` : ""}><span class="sym">${x.art === "anhang" ? arDateiSym(x.mime) : sym}</span>
       <div><b>${mk(x.titel)}</b><div class="hinweis">${esc(arTag(x.datum))}${x.text ? " · " + mk(x.text) : ""}${x.art === "anhang" && x.groesse ? " · " + arGroesse(x.groesse) : ""}${mitOrt ? " · 🤖 Clubleben " + arJahr(x.datum) : ""}</div>
-      ${x.voll && x.voll !== x.titel ? `<div class="ar-voll">${mk(x.voll)}</div>` : ""}</div>${mehr ? `<button class="knopf klein ar-dok-mehr" onclick="event.stopPropagation();${mehr}" title="Mehr: Drucken, Senden, Teilen, Speichern, in einen Ordner …" aria-label="Mehr">⋮</button>` : klick ? '<span class="pfeil">›</span>' : ""}<button class="knopf klein ar-weg" title="Entfernen" aria-label="Entfernen" onclick="event.stopPropagation();arAusblenden(${esc(JSON.stringify({ art: x.art, id: x.id, titel: x.titel, nachricht: x.nachricht || null, vonMir: !!x.vonMir }))})">🗑️</button></div>`;
+      ${x.voll && x.voll !== x.titel ? `<div class="ar-voll">${mk(x.voll)}</div>` : ""}</div>${mehr ? `<button class="knopf klein ar-dok-mehr" onclick="event.stopPropagation();${mehr}" title="Mehr: Drucken, Senden, Teilen, Speichern, in einen Ordner …" aria-label="Mehr">⋮</button>` : klick ? '<span class="pfeil">›</span>' : ""}${x._auto ? "" : `<button class="knopf klein ar-weg" title="Entfernen" aria-label="Entfernen" onclick="event.stopPropagation();arAusblenden(${esc(JSON.stringify({ art: x.art, id: x.id, titel: x.titel, nachricht: x.nachricht || null, vonMir: !!x.vonMir }))})">🗑️</button>`}</div>`;
   }
   const o = AR.daten.ordner.find((y) => y.id === x.ordner_id), pruef = x.status === "pruefung";
-  const darfAendern = !pruef && (o?.eigen || (!o?.besitzer && AR.daten.darf));
+  const darfAendern = !pruef && (o?.eigen || (o?.shop ? !!o.pflegen : !o?.besitzer && AR.daten.darf)); // KC-KERN-17: Shop-Ordner – Leitung des Shops
   const pruefer = o?.eigen || (!o?.besitzer && AR.daten.darf); // KC-CLUB-CHRONIK: im Clubordner prüft die Archiv-Pflege
   const frueher = pruef || x.aktuell ? [] : arFruehere(x); // KC-CLUB-FASSUNGEN
   return `<div class="ar-dok klickbar" data-dok="${esc(x.id)}" onclick="arAnlage('${x.id}', true)"><span class="sym">${arDateiSym(x.mime)}</span>
@@ -42181,7 +42203,7 @@ function arDokForm(id, ersetzt) { // ersetzt: Id der bisherigen Fassung (KC-CLUB
   const regWahl = (ord, wert) => (ord.register.length ? ord.register : ["Sonstiges"]).map((r) => `<option ${r === wert ? "selected" : ""}>${esc(r)}</option>`).join("");
   const hinein = !x && o.besitzer && !o.eigen, regListe = hinein ? arFreiRegister(o, true) : o.register;
   const einreichen = !x && !o.besitzer && o.einreichen && !d.darf, chronik = o.art === "chronik"; // KC-CLUB-CHRONIK (1.64.0)
-  const ordnerWahl = d.ordner.filter((y) => (y.besitzer || null) === (o.besitzer || null) && (!o.besitzer || y.eigen));
+  const ordnerWahl = o.shop ? d.ordner.filter((y) => y.shop && y.pflegen) : d.ordner.filter((y) => !y.shop && (y.besitzer || null) === (o.besitzer || null) && (!o.besitzer || y.eigen)); // KC-KERN-17
   arBlatt(`<h3>${x ? "✏️ Dokument ändern" : hinein ? `📥 In den Ordner von ${esc(o.titel)} legen` : einreichen ? `📥 Beitrag für „${esc(o.titel)}“ einreichen` : alt ? "🆕 Neue Fassung ablegen" : "📥 Dokument ablegen"}</h3>${alt ? `<p class="hinweis" style="margin:0 0 6px">Ersetzt <b>${esc(alt.titel)}</b>${alt.datum ? " vom " + esc(arTag(alt.datum)) : ""}. Die bisherige bleibt unter „Frühere Fassungen“.</p>` : ""}${hinein ? '<p class="hinweis" style="margin:0 0 6px">Erst sichtbar, wenn es angenommen wird.</p>' : einreichen ? '<p class="hinweis" style="margin:0 0 6px">Erst für alle sichtbar, wenn die Clubleitung den Beitrag annimmt. Danke fürs Mitmachen!</p>' : ""}
     ${x ? `<p class="hinweis" style="margin:0">${arDateiSym(x.mime)} ${esc(x.name || "")} · ${arGroesse(x.groesse)} · abgelegt von ${esc(x.von)}</p>` : `
     <div class="knoepfe"><button class="knopf" onclick="$('arDateiEin').click()">📄 Datei wählen</button><button class="knopf" onclick="$('arKameraEin').click()">📷 Papier fotografieren</button></div>

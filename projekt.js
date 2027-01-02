@@ -299,7 +299,7 @@
         "fb_hygiene",
         "fb_abwesenheit",
         "fb_rezepte",
-        "kommunikation"
+        "archiv"
       ]
     },
     "schulungen": [
@@ -433,6 +433,19 @@
           "Reinigung",
           "Hygiene-Liste in der App"
         ]
+      }
+    ],
+    "vorlagen": [
+      {
+        "_hinweis": "KC-KERN-17 (5.29.0, Hansi 02.01.2027): feste Anleitungen der App – erscheinen in jedem Shop-Ordner (shop + register) und im eigenen Ordner jedes Mitarbeiters (eigen = Register) zum Nachlesen.",
+        "id": "taylor-c706",
+        "titel": "Frozen-Yogurt-Maschine – Taylor C706 (Schnellanleitung)",
+        "text": "Schulungsfassung 01/2027 · 8 Seiten: Bedienung, Montage, Desinfektion, Zapfen, Reinigung, Störungen",
+        "datum": "2027-01-02",
+        "datei": "projekte/frooters/anleitungen/taylor-c706-schnellanleitung.pdf",
+        "shop": "anleitungen",
+        "register": "Maschinen",
+        "eigen": "Urkunden & Schulungen"
       }
     ],
     "organisation": {

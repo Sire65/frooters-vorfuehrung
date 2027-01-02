@@ -191,6 +191,29 @@ async function schDruckMitBild() { // für den Nachweis mit den Unterschriften n
   try { SCHU.liste = await api("fb_hyg_schul_liste", { standort: orgFiliale(), mitBild: true }, { warten: true }); } catch (e) { meldeFehler(e); return; }
   druckStarten("schulnachweis");
 }
+// KC-KERN-17 (5.29.0): aus dem Archiv – „Mein Ordner → Urkunden & Schulungen“ (eigener Nachweis) und „Shop → Hygiene → Schulungen & Belehrungen“
+async function schMeinNachweisOeffnen() {
+  try { SCHU.mein = await api("fb_hyg_schul_mein_nachweis", {}, { warten: true }); } catch (e) { meldeFehler(e); return; }
+  druckStarten("schulmein");
+}
+async function schNachweisOeffnen(sid) {
+  try { SCHU.liste = await api("fb_hyg_schul_liste", { standort: sid, mitBild: true }, { warten: true }); } catch (e) { meldeFehler(e); return; }
+  druckStarten("schulnachweis");
+}
+function schMeinDruck() {
+  const m = SCHU.mein; if (!m) return null;
+  const u = m.unterschrift, letzte = (m.verlauf || [])[0];
+  return { titel: m.belehrung ? "Nachweis Hygiene-Schulung und Belehrung § 43 IfSG" : "Nachweis Hygiene-Schulung", unter: `${m.name} · Stand ${new Date().toLocaleDateString("de-DE")}`, fuss: "Persönlicher Nachweis",
+    html: `<style>.schm td{padding:1.5mm 2mm;font-size:3.4mm;vertical-align:top;border-bottom:0.2mm solid #ddd}.schm{border-collapse:collapse;width:100%}</style>
+      <table class="schm"><tr><td style="width:45%">Name</td><td><b>${esc(m.name)}</b></td></tr>
+      <tr><td>Erstbelehrung Gesundheitsamt (§ 43 Abs. 1 IfSG)</td><td>${m.ifsg ? esc(schDatum(m.ifsg)) : "nicht eingetragen"}</td></tr>
+      <tr><td>Letzte Schulung / Belehrung</td><td>${letzte ? `${esc(schDatum(letzte.am))} · Fassung ${letzte.fassung}` : "noch nicht"}</td></tr>
+      <tr><td>Nächste fällig</td><td>${m.naechste ? esc(schDatum(m.naechste)) : "jetzt"}</td></tr></table>
+      ${u ? `<p style="font-size:3.2mm;margin-top:4mm">${esc(m.bestaetigung || "")}</p>${u.bild ? `<img src="${u.bild}" alt="Unterschrift" style="height:18mm;margin-top:2mm">` : `<p style="font-size:3.2mm"><i>auf der Papierliste der Filiale unterschrieben</i></p>`}
+        <p style="font-size:2.8mm;color:#555">Unterschrieben am ${esc(schDatum(String(u.am || "").slice(0, 10)))}</p>` : ""}
+      ${(m.verlauf || []).length > 1 ? `<p style="font-size:3mm;margin-top:4mm"><b>Frühere Schulungen:</b> ${m.verlauf.slice(1).map((v) => `${esc(schDatum(v.am))} (Fassung ${v.fassung}, ${v.art === "papier" ? "Papier" : "App"})`).join(" · ")}</p>` : ""}
+      <p style="font-size:2.8mm;margin-top:3mm"><b>Inhalte:</b> ${esc((m.themen || []).join(" · "))}</p>` };
+}
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-schp]"); if (!b || !b.closest("#schPapierBlatt")) return;
   const pid = b.dataset.p, sid = orgFiliale();

@@ -1,5 +1,5 @@
 // KC-KERN-7 (5.12.0): Programmteil „Vorführung“ (Paket Filialbetrieb) – AUTOMATISCH GEBAUT mit node tools/kern/fb-teil.mjs aus
-// supabase/functions/kc-club/org.js, supabase/functions/kc-club/fb-logik.js, supabase/functions/kc-club/fb-beispiel.js, supabase/functions/kc-club/fb-aktionen.js, supabase/functions/kc-club/personal.js, supabase/functions/kc-club/fb-vorfuehrung.js.
+// supabase/functions/kc-club/org.js, supabase/functions/kc-club/fb-logik.js, supabase/functions/kc-club/fb-beispiel.js, supabase/functions/kc-club/fb-aktionen.js, supabase/functions/kc-club/personal.js, supabase/functions/kc-club/shopordner.js, supabase/functions/kc-club/fb-vorfuehrung.js.
 // Nicht von Hand ändern (der Test vergleicht). Läuft nur in der Vorführung: Beispieldaten im Gerät, keine Anfrage an einen Server.
 // Jedes Modul hat seinen eigenen Bereich; nach außen geht nur vorfErzeugen().
 // ===== supabase/functions/kc-club/org.js =====
@@ -2260,6 +2260,15 @@ const M_fb_aktionen = (() => {
   await ctx.protokoll("fb_ifsg_bescheinigung", { person: pid, datum });
   return { ok: true };
 }
+// KC-KERN-17 (5.29.0): mein eigener Nachweis (für „Mein Ordner“ → Urkunden & Schulungen) – nur die eigene Person, mit eigener Unterschrift
+  async function schulMeinNachweis(ctx, p) {
+  const { o, s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  const pd = ((await ctx.sp.lesen("personal", { person: pid }))[0] || {}).daten || {};
+  return { ok: true, name: (o.namen || {})[pid] || "", titel: s.titel, bestaetigung: (d.unterschrift || {}).text || s.bestaetigung, themen: s.themen, belehrung: s.belehrung,
+    verlauf: (d.verlauf || []).slice().reverse(), unterschrift: d.unterschrift ? { art: d.unterschrift.art || (d.unterschrift.papier ? "papier" : "app"), am: d.unterschrift.am, bild: d.unterschrift.bild || null } : null,
+    bestanden: d.bestanden || null, naechste: d.bestanden ? plusMonate(d.bestanden, s.wiederholung_monate) : null, ifsg: pd.ifsg || "" };
+}
 // Bescheinigung Gesundheitsamt: fehlt · zu alt (mehr als 3 Monate vor Arbeitsbeginn) · ok
   function ifsgLage(ifsg, eintritt) {
   if (!ifsg) return "fehlt";
@@ -2335,6 +2344,7 @@ const M_fb_aktionen = (() => {
   fb_hyg_schul_stand: schulStand, fb_hyg_schul_spaeter: schulSpaeter, fb_hyg_schul_start: schulStart, fb_hyg_schul_gesehen: schulGesehen, fb_hyg_schul_quiz: schulQuiz,
   fb_hyg_schul_antworten: schulAntworten, fb_hyg_schul_liste: schulListe, fb_hyg_schul_katalog: schulKatalogSetzen, // KC-KERN-15 (5.27.0)
   fb_hyg_schul_unterschrift: schulUnterschrift, fb_hyg_schul_papier: schulPapier, fb_hyg_schul_bescheinigung: schulBescheinigung, // KC-KERN-16
+  fb_hyg_schul_mein_nachweis: schulMeinNachweis, // KC-KERN-17
   fb_rz_liste: rzListe, fb_rz_rezept: rzRezept, fb_rz_quiz: rzQuiz, fb_rz_entwurf: rzEntwurf, fb_rz_freigaben: rzFreigaben, fb_rz_freigeben: rzFreigeben,
 };
   async function fbAktion(a, p, ctx) {
@@ -2545,6 +2555,47 @@ const M_personal = (() => {
 return { orgStamm, orgDarunter, PersFehler, PERSONAL_FELDER, PERSONAL_KEYS, spaltenVorschlag, PERSONAL_ARTEN, artFinden, PERSONAL_ROLLEN, rolleFinden, datumLesen, zeilePruefen, vorschau, PERSONAL_AKTIONEN, personalAktion, stammOderKuenftig };
 })();
 
+// ===== supabase/functions/kc-club/shopordner.js =====
+const M_shopordner = (() => {
+"use strict";
+// KC-KERN-17 (5.29.0, Hansi 02.01.2027 „Baue ins Büro ein pro Shop: Hygiene, Register Schulungen-Belehrungen. Einen Ordner Anleitungen, dort Register
+// Maschinen (Kurzanleitungen zu den Maschinen), dann einen für Dienstpläne, einen für Mitarbeiter. Die Dokumente, die die Personen betreffen (Belehrungen,
+// Schulungen, Nachweise), sollen jedem Mitarbeiter in seinem eigenen Ordner zur Verfügung stehen. Allgemeine, die jeder sehen kann, und private pro Mitglied“):
+// Ordner je Shop im bestehenden Archiv (kc_club_archiv_ordner + einheit_id/shop_art) – kein zweites Archiv. Rechte aus der Organisation (org.js):
+// sehen = wer den Shop sehen darf (Team, Leitung darüber, Qualität/Extern); „Mitarbeiter“ nur Leitung (auch Vertretung) und Personalabteilung.
+// ablegen/pflegen = Leitung des Shops (Shopleitung, Vertretung, Bezirk, Zentrale); im Ordner Hygiene auch die Hygienebeauftragte.
+// Dieselben Regeln auf dem Server (index.ts) und in der Vorführung (fb-vorfuehrung.js). Registry statt fester Stellen im Code (AGENTS Regel 4).
+  const { orgDarfSehen, orgRollenIn, orgRolleGilt } = M_org;
+  const { fbRolle, FB_LEITUNG } = M_fb_aktionen;
+
+  const SHOP_ORDNER = {
+  hygiene: { titel: "Hygiene", sym: "🧼", farbe: 3, register: ["Schulungen & Belehrungen", "Tageslisten & Berichte", "Sonstiges"], sehen: "team", hygiene: true },
+  anleitungen: { titel: "Anleitungen", sym: "📚", farbe: 8, register: ["Maschinen", "Sonstiges"], sehen: "team" },
+  dienstplaene: { titel: "Dienstpläne", sym: "📅", farbe: 5, register: ["Dienstpläne", "Sonstiges"], sehen: "team" },
+  mitarbeiter: { titel: "Mitarbeiter", sym: "👥", farbe: 7, register: ["Unterlagen", "Sonstiges"], sehen: "leitung" },
+};
+  const SHOP_ARTEN = Object.keys(SHOP_ORDNER);
+// o = { baum, zuordnungen, rollen } (wie fb-aktionen orgLage) · sid = einheit_id des Shops
+  function shopRecht(o, pid, sid, art, tag, admin = false) {
+  const def = SHOP_ORDNER[art];
+  if (!def) return { sehen: false, pflegen: false };
+  if (admin) return { sehen: true, pflegen: true };
+  const rolle = fbRolle(o, pid, sid, tag), leitung = FB_LEITUNG.includes(rolle);
+  const personal = orgRollenIn(o.baum, o.rollen, pid, sid, tag).includes("personal");
+  const hygiene = !!def.hygiene && orgRolleGilt(o.baum, o.rollen, pid, sid, "hygiene", tag);
+  const sehen = def.sehen === "leitung" ? leitung || personal : leitung || personal || orgDarfSehen(o.baum, o.zuordnungen, o.rollen, pid, sid, tag);
+  return { sehen: !!sehen, pflegen: leitung || hygiene };
+}
+// welche Shop-Ordner es geben muss: jeder aktive Standort × jede Art
+  function shopSoll(baum) {
+  if (!baum || baum.leer) return [];
+  const r = [];
+  for (const e of baum.einheiten.values()) if (e.art === "standort" && e.aktiv !== false) for (const art of SHOP_ARTEN) r.push({ einheit_id: e.einheit_id, name: e.name, art });
+  return r;
+}
+return { SHOP_ORDNER, SHOP_ARTEN, shopRecht, shopSoll };
+})();
+
 // ===== supabase/functions/kc-club/fb-vorfuehrung.js =====
 const M_fb_vorfuehrung = (() => {
 "use strict";
@@ -2558,6 +2609,7 @@ const M_fb_vorfuehrung = (() => {
   const { orgAusProfil, orgBaum, orgMeineStandorte, orgRollenIn, orgDarfVerwalten, orgStamm, ORG_ROLLEN } = M_org;
   const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt, schulKatalogPruefen } = M_fb_aktionen;
   const { personalAktion, PersFehler, stammOderKuenftig } = M_personal; // KC-KERN-13
+  const { SHOP_ORDNER, shopRecht, shopSoll } = M_shopordner; // KC-KERN-17
 
   const VORF_STAND = 4; // KC-KERN-16 (5.28.0): 4 = + Bescheinigung Gesundheitsamt, erste Belehrungen · 3 = + Pflicht-Schulung aus dem Profil (5.27.0) · 2 = KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
   const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "hygiene_extern", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "shopleitung_v" }; // KC-KERN-11: Vertretung, Hygiene extern
@@ -2730,6 +2782,29 @@ const M_fb_vorfuehrung = (() => {
     aendern: async (id, p, _a, re) => { await persSchreiben(id, p, re); },
     zugang: async (id) => `(Vorführung) persönlicher Link für ${daten.org.namen[id] || id} – im echten Betrieb: https://…/?k=…`,
     zugangStand: async (ids) => Object.fromEntries(ids.map((id) => [id, /^VF-N/.test(id) ? "offen" : "aktiv"])) });
+  // KC-KERN-17 (5.29.0): Archiv in der Vorführung – eigener Ordner, Ordner je Shop (Rechte wie auf dem Server, shopordner.js), ein Ordner für alle,
+  // automatische Nachweise. Hochladen gibt es hier nicht (keine Dateien im Gerät).
+  async function archivVorf() {
+    const o = daten.org, t = zeit().heute, lage = { baum: orgBaum(o.einheiten), zuordnungen: o.zuordnungen, rollen: o.rollen }, jahr = Number(t.slice(0, 4));
+    const REG = ["Urkunden & Schulungen", "Rechnungen", "Dienste", "Meldungen", "Fotos", "Sonstiges"];
+    const basis = { art: "sonstiges", jahr, nur_vorstand: false, einreichen: false, kennung: null, einleitung: null, anzahl: 0, pruefung: 0, dauerhaft: true };
+    const ordner = [{ ...basis, id: "veigen", titel: o.namen[personId] || "Mein Ordner", farbe: 6, register: REG, besitzer: personId, eigen: true, dauerhaft: false, freigaben: [] },
+      { ...basis, id: "vallgemein", titel: "Allgemein", farbe: 1, register: ["Aushänge", "Formulare", "Sonstiges"], sym: "📢", besitzer: null, eigen: false,
+        einleitung: "Für alle im Unternehmen – z. B. Aushänge und Formulare." }];
+    const auto = [];
+    for (const x of shopSoll(lage.baum)) {
+      const r = shopRecht(lage, personId, x.einheit_id, x.art, t); if (!r.sehen) continue;
+      const d = SHOP_ORDNER[x.art];
+      ordner.push({ ...basis, id: `vshop:${x.einheit_id}:${x.art}`, titel: d.titel, farbe: d.farbe, register: d.register, sym: d.sym, besitzer: null, eigen: false, shop: { id: x.einheit_id, name: x.name, art: x.art }, pflegen: r.pflegen });
+      if (x.art === "hygiene" && r.pflegen) auto.push({ art: "schulnachweis", id: x.einheit_id, titel: `Nachweis Belehrung § 43 IfSG & Hygiene-Schulung – ${x.name}`, datum: t, text: "aktuelle Liste mit Unterschriften", ziel: `shop:${x.einheit_id}:hygiene`, register: "Schulungen & Belehrungen" });
+    }
+    for (const z of await sp.lesen("schulung", { person: personId })) for (const v of z.daten?.verlauf || [])
+      auto.push({ art: "schulung", id: `${z.daten.schulung}|${v.am}`, titel: v.belehrung ? "Nachweis Hygiene-Schulung + Belehrung § 43 IfSG" : "Nachweis Hygiene-Schulung", datum: v.am,
+        text: `Fassung ${v.fassung} · ${v.art === "papier" ? "auf Papier unterschrieben" : "in der App unterschrieben"}`, ziel: "eigen", register: "Urkunden & Schulungen" });
+    return { ...leereAntwort("archiv_liste"), darf: false, vorstand: false, ich: personId, arten: { sonstiges: { t: "Sonstiges", sym: "🗂️", register: ["Sonstiges"] } }, feste: {},
+      papierkorbTage: 30, fassungen: {}, speicher: { belegt: 0, grenze: 50 * 1024 * 1024 }, register: REG, freigabeMaxTage: 365, personen: [], gruppen: [], ordner, dokumente: [],
+      auto: auto.sort((a, b) => String(b.datum).localeCompare(String(a.datum))), alben: [], autoWeg: [] };
+  }
   function orgMeine() {
     const o = daten.org, baum = orgBaum(o.einheiten), t = zeit().heute, pid = personId;
     const standorte = orgMeineStandorte(baum, o.zuordnungen, pid, t).map((s) => ({ id: s.einheit_id, wie: s.wie, rollen: orgRollenIn(baum, o.rollen, pid, s.einheit_id, t),
@@ -2752,6 +2827,8 @@ const M_fb_vorfuehrung = (() => {
         try { return await personalAktion(aktion, p, persCtx()); }
         catch (e) { if (e instanceof PersFehler) throw Object.assign(new Error(e.message), { status: e.status }); throw e; }
       }
+      if (aktion === "archiv_liste") return await archivVorf(); // KC-KERN-17
+      if (/^archiv_(hochladen|ordner_speichern|aendern|freigeben)$/.test(aktion)) throw Object.assign(new Error("In der Vorführung lassen sich keine Dokumente ablegen – im echten Betrieb legt die Leitung hier Anleitungen, Dienstpläne und Nachweise ab."), { status: 409 });
       if (/^fb_/.test(aktion)) {
         try { return await fbAktion(aktion, p, ctx()); }
         catch (e) { if (e instanceof FbFehler) throw Object.assign(new Error(e.message), { status: e.status }); throw e; }
