@@ -397,7 +397,7 @@ const M_fb_logik = (() => {
   { id: "kasse", name: "Kasse" }, { id: "schluessel", name: "Schlüssel / Tresor" }, { id: "fuehrerschein", name: "Führerschein (Road Runner)" },
 ];
 // Grenzen aus den Einstellungen; die Werte sind vorläufig und werden vom Steuerberater bestätigt (bis dahin nur Warnung).
-  const GRENZEN_STANDARD = { minijobEuro: 603, kurzfristigTage: 70, jugendTagMin: 480, jugendWocheStd: 40, jugendBis: "20:00", jugendBis16: "22:00", werkstudentStd: 20 };
+  const GRENZEN_STANDARD = { ruheMin: 660, minijobEuro: 603, kurzfristigTage: 70, jugendTagMin: 480, jugendWocheStd: 40, jugendBis: "20:00", jugendBis16: "22:00", werkstudentStd: 20 };
   function grenzen(state) { return { ...GRENZEN_STANDARD, ...((state.parameter || {}).grenzen || {}) }; }
   function istJugendlich(p) { return !!p.unter18; }
   function darfUeberschreiten(p) {
@@ -446,6 +446,15 @@ const M_fb_logik = (() => {
     if (woche_ > g.jugendWocheStd) h.push(`Jugendschutz: über ${g.jugendWocheStd} Std. in der Woche`);
     const tage = new Set(woche(montag(datum)).filter((t) => schichtenAm(state, t, (x) => x.personId === p.id).length)); tage.add(datum);
     if (tage.size > 5) h.push("Jugendschutz: mehr als 5 Tage in der Woche");
+  }
+  // KC-KERN-19 (5.31.0): Ruhezeit zwischen zwei Diensten (§ 5 ArbZG, 11 Std.) – Vortag und Folgetag
+  if (zeit) {
+    const ruhe = g.ruheMin || 660;
+    const vor = schichtenAm(state, plusTage(datum, -1), (x) => x.personId === p.id && !ohne.includes(x.id)).map((x) => planZeit(state, x)).filter(Boolean);
+    const nach = schichtenAm(state, plusTage(datum, 1), (x) => x.personId === p.id && !ohne.includes(x.id)).map((x) => planZeit(state, x)).filter(Boolean);
+    const vorEnde = vor.length ? Math.max(...vor.map((z) => z.ende)) : null, nachStart = nach.length ? Math.min(...nach.map((z) => z.start)) : null;
+    if (vorEnde != null && zeit.start + 1440 - vorEnde < ruhe) h.push(`Ruhezeit: nur ${Math.floor((zeit.start + 1440 - vorEnde) / 60)} Std. nach dem Vortag (mind. ${ruhe / 60})`);
+    if (nachStart != null && nachStart + 1440 - zeit.ende < ruhe) h.push(`Ruhezeit: nur ${Math.floor((nachStart + 1440 - zeit.ende) / 60)} Std. bis zum Folgetag (mind. ${ruhe / 60})`);
   }
   if (p.beschaeftigung === "kurzfristig" && !amTag.length) {
     const n = arbeitstageImJahr(state, p.id, datum.slice(0, 4)) + 1;
@@ -541,20 +550,22 @@ const M_fb_logik = (() => {
   return (state.wuensche || []).find((w) => w.personId === personId && w.datum === datum);
 }
 // Wer kommt für eine Schicht in Frage? Mit Gründen, damit die Shopleitung sieht, warum jemand fehlt.
-  function kandidaten(state, filialeId, datum, schichtId) {
+// KC-KERN-19 (5.31.0): zeitVorgabe = frei gewählte Zeit { start, ende } (Minuten), ohneId = eigener Eintrag beim Ändern (zählt nicht mit)
+  function kandidaten(state, filialeId, datum, schichtId, zeitVorgabe, ohneId) {
   const f = state.filialen.find((x) => x.id === filialeId);
-  const z = f && schichtZeit(f, datum, schichtId);
+  const z = zeitVorgabe || (f && schichtZeit(f, datum, schichtId));
+  const frei = !!zeitVorgabe;
   const mo = montag(datum);
   return (state.personen || []).filter((p) => darfInFiliale(p, filialeId)).map((p) => {
     const gruende = [];
     let moeglich = true;
     const abw = abwesenheitAm(state, p.id, datum);
     if (abw) { moeglich = false; gruende.push(abw.art === "krank" ? "krank" : "Urlaub"); }
-    const schon = schichtenAm(state, datum, (s) => s.personId === p.id);
+    const schon = schichtenAm(state, datum, (s) => s.personId === p.id && s.id !== ohneId);
     for (const s of schon) {
       const f2 = state.filialen.find((x) => x.id === s.filiale);
       const z2 = planZeit(state, s);
-      if (s.filiale === filialeId && s.schicht === schichtId) { moeglich = false; gruende.push("schon eingeteilt"); }
+      if (!frei && s.filiale === filialeId && s.schicht === schichtId) { moeglich = false; gruende.push("schon eingeteilt"); }
       else if (z && z2 && z2.start < z.ende && z.start < z2.ende) { moeglich = false; gruende.push(`schon ${f2.kurz || f2.name}`); }
       else if (s.filiale !== filialeId) gruende.push(`am Tag auch in ${f2.kurz || f2.name}`);
     }
@@ -566,12 +577,13 @@ const M_fb_logik = (() => {
     let punkte = 0;
     if (w) {
       if (w.art === "nicht") { moeglich = false; gruende.push("kann nicht (Wunsch)"); }
-      else if (w.schicht && w.schicht !== "egal" && w.schicht !== schichtId) { punkte -= 2; gruende.push(`wünscht ${schicht(w.schicht).name}`); }
+      else if (w.schicht && w.schicht !== "egal" && w.schicht !== (schichtId || zeitArt(z))) { punkte -= 2; gruende.push(`wünscht ${schicht(w.schicht).name}`); }
       else if (w.art === "moechte") { punkte += 3; gruende.push("möchte"); }
       else if (w.art === "kann") { punkte += 1; gruende.push("kann"); }
     }
-    const stand = stundenStand(state, p, datum, z ? z.ende - z.start : 0);
-    const std = stundenInWoche(state, p.id, mo);
+    const eigenMin = ohneId ? (() => { const a = (state.plan || []).find((x) => x.id === ohneId); const za = a && planZeit(state, a); return za ? za.ende - za.start : 0; })() : 0;
+    const stand = stundenStand(state, p, datum, (z ? z.ende - z.start : 0) - eigenMin);
+    const std = stundenInWoche(state, p.id, mo) - eigenMin / 60;
     const je = stand.einheit === "monat" ? "im Monat" : "in der Woche";
     if (stand.ueber && !stand.ueberGrenze) gruende.push(`über Umfang, erlaubt bis +${stand.erlaubt} Std. (${stand.neu} von ${stand.soll})`);
     else if (stand.soll && stand.ist >= stand.grenze) { punkte -= 3; gruende.push(`Stunden voll: ${stand.ist} von ${stand.soll} Std. ${je}`); }
@@ -579,7 +591,7 @@ const M_fb_logik = (() => {
     // Festes Einsatzprofil: Abweichungen nur mit Rückfrage, der Planvorschlag hält sich daran
     const profil = profilPruefen(p, datum, z, schichtId);
     if (profil.length) { punkte -= 5; gruende.push("Profil: " + profil.join(", ")); }
-    const gesetz = gesetzHinweise(state, p, datum, z);
+    const gesetz = gesetzHinweise(state, p, datum, z, ohneId ? [ohneId] : undefined);
     if (gesetz.length) { punkte -= 3; gruende.push(...gesetz); }
     if (bereitschaftAm(state, p, datum, z)) { punkte += 2; gruende.push("in Bereitschaft"); }
     if (p.stammfiliale !== filialeId) { punkte -= 1; gruende.push("Springer"); }
@@ -685,6 +697,21 @@ const M_fb_logik = (() => {
     r.push({ datum, filiale: filialeId, von: sl.m, bis: sl.m + 30, status: sl.status, gruende: sl.gruende, soll: sl.bedarf.gesamt, ist: sl.zahl.gesamt, schluessel });
   }
   return r;
+}
+// KC-KERN-19: frühe oder späte Zeit (für Wünsche „früh/spät“ und Einsatzprofile) – Beginn vor 13 Uhr = früh
+  function zeitArt(z) { return z ? (z.start < 13 * 60 ? "frueh" : "spaet") : null; }
+// KC-KERN-19: frei gewählte Zeit prüfen: 15-Minuten-Raster, 1–10 Std., höchstens 2 Std. vor Öffnung bis 2 Std. nach Ladenschluss
+  function freieZeitPruefen(filiale, datum, von, bis) {
+  const o = filiale && oeffnung(filiale, datum);
+  if (!o) return { fehler: "An dem Tag ist die Filiale geschlossen." };
+  if (!/^\d{2}:\d{2}$/.test(String(von || "")) || !/^\d{2}:\d{2}$/.test(String(bis || ""))) return { fehler: "Bitte Beginn und Ende wählen." };
+  const start = zeitZuMin(von), ende = zeitZuMin(bis);
+  if (start % 15 || ende % 15) return { fehler: "Bitte in Viertelstunden (z. B. 10:15)." };
+  if (ende <= start) return { fehler: "Das Ende muss nach dem Beginn liegen." };
+  if (ende - start < 60) return { fehler: "Ein Dienst dauert mindestens 1 Stunde." };
+  if (ende - start > 600) return { fehler: "Ein Dienst dauert höchstens 10 Stunden." };
+  if (start < o.auf - 120 || ende > o.zu + 120) return { fehler: `Bitte zwischen ${minZuZeit(Math.max(0, o.auf - 120))} und ${minZuZeit(Math.min(1440, o.zu + 120))} Uhr.` };
+  return { zeit: { start, ende } };
 }
 // Welche Schicht deckt einen Zeitraum am besten ab (für „+ einteilen“ aus der Lückenliste)?
   function passendeSchicht(filiale, datum, von, bis) {
@@ -1169,7 +1196,7 @@ const M_fb_logik = (() => {
   }
   return fragen;
 }
-return { TAGE, TAG_NAME, SCHICHTEN, ROLLEN, UEBERGREIFEND, iso, ausIso, plusTage, wochentag, montag, woche, minZuZeit, zeitZuMin, datumKurz, zwischen, oeffnung, schicht, schichtZeit, bedarf, istLeitung, darfInFiliale, filialenVon, abwesenheitAm, ABW_ARTEN, abwArt, abwGilt, urlaubsTage, urlaubskonto, stundenImMonat, stundenStand, BESCHAEFTIGUNG, beschaeftigung, EINSATZ_ZEIT, QUALI, GRENZEN_STANDARD, grenzen, darfUeberschreiten, profilPruefen, inBereitschaft, bereitschaftAm, arbeitstageImJahr, gesetzHinweise, qualiAblauf, IMPORT_SPALTEN, csvZeilen, mitarbeiterImport, planZeit, teilPruefen, tauschPruefen, tauschAusfuehren, matrixTyp, bedarfBloecke, slotPruefen, besetzungTag, besetzungsLuecken, passendeSchicht, schichtenAm, stundenInWoche, wunschAm, kandidaten, abdeckung, planVorschlag, betroffeneSchichten, tabletLeute, PIN_VERSUCHE, PIN_SPERRE_MS, pinPruefen, pinGueltig, stempelAm, stempelStatus, stempelSumme, arbeitszeitHinweise, stundenliste, csv, WOCHEN_JE_MONAT, monatsuebersicht, regelGilt, geraeteFuer, zustaendig, pruefeWert, bewerte, tagesliste, tagesSumme, allergeneVon, spurenVon, mengeFuer, quiz, zufall, mischen, FREIGABE_ROLLEN_REZEPT, zutatFinden, zutatAllergene, allergeneAktualisieren, zutatenZeilen, entwurfSpeichern, ungepruefteZutaten, freigabePruefen, freigeben, entwurfVerwerfen, offeneFreigaben, aenderungen, rezepteFreigegeben };
+return { TAGE, TAG_NAME, SCHICHTEN, ROLLEN, UEBERGREIFEND, iso, ausIso, plusTage, wochentag, montag, woche, minZuZeit, zeitZuMin, datumKurz, zwischen, oeffnung, schicht, schichtZeit, bedarf, istLeitung, darfInFiliale, filialenVon, abwesenheitAm, ABW_ARTEN, abwArt, abwGilt, urlaubsTage, urlaubskonto, stundenImMonat, stundenStand, BESCHAEFTIGUNG, beschaeftigung, EINSATZ_ZEIT, QUALI, GRENZEN_STANDARD, grenzen, darfUeberschreiten, profilPruefen, inBereitschaft, bereitschaftAm, arbeitstageImJahr, gesetzHinweise, qualiAblauf, IMPORT_SPALTEN, csvZeilen, mitarbeiterImport, planZeit, teilPruefen, tauschPruefen, tauschAusfuehren, matrixTyp, bedarfBloecke, slotPruefen, besetzungTag, besetzungsLuecken, passendeSchicht, schichtenAm, stundenInWoche, wunschAm, kandidaten, abdeckung, zeitArt, freieZeitPruefen, planVorschlag, betroffeneSchichten, tabletLeute, PIN_VERSUCHE, PIN_SPERRE_MS, pinPruefen, pinGueltig, stempelAm, stempelStatus, stempelSumme, arbeitszeitHinweise, stundenliste, csv, WOCHEN_JE_MONAT, monatsuebersicht, regelGilt, geraeteFuer, zustaendig, pruefeWert, bewerte, tagesliste, tagesSumme, allergeneVon, spurenVon, mengeFuer, quiz, zufall, mischen, FREIGABE_ROLLEN_REZEPT, zutatFinden, zutatAllergene, allergeneAktualisieren, zutatenZeilen, entwurfSpeichern, ungepruefteZutaten, freigabePruefen, freigeben, entwurfVerwerfen, offeneFreigaben, aenderungen, rezepteFreigegeben };
 })();
 
 // ===== supabase/functions/kc-club/fb-beispiel.js =====
@@ -1552,12 +1579,22 @@ const M_fb_aktionen = (() => {
       return { id: sch.id, name: sch.name, zeit: zeitText(z), soll: ab.soll, ist: sichtbar ? ab.ist : null, ampel: leitung ? ab.ampel : null, eintraege };
     }).filter(Boolean);
     const w = L.wunschAm(state, ctx.ich.person_id, datum);
-    return { datum, kurz: L.datumKurz(datum), offen: !!o, auf: o ? L.minZuZeit(o.auf) : null, zu: o ? L.minZuZeit(o.zu) : null, ort: o?.ort || null, schichten,
+    // KC-KERN-19 (5.31.0): alle Dienste des Tages mit freier Zeit (Raster Personen × Tage) und für die Leitung die Tageskurve in halben Stunden
+    const alle = sichtbar && o ? L.schichtenAm(state, datum, (s) => s.filiale === sid && s.personId).map((s) => { const z = L.planZeit(state, s);
+      return { id: s.id, personId: s.personId, name: name(s.personId), von: z ? L.minZuZeit(z.start) : "", bis: z ? L.minZuZeit(z.ende) : "", std: z ? Math.round((z.ende - z.start) / 6) / 10 : 0,
+        quelle: s.quelle || "", abwesend: !!L.abwesenheitAm(state, s.personId, datum), ich: s.personId === ctx.ich.person_id }; }).sort((a, b) => a.von.localeCompare(b.von) || a.name.localeCompare(b.name, "de")) : [];
+    const kurve = leitung && o ? L.besetzungTag(state, sid, datum).slots.map((x) => ({ m: L.minZuZeit(x.m), ist: x.zahl.gesamt, soll: x.bedarf ? x.bedarf.gesamt : null, status: x.status })) : [];
+    return { datum, kurz: L.datumKurz(datum), offen: !!o, auf: o ? L.minZuZeit(o.auf) : null, zu: o ? L.minZuZeit(o.zu) : null, ort: o?.ort || null, schichten, alle, kurve,
       meinWunsch: w ? { art: w.art, schicht: w.schicht || "egal", notiz: w.notiz || "" } : null,
       luecken: leitung ? L.besetzungsLuecken(state, sid, datum).map((x) => ({ von: L.minZuZeit(x.von), bis: L.minZuZeit(x.bis), status: x.status, gruende: x.gruende })) : [] };
   });
   const r = { ok: true, standort: sid, name: e.name, montag: mo, rolle, rolleName: FB_ROLLEN_NAME[rolle], leitung, freigegeben: !!fr, freigabe: fr ? { am: fr.am, von: name(fr.von) } : null, sichtbar, tage,
     schichtArten: L.SCHICHTEN.map((s) => ({ id: s.id, name: s.name })) };
+  if (leitung) { // KC-KERN-19: häufige Zeiten dieser Filiale (zum schnellen Wählen) – die letzten Wochen, dazu Früh/Spät
+    const n = new Map();
+    for (const s of state.plan) if (s.filiale === sid) { const t = zeitText(L.planZeit(state, s)); if (t) n.set(t, (n.get(t) || 0) + 1); }
+    r.zeiten = [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]).slice(0, 8);
+  }
   if (leitung) {
     const leute = state.personen.filter((x) => L.darfInFiliale(x, sid));
     r.team = leute.map((x) => { const st = L.stundenStand(state, x, mo, 0);
@@ -1588,20 +1625,45 @@ const M_fb_aktionen = (() => {
   await ctx.protokoll("fb_vorschlag", { standort: sid, montag: mo, neu: heute.length });
   return { ok: true, neu: heute.length };
 }
+// KC-KERN-19 (5.31.0, Hansi „Ganz frei“): einteilen mit frei gewählter Zeit (von/bis) – ohne von/bis wie bisher nach Schicht (früh/spät)
   async function schichtSetzen(ctx, p) {
-  const sid = txt(p.standort, 41), datum = tagPruefen(p.datum), sch = txt(p.schicht, 10), pid = txt(p.person, 64);
+  const sid = txt(p.standort, 41), datum = tagPruefen(p.datum), pid = txt(p.person, 64);
   await zugang(ctx, sid, FB_LEITUNG);
-  if (!L.SCHICHTEN.some((s) => s.id === sch)) throw new FbFehler("Unbekannte Schicht.");
+  if (datum < ctx.heute) throw new FbFehler("Vergangene Tage lassen sich nicht mehr planen.");
   const { state } = await zustand(ctx, datum, datum);
   const f = state.filialen.find((x) => x.id === sid);
-  if (!L.schichtZeit(f, datum, sch)) throw new FbFehler("An dem Tag ist die Filiale geschlossen.");
-  const k = L.kandidaten(state, sid, datum, sch).find((x) => x.person.id === pid);
+  let sch = txt(p.schicht, 10), zeit = null;
+  if (p.von || p.bis) {
+    const r = L.freieZeitPruefen(f, datum, p.von, p.bis); if (r.fehler) throw new FbFehler(r.fehler);
+    zeit = r.zeit; sch = L.zeitArt(zeit);
+  } else {
+    if (!L.SCHICHTEN.some((s) => s.id === sch)) throw new FbFehler("Unbekannte Schicht.");
+    if (!L.schichtZeit(f, datum, sch)) throw new FbFehler("An dem Tag ist die Filiale geschlossen.");
+  }
+  const k = L.kandidaten(state, sid, datum, sch, zeit).find((x) => x.person.id === pid);
   if (!k) throw new FbFehler("Diese Person darf in der Filiale nicht eingesetzt werden.");
   if (!k.moeglich) throw new FbFehler("Geht nicht: " + k.gruende.join(", "));
-  const s = { id: ctx.neueId(), filiale: sid, datum, schicht: sch, personId: pid, quelle: "hand" };
+  const s = { id: ctx.neueId(), filiale: sid, datum, schicht: sch, personId: pid, quelle: "hand", ...(zeit ? { zeit } : {}) };
   await ctx.sp.schreiben([zuZeile("schicht", s)]);
-  if (await freigegeben(ctx, sid, L.montag(datum))) await mitteilen(ctx, [pid], "📅 Neuer Dienst", `${L.datumKurz(datum)} ${zeitText(L.schichtZeit(f, datum, sch))} – ${f.name}`);
+  if (await freigegeben(ctx, sid, L.montag(datum))) await mitteilen(ctx, [pid], "📅 Neuer Dienst", `${L.datumKurz(datum)} ${zeitText(L.planZeit(state, s))} – ${f.name}`);
   return { ok: true, id: s.id, hinweise: k.gruende };
+}
+// KC-KERN-19: Zeit eines Dienstes ändern (gleiche Person, gleicher Tag) – Prüfung ohne den eigenen Eintrag
+  async function schichtAendern(ctx, p) {
+  const id = txt(p.id, 64), alt = (await ctx.sp.lesen("schicht", { ids: [id] }))[0];
+  if (!alt) throw new FbFehler("Diesen Dienst gibt es nicht (mehr).", 404);
+  const sid = alt.standort_id, datum = alt.datum;
+  await zugang(ctx, sid, FB_LEITUNG);
+  if (datum < ctx.heute) throw new FbFehler("Vergangene Tage lassen sich nicht mehr ändern.");
+  const { state } = await zustand(ctx, datum, datum);
+  const f = state.filialen.find((x) => x.id === sid), r = L.freieZeitPruefen(f, datum, p.von, p.bis); if (r.fehler) throw new FbFehler(r.fehler);
+  const sch = L.zeitArt(r.zeit), k = L.kandidaten(state, sid, datum, sch, r.zeit, id).find((x) => x.person.id === alt.person_id);
+  if (!k) throw new FbFehler("Diese Person darf in der Filiale nicht eingesetzt werden.");
+  if (!k.moeglich) throw new FbFehler("Geht nicht: " + k.gruende.join(", "));
+  const s = { ...zuObj(alt), schicht: sch, zeit: r.zeit, quelle: "hand" };
+  await ctx.sp.schreiben([zuZeile("schicht", s)]);
+  if (await freigegeben(ctx, sid, L.montag(datum))) await mitteilen(ctx, [alt.person_id], "📅 Dienst geändert", `${L.datumKurz(datum)} jetzt ${zeitText(r.zeit)} – ${f.name}`);
+  return { ok: true, hinweise: k.gruende };
 }
   async function schichtLoeschen(ctx, p) {
   const id = txt(p.id, 64), z = (await ctx.sp.lesen("schicht", { ids: [id] }))[0];
@@ -1613,10 +1675,12 @@ const M_fb_aktionen = (() => {
   return { ok: true };
 }
   async function kandidatenListe(ctx, p) {
-  const sid = txt(p.standort, 41), datum = tagPruefen(p.datum), sch = txt(p.schicht, 10);
+  const sid = txt(p.standort, 41), datum = tagPruefen(p.datum);
   await zugang(ctx, sid, FB_LEITUNG);
   const { state } = await zustand(ctx, datum, datum);
-  return { ok: true, kandidaten: L.kandidaten(state, sid, datum, sch).map((k) => ({ id: k.person.id, name: k.person.name, moeglich: k.moeglich, gruende: k.gruende })) };
+  let sch = txt(p.schicht, 10), zeit = null;
+  if (p.von || p.bis) { const r = L.freieZeitPruefen(state.filialen.find((x) => x.id === sid), datum, p.von, p.bis); if (r.fehler) throw new FbFehler(r.fehler); zeit = r.zeit; sch = L.zeitArt(zeit); } // KC-KERN-19
+  return { ok: true, kandidaten: L.kandidaten(state, sid, datum, sch, zeit, txt(p.ohne, 64) || undefined).map((k) => ({ id: k.person.id, name: k.person.name, moeglich: k.moeglich, gruende: k.gruende, stunden: k.stand })) };
 }
   async function wocheFreigeben(ctx, p) {
   const sid = txt(p.standort, 41), mo = L.montag(tagPruefen(p.montag, "Woche")), an = p.an !== false;
@@ -2335,6 +2399,7 @@ const M_fb_aktionen = (() => {
   const FB_AKTIONEN = {
   fb_start: fbStart, fb_ueberblick: fbUeberblick, // KC-KERN-11
   fb_dienst_woche: dienstWoche, fb_dienst_wunsch: wunschSetzen, fb_dienst_vorschlag: vorschlag, fb_dienst_setzen: schichtSetzen, fb_dienst_loeschen: schichtLoeschen,
+  fb_dienst_aendern: schichtAendern, // KC-KERN-19 (5.31.0)
   fb_dienst_kandidaten: kandidatenListe, fb_dienst_freigeben: wocheFreigeben, fb_dienst_meine: meineDienste,
   fb_tausch_liste: tauschListe, fb_tausch_anbieten: tauschAnbieten, fb_tausch_uebernehmen: tauschUebernehmen, fb_tausch_entscheiden: tauschEntscheiden, fb_tausch_zurueck: tauschZurueck,
   fb_stempel_stand: stempelStand, fb_stempel_setzen: stempeln, fb_stempel_woche: stempelWoche, fb_stempel_bestaetigen: stempelBestaetigen, fb_stempel_aendern: stempelAendern,
