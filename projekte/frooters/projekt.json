@@ -631,6 +631,17 @@
       "shop": "anleitungen",
       "register": "Maschinen",
       "eigen": "Urkunden & Schulungen"
+    },
+    {
+      "id": "taylor-c706-film",
+      "titel": "Reinigung Taylor C706 – Anleitungsfilm",
+      "text": "etwa 3 Minuten mit Sprecher: abends entleeren, spülen, zerlegen, bürsten, trocknen – morgens montieren und desinfizieren",
+      "datum": "2027-01-02",
+      "datei": "projekte/frooters/filme/taylor-c706-reinigung.mp4",
+      "bild": "projekte/frooters/filme/taylor-c706-reinigung.jpg",
+      "shop": "anleitungen",
+      "register": "Maschinen",
+      "eigen": "Urkunden & Schulungen"
     }
   ]
 }

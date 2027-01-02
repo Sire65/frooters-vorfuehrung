@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.29.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.30.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -41476,6 +41476,12 @@ const arVorlagenFuer = (o) => (PROJEKT?.vorlagen || []).filter((v) => (o.shop &&
 const arZielAuto = (o) => [...(AR.daten.auto || []).filter((x) => x.ziel && x.ziel === (o.eigen ? "eigen" : o.shop ? `shop:${o.shop.id}:${o.shop.art}` : "-")).map((x) => ({ ...x, _auto: true })), ...arVorlagenFuer(o)];
 function arVorlageOeffnen(id) {
   const v = (PROJEKT?.vorlagen || []).find((x) => x.id === id); if (!v) return;
+  if (/\.mp4$/i.test(v.datei)) { // KC-KERN-18 (5.30.0): Anleitungsfilm – normaler Player (vor- und zurückspulen erlaubt, keine Pflicht)
+    const f = blattAuf("vorlageFilmBlatt", `<h3 style="margin:0">🎬 ${esc(v.titel)}</h3><video controls playsinline preload="metadata" ${v.bild ? `poster="${esc(v.bild)}"` : ""} src="${esc(v.datei)}" style="width:100%;max-height:70vh;background:#000;border-radius:10px;margin-top:6px"></video>
+      ${v.text ? `<p class="hinweis" style="margin:6px 0 0">${esc(v.text)}</p>` : ""}`);
+    f._zu = () => { f.querySelector("video")?.pause(); f.remove(); };
+    return;
+  }
   dokAnzeigen({ id: "vorlage:" + v.id, t: v.titel, url: new URL(v.datei + "?v=" + APP_VERSION, location.href).href });
 }
 const arAutoOrdner = () => ({ id: AR_CLUBLEBEN, auto: true, dauerhaft: true, titel: "Clubleben", farbe: 0, register: Object.keys(AR_AUTO).filter((k) => !["schulung", "schulnachweis"].includes(k)).map((k) => AR_AUTO[k][1]) });
@@ -42064,7 +42070,7 @@ function arZeile(x, auto, mitOrt, m) {
     const [sym] = AR_AUTO[x.art] || ["🤖"];
     const klick = x.art === "vorlage" ? `arVorlageOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "schulung" ? "schMeinNachweisOeffnen()" : x.art === "schulnachweis" ? `schNachweisOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "protokoll" ? `protokollOeffnen('${x.id}')` : x.art === "aktion" ? `aktionOeffnen(${esc(JSON.stringify(x.id))})` : x.art === "anhang" ? `arAnlage('${x.id}')` : "";
     const mehr = x.art === "anhang" ? `arAnhMenue('${x.id}')` : x.art === "protokoll" ? `arProtMenue('${x.id}')` : ""; // 2.644.0 KC-CLUB-ARCHIV-ALLES
-    return `<div class="ar-dok${klick ? " klickbar" : ""}"${x.art === "anhang" ? ` data-anh="${esc(x.id)}"` : ""} ${klick ? `onclick="${klick}"` : ""}><span class="sym">${x.art === "anhang" ? arDateiSym(x.mime) : sym}</span>
+    return `<div class="ar-dok${klick ? " klickbar" : ""}"${x.art === "anhang" ? ` data-anh="${esc(x.id)}"` : ""} ${klick ? `onclick="${klick}"` : ""}><span class="sym">${x.art === "anhang" ? arDateiSym(x.mime) : x.art === "vorlage" && /\.mp4$/i.test(x.datei || "") ? "🎬" : sym}</span>
       <div><b>${mk(x.titel)}</b><div class="hinweis">${esc(arTag(x.datum))}${x.text ? " · " + mk(x.text) : ""}${x.art === "anhang" && x.groesse ? " · " + arGroesse(x.groesse) : ""}${mitOrt ? " · 🤖 Clubleben " + arJahr(x.datum) : ""}</div>
       ${x.voll && x.voll !== x.titel ? `<div class="ar-voll">${mk(x.voll)}</div>` : ""}</div>${mehr ? `<button class="knopf klein ar-dok-mehr" onclick="event.stopPropagation();${mehr}" title="Mehr: Drucken, Senden, Teilen, Speichern, in einen Ordner …" aria-label="Mehr">⋮</button>` : klick ? '<span class="pfeil">›</span>' : ""}${x._auto ? "" : `<button class="knopf klein ar-weg" title="Entfernen" aria-label="Entfernen" onclick="event.stopPropagation();arAusblenden(${esc(JSON.stringify({ art: x.art, id: x.id, titel: x.titel, nachricht: x.nachricht || null, vonMir: !!x.vonMir }))})">🗑️</button>`}</div>`;
   }
@@ -43163,7 +43169,7 @@ const SPUR_WAS = { schlaf_ein: "💤 App eingeschlafen (Schlafmodus)", glueckske
 const FENSTER_NAMEN = {
   orgBlatt: "📍 Meine Filiale", orgVerwBlatt: "🏢 Organisation", // KC-KERN-5 (5.9.0)
   fbDienstBlatt: "📅 Dienstplan", fbKandBlatt: "📅 Wer kann?", vorfBlatt: "🎬 Vorführung", // KC-KERN-7 (5.12.0)
-  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbSchulBlatt: "🎬 Hygiene-Schulung", /* KC-KERN-15 */ schPapierBlatt: "📝 Belehrung eintragen", /* KC-KERN-16 */ fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
+  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbSchulBlatt: "🎬 Hygiene-Schulung", /* KC-KERN-15 */ vorlageFilmBlatt: "🎬 Anleitungsfilm", /* KC-KERN-18 */ schPapierBlatt: "📝 Belehrung eintragen", /* KC-KERN-16 */ fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
   fbRzBlatt: "📖 Rezepte", fbRzRezept: "📖 Rezept", fbRzForm: "📝 Rezept-Entwurf", fbRzFreigaben: "🔏 Freigaben", fbRzQuiz: "🎯 Rezept-Quiz", // KC-KERN-7 (5.14.0)
   dirAuswertung: "📊 Direkte Leitung – Auswertung", // 4.216.0 KC-CLUB-DIREKT-MESSUNG
   geraetBlatt: "📲 Weiteres Gerät freischalten", geraetCodeBlatt: "🔢 Code für ein weiteres Gerät", // KC-CLUB-ZUGANG-GERAET (3.77.0)
