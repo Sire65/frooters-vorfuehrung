@@ -474,5 +474,17 @@
       "T-Shirt",
       "Latzschürze"
     ]
+  },
+  "team_start": {
+    "_hinweis": "KC-KERN-14 (5.26.0, Hansi 02.01.2027): einfache Mitarbeiter (Mitarbeiter, Aushilfe, Praktikant) – immer einfache Ansicht, schlanker Kopf, nur diese Kacheln.",
+    "knapp": true,
+    "kacheln": [
+      "fb_stechuhr",
+      "fb_dienste",
+      "fb_hygiene",
+      "fb_abwesenheit",
+      "fb_rezepte",
+      "kommunikation"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.25.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.26.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -1329,6 +1329,7 @@ function orgMeineMerken(d) {
   o.rollen = Object.fromEntries((d.standorte || []).map((s) => [s.id, s.rollen || []])); o.art = d.art || null; // KC-KERN-11: für den Startbildschirm je Rolle
   o.verwalten = (d.standorte || []).some((s) => s.verwalten); // KC-KERN-13: Kachel „👥 Personal“
   try { localStorage.setItem(ORG_MERK, JSON.stringify(o)); } catch (e) { stillFehler(e); }
+  teamKnappSetzen(); // KC-KERN-14
   if (orgStartGruppe() !== vorher) try { if (typeof aktuelleAnsicht !== "undefined" && aktuelleAnsicht === "start") kachelnZeigen(); } catch (e) { stillFehler(e); }
 }
 // KC-KERN-11 (5.24.0, Hansi „anhand der Rollen müssen sich auch die Startbildschirme ändern“): Startgruppe aus meinen Rollen an der gewählten Filiale.
@@ -1342,6 +1343,12 @@ function orgStartGruppe() {
   for (const g of ["blick", "leitung", "personal"]) if (r.some((x) => ORG_GRUPPE_ROLLEN[g].includes(x))) return g;
   return "team";
 }
+// KC-KERN-14 (5.26.0, Hansi 02.01.2027 „Einfache Mitarbeiter sollen nur eine einfache Ansicht bekommen, evtl. ohne kompletten Kopf, nur wenige Buttons –
+// zu viel überfordert“): Profil team_start { knapp, kacheln } – für die Startgruppe „team“ (Mitarbeiter, Aushilfe, Praktikant) immer die einfache Ansicht,
+// schlanker Kopf (Logo, Name, Gruß), nur die Kacheln aus dem Profil, unten Start · Nachrichten · Mehr. Leitung und darüber: wie bisher. Köcheclub: kein Profilwert.
+const teamKnapp = () => !!(ORG_AN && PROJEKT?.team_start?.knapp && orgStartGruppe() === "team");
+function teamKnappSetzen() { try { document.body.classList.toggle("team-knapp", teamKnapp()); if (teamKnapp()) document.body.classList.add("einfach"); } catch (e) { stillFehler(e); } }
+teamKnappSetzen();
 const orgUnter = () => { const o = orgMerkLesen(); return o.id ? `📍 ${o.namen?.[o.id] || o.id}` : "Filiale wählen"; };
 if (ORG_AN) setTimeout(() => { if (ICH && zugang() !== "gast") api("org_meine").then(orgMeineMerken).catch(stillFehler); }, orgMerkLesen().rollen ? 15000 : 800); // einmal nach dem Start abgleichen (KC-KERN-11: ohne gemerkte Rollen gleich)
 // ---------- KC-KERN-7 (Stufe 7, 5.12.0): Vorführung im Browser (Profil vorfuehrung: true, nur Projekte mit Standorten) ----------
@@ -2178,10 +2185,10 @@ const FB_START = {
   personal: ["vorf", "fb_personal", "filiale"],
 };
 let ANSICHT = (() => { try { return localStorage.getItem("kc_club_ansicht") === "erweitert" ? "erweitert" : "einfach"; } catch { return "einfach"; } })();
-const einfach = () => ANSICHT === "einfach";
+const einfach = () => ANSICHT === "einfach" || teamKnapp(); // KC-KERN-14: einfache Mitarbeiter immer einfach
 document.body.classList.toggle("einfach", einfach()); // sofort, damit beim Start nichts „umspringt“
 function einfachKacheln() {
-  const alle = Object.values(KACHELN).flat(), ids = [...(ORG_AN ? FB_START[orgStartGruppe()] || FB_EINFACH : []), ...EINFACH_KACHELN, "abrechnung", ...(DIENSTWUNSCH_EINFACH ? ["dienstwunsch"] : [])]; // KC-CLUB-EIN-WEG: + abrechnung (löst „erstattung“ ab, sobald für alle frei)
+  const alle = Object.values(KACHELN).flat(), ids = teamKnapp() ? ["vorf", ...(PROJEKT.team_start.kacheln || FB_EINFACH)] : [...(ORG_AN ? FB_START[orgStartGruppe()] || FB_EINFACH : []), ...EINFACH_KACHELN, "abrechnung", ...(DIENSTWUNSCH_EINFACH ? ["dienstwunsch"] : [])]; // KC-CLUB-EIN-WEG: + abrechnung (löst „erstattung“ ab, sobald für alle frei)
   // einfache Namen wie in der Kurzanleitung und der Leiste unten
   const NAME = { kommunikation: "Nachrichten", meindienst: "Mein Dienst", mitglieder: pjWort("Mitglieder"), fotos: "Fotos" }; // KC-KERN-2
   // KC-CLUB-EINFACH-ANORDNEN (1.48.0): eigene Reihenfolge der einfachen Ansicht (KA.reihenfolge.einfach), nur oben/unten
@@ -2207,7 +2214,7 @@ function ansichtUebernehmen(w) {
 let ANSICHT_GEFRAGT = false;
 function ansichtPruefen() {
   if (!meldungAn("a_hilfe")) return false; // 4.17.0 KC-CLUB-MELDUNGEN
-  if (ANSICHT_GEFRAGT || !ICH || INIT?.einstellungen?.ansicht?.gewaehlt) return false;
+  if (ANSICHT_GEFRAGT || !ICH || INIT?.einstellungen?.ansicht?.gewaehlt || teamKnapp()) return false; // KC-KERN-14: keine Wahl für einfache Mitarbeiter
   ANSICHT_GEFRAGT = true;
   $("ansichtText").innerHTML = `<h3 style="font-size:1.3rem;margin-top:0">Hallo ${esc(ICH.vorname || ICH.name)}! 👋</h3>
     <p style="margin:0 0 4px">Schön, dass du dabei bist. <b>Wie möchtest du starten?</b></p>`;

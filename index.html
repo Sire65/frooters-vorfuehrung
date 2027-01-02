@@ -197,13 +197,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Köcheclub">
 <title>Köcheclub Werne</title>
-<script src="projekt.js?v=5.25.0"></script> <!-- KC-KERN-1: Projekt-Profil (Name, Logo, Farben, Schriften) – erzeugt aus projekte/<kennung>/projekt.json -->
+<script src="projekt.js?v=5.26.0"></script> <!-- KC-KERN-1: Projekt-Profil (Name, Logo, Farben, Schriften) – erzeugt aus projekte/<kennung>/projekt.json -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- KC-CLUB-GESTALTUNG-DATEI (KC-CLUB-TEILE Stufe 7): die Gestaltung liegt in gestaltung.css. Adresse und integrity trägt tools/teile-pruefsumme.mjs ein –
      unverändert bleibt sie beim Update im Speicher, und eine unpassende Fassung wird nie benutzt (Regel 16). Lädt sie nicht: gestaltungNeu oben. -->
-<link rel="stylesheet" id="gestaltung" href="gestaltung.css?h=M20Qa6IwpxXYsar_" integrity="sha384-M20Qa6IwpxXYsar/VJ5gD39nLhlxQioyhA/WAiH9SX4hC4k0TKa66vHkjvHt4jtX">
+<link rel="stylesheet" id="gestaltung" href="gestaltung.css?h=pl_xZHd68r7Dom7e" integrity="sha384-pl/xZHd68r7Dom7e4SgtGm/qCakspcwuhypeK7jdZY6I5dNlN8YNb9OdBh2WC9pH">
 <!-- Club-Küche: redaktionelles Premium-Design, nur für Magazin (nicht Weihnachtsmarkt-Prospekt) -->
 <link rel="stylesheet" href="magazin/premium.css">
 </head>
@@ -293,7 +293,7 @@
     <div class="raster" id="raster" oncontextmenu="return false"></div>
     <div id="kaAusHinweis"></div>
     <div class="wischhinweis">‹ wischen für weitere Bereiche ›</div>
-    <div class="karte"><h3 style="display:flex;align-items:center;gap:8px">Heute wichtig<!-- KC-CLUB-TAGESINFO-MANUELL (1.38.0): Tages-Übersicht nochmal (nur Clubleitung) --><button class="knopf klein versteckt" id="tiKnopfStart" style="margin-left:auto" onclick="tagesinfoZeigen(true)">📋 Übersicht</button></h3><div id="wichtig" class="hinweis">…</div></div>
+    <div class="karte" id="heuteWichtig"><h3 style="display:flex;align-items:center;gap:8px">Heute wichtig<!-- KC-CLUB-TAGESINFO-MANUELL (1.38.0): Tages-Übersicht nochmal (nur Clubleitung) --><button class="knopf klein versteckt" id="tiKnopfStart" style="margin-left:auto" onclick="tagesinfoZeigen(true)">📋 Übersicht</button></h3><div id="wichtig" class="hinweis">…</div></div>
     <button class="knopf" id="ansichtKnopf" style="width:100%;text-align:center;margin-top:10px" onclick="ansichtWechseln()">🔧 Erweiterte Ansicht</button> <!-- 2.276.0 KC-CLUB-ANSICHT-NAME: gleicher Name wie oben -->
     <button class="tuer" onclick="appSchliessen()">🚪 App schließen</button>
   </section>
@@ -1342,7 +1342,7 @@
 <!-- KC-CLUB-DRUCK: Druckseite direkt unter <body> (im Druck wird alles andere ausgeblendet) -->
 <div id="druck"></div>
 
-<script src="app.js?v=5.25.0" data-v="5.25.0"></script>
+<script src="app.js?v=5.26.0" data-v="5.26.0"></script>
 <script src="kc-traffic-guard-ui.js?v=4"></script>
 </body>
 </html>

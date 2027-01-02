@@ -291,6 +291,17 @@
         "Latzschürze"
       ]
     },
+    "team_start": {
+      "knapp": true,
+      "kacheln": [
+        "fb_stechuhr",
+        "fb_dienste",
+        "fb_hygiene",
+        "fb_abwesenheit",
+        "fb_rezepte",
+        "kommunikation"
+      ]
+    },
     "organisation": {
       "ebenen": [
         "unternehmen",

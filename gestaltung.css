@@ -6773,3 +6773,11 @@
 .fs-haken { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .fs-haken input { width: 24px; height: 24px; }
 .fs-wahl { display: block; width: 100%; text-align: left; margin: 4px 0; overflow-wrap: anywhere; }
+
+/* KC-KERN-14 (5.26.0, Hansi „einfache Mitarbeiter: einfache Ansicht, ohne kompletten Kopf, nur wenige Buttons“): nur mit Profilwert team_start.knapp */
+body.team-knapp #netzBalken, body.team-knapp #spKnopf, body.team-knapp #kachelZahl, body.team-knapp #kopfPfeil, body.team-knapp .kopf-glanz,
+body.team-knapp .kopfrechts, body.team-knapp .statusleiste, body.team-knapp #heroInfo, body.team-knapp #infoPunkte, body.team-knapp #fstLeiste,
+body.team-knapp #v-start .abschnitt, body.team-knapp #register, body.team-knapp .wischhinweis, body.team-knapp #heuteWichtig, body.team-knapp #ansichtKnopf,
+body.team-knapp .ansichtname, body.team-knapp .fuss-leiste [data-v="termine"], body.team-knapp .fuss-leiste [data-v="mitglieder"],
+body.team-knapp #klickZeigenKnopf, body.team-knapp #suLupe, body.team-knapp #eselsohr, body.team-knapp #kopfVersion, body.team-knapp #v-start .einw-karte, body.team-knapp #v-start .kb-baum { display: none !important; } /* nur ❓ Hilfe schwebt noch */
+body.team-knapp #v-start .hero { padding-bottom: 12px; min-height: 0; }
