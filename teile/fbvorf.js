@@ -17,7 +17,7 @@ const M_org = (() => {
 // Erlaubte Eltern je Art (null = oberste Ebene)
   const ORG_ELTERN = { verein: [null], unternehmen: [null], betreiber: ["unternehmen"], marke: ["unternehmen"], standort: ["betreiber", "unternehmen", "verein"] };
   const ORG_ZUORDNUNG_ARTEN = ["stamm", "weitere", "einsatz"];
-  const ORG_PERSONENARTEN = ["mitglied", "mitarbeiter", "aushilfe", "springer", "leitung", "extern", "kunde", "gast"];
+  const ORG_PERSONENARTEN = ["mitglied", "mitarbeiter", "aushilfe", "springer", "leitung", "extern", "kunde", "gast", "praktikant"]; // KC-KERN-11 (5.24.0): + Praktikant (Liste wächst hinten)
 // Kern-Rollenkatalog (Registry, AGENTS Regel 4: Namen kommen aus dem Profil-Wortschatz, die Rechte von hier).
 // stufe: wer verwalten darf, vergibt nur Rollen mit KLEINERER Stufe – und nur in seiner Einheit und darunter.
 // verwalten = Personen der Einheit zuordnen (Einsatz/weitere Filiale) und Rollen vergeben. lesen = nur ansehen (z. B. Hygieneberater).
@@ -29,7 +29,18 @@ const M_org = (() => {
   schichtleitung: { name: "Schichtleitung", stufe: 10, verwalten: false },
   qualitaet: { name: "Qualität & Pflege", stufe: 35, verwalten: false }, // KC-KERN-7 (5.12.0): Rezepte und Hygienevorgaben für alle Filialen (Paket Filialbetrieb)
   extern_lesen: { name: "Extern (nur lesen)", stufe: 1, verwalten: false },
+  // KC-KERN-11 (5.24.0, Hansi 02.01.2027): Vertretungen mit denselben Rechten (Zeitraum über gueltig_von/bis), Personalabteilung, Hygienebeauftragte.
+  // vertretung = vertritt diese Rolle (gleiche Rechte, eine Stufe darunter – vergibt also nie die eigene Hauptrolle); personal = Stammdaten aller Filialen,
+  // kein Dienstplan/Hygiene; personendaten = darf persönliche Angaben (Adresse, Telefon, Geburtstag) der Personen in ihren Einheiten sehen.
+  unternehmensleitung_v: { name: "Vertretung Unternehmensleitung", stufe: 49, verwalten: true, vertretung: "unternehmensleitung" },
+  personal: { name: "Personalabteilung", stufe: 45, verwalten: true, personal: true },
+  bezirksleitung_v: { name: "Vertretung Bezirksleitung", stufe: 29, verwalten: true, vertretung: "bezirksleitung" },
+  shopleitung_v: { name: "Vertretung Shopleitung", stufe: 19, verwalten: true, vertretung: "shopleitung" },
+  hygiene: { name: "Hygienebeauftragte", stufe: 8, verwalten: false },
+  hygiene_extern: { name: "Hygienebeauftragte extern (nur lesen)", stufe: 1, verwalten: false },
 };
+// Persönliche Angaben sehen: verwaltende Rollen (Leitungen, Vertretungen, Personalabteilung) – nicht Qualität, Hygiene, Extern (Hansi: „nur Namen und Rolle“)
+  const ORG_PERSONENDATEN_ROLLEN = Object.keys(ORG_ROLLEN).filter((r) => ORG_ROLLEN[r].verwalten);
   const ORG_ID_MUSTER = /^[a-z0-9][a-z0-9-]{1,40}$/;
   const ORG_KENNUNG_MUSTER = /^[A-Z][A-Z0-9_]{1,30}$/; // Organisations-Kennung (org_id), z. B. KC_WERNE, FROOTERS
   const TAG_MUSTER = /^\d{4}-\d{2}-\d{2}$/;
@@ -108,6 +119,15 @@ const M_org = (() => {
   const meine = orgMeineStandorte(baum, zuordnungen, personId, tag).map((s) => s.einheit_id);
   if (meine.includes(id) || meine.some((s) => orgDarueber(baum, s).includes(id))) return true;
   return orgRollenIn(baum, rollen, personId, id, tag).length > 0;
+}
+
+// KC-KERN-11: Darf `ich` die persönlichen Angaben von Person `pid` sehen? Selbst immer; sonst eine verwaltende Rolle in einer Einheit,
+// zu der die Person gehört (ihr Standort oder darüber). Verein ohne Einheiten: null = wie bisher (die Club-Regeln entscheiden).
+  function orgDarfPersonendaten(baum, zuordnungen, rollen, ich, pid, tag) {
+  if (baum.leer) return null;
+  if (ich.admin || ich.person_id === pid) return true;
+  const ihre = orgMeineStandorte(baum, zuordnungen, pid, tag).map((s) => s.einheit_id);
+  return ihre.some((sid) => orgRollenIn(baum, rollen, ich.person_id, sid, tag).some((r) => ORG_PERSONENDATEN_ROLLEN.includes(r)));
 }
 
 // Einheit prüfen, bevor sie gespeichert wird → bereinigte Zeile oder Fehlertext (throw)
@@ -201,7 +221,7 @@ const M_org = (() => {
   for (const z of zeilen) { orgEinheitPruefen(z, orgBaum(geprueft)); geprueft.push(z); }
   return zeilen;
 }
-return { ORG_ARTEN, ORG_ZUORDNUNG_ARTEN, ORG_PERSONENARTEN, ORG_ROLLEN, ORG_ID_MUSTER, ORG_KENNUNG_MUSTER, orgKennung, APP_ADRESSE_MUSTER, appAdresse, orgBaum, orgDarunter, orgDarueber, orgMeineStandorte, orgStamm, orgRollenIn, orgRolleGilt, orgVerwaltStufe, orgDarfSehen, orgEinheitPruefen, orgZuordnungPruefen, orgStammWechsel, orgDarfVerwalten, orgAusProfil };
+return { ORG_ARTEN, ORG_ZUORDNUNG_ARTEN, ORG_PERSONENARTEN, ORG_ROLLEN, ORG_PERSONENDATEN_ROLLEN, ORG_ID_MUSTER, ORG_KENNUNG_MUSTER, orgKennung, APP_ADRESSE_MUSTER, appAdresse, orgBaum, orgDarunter, orgDarueber, orgMeineStandorte, orgStamm, orgRollenIn, orgRolleGilt, orgVerwaltStufe, orgDarfSehen, orgDarfPersonendaten, orgEinheitPruefen, orgZuordnungPruefen, orgStammWechsel, orgDarfVerwalten, orgAusProfil };
 })();
 
 // ===== supabase/functions/kc-club/fb-logik.js =====
@@ -265,6 +285,7 @@ const M_fb_logik = (() => {
 // ---------- Personen ----------
   const ROLLEN = {
   aushilfe: { name: "Aushilfe", stufe: 1 },
+  praktikant: { name: "Praktikant", stufe: 1 }, // KC-KERN-11 (5.24.0)
   mitarbeiter: { name: "Mitarbeiter", stufe: 2 },
   stv: { name: "Stellv. Shopleitung", stufe: 3 },
   shopleitung: { name: "Shopleitung", stufe: 4 },
@@ -603,7 +624,7 @@ const M_fb_logik = (() => {
 // ---------- Besetzungsmatrix ----------
 // Je Filiale und Tagesart (Werktag, Samstag, Sonntag, Einsatz) Zeitblöcke mit Vorgabe:
 // gesamt = Personen, sl = mind. Shopleitung, stv = mind. weitere Leitung (Stv. oder höher), ma = mind. feste Mitarbeiter (oder höher), maxAus = höchstens Aushilfen.
-  const ROLLEN_GRUPPE = { shopleitung: "sl", stv: "stv", mitarbeiter: "ma", aushilfe: "aus" };
+  const ROLLEN_GRUPPE = { shopleitung: "sl", stv: "stv", mitarbeiter: "ma", aushilfe: "aus", praktikant: "aus" }; // KC-KERN-11: Praktikant wie Aushilfe
   function matrixTyp(filiale, datum) {
   if (filiale.art === "mobil") return "einsatz";
   const t = wochentag(datum);
@@ -995,7 +1016,7 @@ const M_fb_logik = (() => {
 }
 // ---------- Zutaten, Allergene, Freigabe nach dem 4-Augen-Prinzip ----------
 // Allergene stehen an der Zutat (enthält / Spuren / nein). Rezepte rechnen sie aus ihren Zutaten aus.
-  const FREIGABE_ROLLEN_REZEPT = ["qualitaet", "zentrale", "shopleitung"];
+  const FREIGABE_ROLLEN_REZEPT = ["qualitaet", "zentrale", "shopleitung", "stv"]; // KC-KERN-11: Vertretung wie Shopleitung
   const nameNorm = (x) => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
   function zutatFinden(state, name) { const n = nameNorm(name); return ((state.rezepte || {}).zutaten || []).find((z) => nameNorm(z.name) === n); }
   function zutatAllergene(z) {
@@ -1403,7 +1424,7 @@ const M_fb_aktionen = (() => {
 //   org() → { einheiten: Zeilen kc_org_einheiten, zuordnungen, rollen, personenarten: { pid: art }, namen: { pid: name } }
 //   neueId() · protokoll(was, daten) · mitteilen(personIds, titel, text) (Push; darf fehlen)
   const L = M_fb_logik;
-  const { orgBaum, orgMeineStandorte, orgRollenIn, orgStamm, orgDarfSehen } = M_org;
+  const { orgBaum, orgMeineStandorte, orgRollenIn, orgRolleGilt, orgStamm, orgDarfSehen } = M_org;
 
   class FbFehler extends Error { constructor(text, status = 400) { super(text); this.status = status; } }
 
@@ -1413,7 +1434,7 @@ const M_fb_aktionen = (() => {
 // Rollen der Fachregeln (Testversion) aus den Kern-Rollen; Reihenfolge = Vorrang
   const FB_LEITUNG = ["zentrale", "bezirk", "shopleitung", "stv"];
   const FB_ROLLEN_NAME = { zentrale: "Inhaber / Zentrale", bezirk: "Bezirksleitung", shopleitung: "Shopleitung", stv: "Stellvertretung", qualitaet: "Qualität & Pflege",
-  berater: "Hygieneberater (nur lesen)", mitarbeiter: "Mitarbeiter", aushilfe: "Aushilfe" };
+  berater: "Hygieneberater (nur lesen)", mitarbeiter: "Mitarbeiter", aushilfe: "Aushilfe", praktikant: "Praktikant" }; // KC-KERN-11: + Praktikant
   const TAG = /^\d{4}-\d{2}-\d{2}$/;
   const ALLERGENE_14 = ["Gluten", "Krebstiere", "Ei", "Fisch", "Erdnüsse", "Soja", "Milch", "Schalenfrüchte", "Sellerie", "Senf", "Sesam", "Schwefeldioxid", "Lupinen", "Weichtiere"]; // LMIV Anhang II
   const tagPruefen = (d, was = "Datum") => { const t = String(d || ""); if (!TAG.test(t)) throw new FbFehler(`${was} fehlt oder ist ungültig.`); return t; };
@@ -1448,14 +1469,16 @@ const M_fb_aktionen = (() => {
   function fbRolle(o, pid, sid, tag, admin = false) {
   if (admin) return "zentrale";
   const r = orgRollenIn(o.baum, o.rollen, pid, sid, tag);
-  if (r.includes("unternehmensleitung") || r.includes("betreiber")) return "zentrale";
-  if (r.includes("bezirksleitung")) return "bezirk";
+  if (r.includes("unternehmensleitung") || r.includes("unternehmensleitung_v") || r.includes("betreiber")) return "zentrale"; // KC-KERN-11: Vertretung = gleiche Rechte
+  if (r.includes("bezirksleitung") || r.includes("bezirksleitung_v")) return "bezirk";
   if (r.includes("shopleitung")) return "shopleitung";
-  if (r.includes("schichtleitung")) return "stv";
+  if (r.includes("shopleitung_v") || r.includes("schichtleitung")) return "stv";
   if (r.includes("qualitaet")) return "qualitaet";
-  if (r.includes("extern_lesen")) return "berater";
-  if (!orgMeineStandorte(o.baum, o.zuordnungen, pid, tag).some((s) => s.einheit_id === sid)) return null;
-  return (o.personenarten || {})[pid] === "aushilfe" ? "aushilfe" : "mitarbeiter";
+  const team = orgMeineStandorte(o.baum, o.zuordnungen, pid, tag).some((s) => s.einheit_id === sid);
+  if (!team && (r.includes("extern_lesen") || r.includes("hygiene_extern"))) return "berater";
+  if (!team) return null; // KC-KERN-11: Personalabteilung ohne eigene Filiale sieht Dienstplan, Stechuhr und Hygiene nicht
+  const art = (o.personenarten || {})[pid];
+  return art === "aushilfe" ? "aushilfe" : art === "praktikant" ? "praktikant" : "mitarbeiter";
 }
   const standorte = (o) => [...o.baum.einheiten.values()].filter((e) => e.art === "standort" && e.aktiv !== false);
 // Darf ich an Filiale sid arbeiten? → meine Rolle dort (sonst 403)
@@ -1466,7 +1489,8 @@ const M_fb_aktionen = (() => {
   const rolle = fbRolle(o, ctx.ich.person_id, e.einheit_id, ctx.heute, !!ctx.ich.admin);
   if (!rolle) throw new FbFehler("Für diese Filiale hast du keinen Zugang.", 403);
   if (erlaubt && !erlaubt.includes(rolle)) throw new FbFehler(erlaubt === FB_LEITUNG ? "Das darf nur die Leitung der Filiale." : "Dafür fehlt dir an dieser Filiale die Rolle.", 403);
-  return { o, e, rolle, leitung: FB_LEITUNG.includes(rolle) };
+  const hygiene = FB_LEITUNG.includes(rolle) || orgRolleGilt(o.baum, o.rollen, ctx.ich.person_id, e.einheit_id, "hygiene", ctx.heute); // KC-KERN-11: Hygienebeauftragte
+  return { o, e, rolle, leitung: FB_LEITUNG.includes(rolle), hygiene };
 }
 
 // ---------- Zustand für die Fachregeln bauen ----------
@@ -1908,7 +1932,7 @@ const M_fb_aktionen = (() => {
     erledigt: d ? { von: pn(d.personId), zeit: String(d.zeit).slice(11, 16), werte: d.werte, bewertung: d.bewertung, ergebnis: d.ergebnis, grund: d.grund || "", schritte: d.schritte || [], nachgetragen: !!d.nachgetragen } : null };
 }
   async function hygTag(ctx, p) {
-  const sid = txt(p.standort, 41), datum = p.datum ? tagPruefen(p.datum) : ctx.heute, { e, rolle, leitung } = await zugang(ctx, sid);
+  const sid = txt(p.standort, 41), datum = p.datum ? tagPruefen(p.datum) : ctx.heute, { e, rolle, hygiene: leitung } = await zugang(ctx, sid); // KC-KERN-11: Hygienebeauftragte wie Leitung
   const { state } = await hygZustand(ctx, sid, datum, datum);
   const jetztMin = L.zeitZuMin(ctx.jetzt.slice(11, 16)), liste = L.tagesliste(state, sid, datum, { datum: ctx.heute, min: jetztMin }), summe = L.tagesSumme(liste);
   return { ok: true, standort: sid, name: e.name, datum, kurz: L.datumKurz(datum), rolle, leitung, nurLesen: rolle === "berater", summe, ampel: HYG_AMPEL(summe),
@@ -1944,7 +1968,7 @@ const M_fb_aktionen = (() => {
 }
   async function hygUmverteilen(ctx, p) {
   const sid = txt(p.standort, 41), key = txt(p.key, 200), pid = txt(p.person, 64);
-  await zugang(ctx, sid, FB_LEITUNG);
+  if (!(await zugang(ctx, sid)).hygiene) throw new FbFehler("Das dürfen die Leitung und die Hygienebeauftragte der Filiale.", 403); // KC-KERN-11
   const datum = tagPruefen(key.slice(0, 10));
   if (datum < ctx.heute) throw new FbFehler("Vergangene Aufgaben lassen sich nicht umverteilen.");
   const { state } = await hygZustand(ctx, sid, datum, datum);
@@ -1971,7 +1995,7 @@ const M_fb_aktionen = (() => {
 // Pflichtregeln gelten immer; freiwillige Regeln kann die Leitung für ihre Filiale auf „trifft nicht zu“ setzen
   async function hygRegelSchalten(ctx, p) {
   const sid = txt(p.standort, 41), rid = txt(p.regel, 64), an = p.an !== false;
-  await zugang(ctx, sid, FB_LEITUNG);
+  if (!(await zugang(ctx, sid)).hygiene) throw new FbFehler("Das dürfen die Leitung und die Hygienebeauftragte der Filiale.", 403); // KC-KERN-11
   const r = (await ctx.sp.lesen("hyg_regel", { ids: [rid] }))[0];
   if (!r) throw new FbFehler("Diese Regel gibt es nicht.", 404);
   if (r.daten.pflicht !== false && !an) throw new FbFehler("Pflichtregeln lassen sich nicht abschalten.");
@@ -1980,7 +2004,7 @@ const M_fb_aktionen = (() => {
   return { ok: true };
 }
   async function hygRegeln(ctx, p) {
-  const sid = txt(p.standort, 41), { leitung } = await zugang(ctx, sid);
+  const sid = txt(p.standort, 41), { hygiene: leitung } = await zugang(ctx, sid); // KC-KERN-11
   const { state } = await hygZustand(ctx, sid, ctx.heute, ctx.heute), h = state.hygiene;
   const typ = (id) => (h.geraetetypen.find((t) => t.id === id) || {}).name || "";
   return { ok: true, leitung, regeln: h.regeln.filter((r) => r.aktiv !== false).map((r) => ({ id: r.id, titel: r.titel, pflicht: r.pflicht !== false, gilt: L.regelGilt(state, r, sid),
@@ -1990,7 +2014,7 @@ const M_fb_aktionen = (() => {
 
 // ---------- Rezepte & Allergene (Konzept 6b: Kategorien je Marke, Mengen je Größe, Allergene aus dem Zutatenstamm, Entwurf → Freigabe nach 4 Augen) ----------
 // Gültig ist nur Freigegebenes; jede Änderung ist erst ein Entwurf, den eine ZWEITE Person freigibt (fb-logik.js: freigabePruefen).
-  const RZ_PFLEGE = ["qualitaet", "zentrale", "shopleitung"];
+  const RZ_PFLEGE = ["qualitaet", "zentrale", "shopleitung", "stv"]; // KC-KERN-11: Vertretung wie Shopleitung
   async function rzZustand(ctx) {
   const { o, state } = await zustand(ctx, ctx.heute, ctx.heute);
   const [gr, zu, re] = await Promise.all([ctx.sp.lesen("rz_gruppe", {}), ctx.sp.lesen("rz_zutat", {}), ctx.sp.lesen("rz_rezept", {})]);
@@ -2089,11 +2113,33 @@ const M_fb_aktionen = (() => {
 // Was darf ich an der Filiale? (für die Kacheln und Knöpfe der App; der Server prüft trotzdem jeden Befehl)
   async function fbStart(ctx, p) {
   const sid = txt(p.standort, 41);
-  const { e, rolle, leitung } = await zugang(ctx, sid);
-  return { ok: true, standort: sid, name: e.name, rolle, rolleName: FB_ROLLEN_NAME[rolle], leitung, heute: ctx.heute };
+  const { e, rolle, leitung, hygiene } = await zugang(ctx, sid);
+  return { ok: true, standort: sid, name: e.name, rolle, rolleName: FB_ROLLEN_NAME[rolle], leitung, hygiene, heute: ctx.heute }; // KC-KERN-11: + hygiene
+}
+// KC-KERN-11 (5.24.0, Hansi „die übergeordneten Personen müssen auch jeweils andere Filialen auswählen können“): Filialen im Blick –
+// je sichtbarer Filiale eine Ampel (Hygiene heute), Schichten heute, offene Urlaubsanträge und offene Stempelwochen. Für Leitung, Vertretung,
+// Bezirk, Zentrale, Qualität und Extern; Personalzahlen (Schichten, Anträge) nur für Leitungsrollen – Qualität/Extern sehen nur die Hygiene.
+  const FB_BLICK = ["zentrale", "bezirk", "shopleitung", "stv", "qualitaet", "berater"];
+  async function fbUeberblick(ctx) {
+  const o = await orgLage(ctx), jetztMin = L.zeitZuMin(ctx.jetzt.slice(11, 16));
+  const meine = standorte(o).filter((e) => ctx.ich.admin || orgDarfSehen(o.baum, o.zuordnungen, o.rollen, ctx.ich.person_id, e.einheit_id, ctx.heute))
+    .map((e) => ({ e, rolle: fbRolle(o, ctx.ich.person_id, e.einheit_id, ctx.heute, !!ctx.ich.admin) })).filter((x) => FB_BLICK.includes(x.rolle));
+  if (!meine.length) throw new FbFehler("Die Übersicht gibt es für Leitung, Bezirk, Zentrale und Qualität.", 403);
+  const { state } = await zustand(ctx, ctx.heute, ctx.heute), filialen = [];
+  for (const { e, rolle } of meine) {
+    const sid = e.einheit_id, { state: hs } = await hygZustand(ctx, sid, ctx.heute, ctx.heute);
+    const summe = L.tagesSumme(L.tagesliste(hs, sid, ctx.heute, { datum: ctx.heute, min: jetztMin })), personal = FB_LEITUNG.includes(rolle);
+    const team = new Set(state.personen.filter((x) => x.stammfiliale === sid).map((x) => x.id));
+    filialen.push({ id: sid, name: e.name, rolle, rolleName: FB_ROLLEN_NAME[rolle], hygiene: { ampel: HYG_AMPEL(summe), erledigt: summe.erledigt || 0, gesamt: summe.gesamt || 0, ueberfaellig: summe.ueberfaellig || 0 },
+      schichten: personal ? (state.plan || []).filter((s) => s.filiale === sid && s.datum === ctx.heute).length : null,
+      antraege: personal ? (state.abwesenheiten || []).filter((a) => a.status === "beantragt" && team.has(a.personId)).length : null });
+  }
+  const rang = { rot: 0, orange: 1, gelb: 2, grau: 3, gruen: 4 };
+  filialen.sort((a, b) => rang[a.hygiene.ampel] - rang[b.hygiene.ampel] || a.name.localeCompare(b.name, "de"));
+  return { ok: true, heute: ctx.heute, kurz: L.datumKurz(ctx.heute), filialen };
 }
   const FB_AKTIONEN = {
-  fb_start: fbStart,
+  fb_start: fbStart, fb_ueberblick: fbUeberblick, // KC-KERN-11
   fb_dienst_woche: dienstWoche, fb_dienst_wunsch: wunschSetzen, fb_dienst_vorschlag: vorschlag, fb_dienst_setzen: schichtSetzen, fb_dienst_loeschen: schichtLoeschen,
   fb_dienst_kandidaten: kandidatenListe, fb_dienst_freigeben: wocheFreigeben, fb_dienst_meine: meineDienste,
   fb_tausch_liste: tauschListe, fb_tausch_anbieten: tauschAnbieten, fb_tausch_uebernehmen: tauschUebernehmen, fb_tausch_entscheiden: tauschEntscheiden, fb_tausch_zurueck: tauschZurueck,
@@ -2124,7 +2170,8 @@ const M_fb_vorfuehrung = (() => {
   const { orgAusProfil, orgBaum, orgMeineStandorte, orgRollenIn, orgDarfVerwalten, orgStamm, ORG_ROLLEN } = M_org;
   const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt } = M_fb_aktionen;
 
-  const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "extern_lesen", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "schichtleitung" };
+  const VORF_STAND = 2; // KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
+  const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "hygiene_extern", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "shopleitung_v" }; // KC-KERN-11: Vertretung, Hygiene extern
 
 // Beispieldaten → Zeilen (kc_fb_daten) + Organisation (Zeilen wie kc_org_*)
   function vorfuehrDaten(profil, heute) {
@@ -2152,6 +2199,21 @@ const M_fb_vorfuehrung = (() => {
     zeilen.push({ id: "personal|" + id, art: "personal", standort_id: null, person_id: id, datum: null, daten: personal });
     personen.push({ person_id: id, name: namen[id], rolle: p.rolle, rolleName: FB_ROLLEN_NAME[p.rolle] || p.rolle, filiale: stamm });
   }
+  // KC-KERN-11 (5.24.0): je Rolle eine Beispielperson – Hygienebeauftragte (Leonie, zusätzlich zu Mitarbeiterin), Praktikantin, Personalabteilung, CEO-Vertretung
+  const leonie = Object.keys(namen).find((k) => namen[k] === "Leonie Fischer"), ersteFiliale = fil("och") || (einheiten.find((e) => e.art === "standort") || {}).einheit_id;
+  if (leonie && ersteFiliale) { rollen.push({ id: zid(), person_id: leonie, einheit_id: ersteFiliale, rolle: "hygiene", gueltig_von: null, gueltig_bis: null });
+    const lp = personen.find((x) => x.person_id === leonie); if (lp) lp.rolleName = "Mitarbeiterin · Hygienebeauftragte"; }
+  const extra = [["VF-PRAKT", "Kim Berger", "praktikant", "Praktikantin", ersteFiliale, null], ["VF-PERSONAL", "Claudia Meyer", null, "Personalabteilung", null, "personal"],
+    ["VF-CEOV", "Markus Lehmann", null, "Vertretung Unternehmensleitung", null, "unternehmensleitung_v"]];
+  for (const [id, name, art, rn, stamm, rolle] of extra) {
+    if (stamm === undefined || (art && !stamm)) continue;
+    namen[id] = name;
+    if (stamm) zuordnungen.push({ id: zid(), person_id: id, einheit_id: stamm, art: "stamm", gueltig_von: null, gueltig_bis: null });
+    if (art) personenarten[id] = art;
+    if (rolle) rollen.push({ id: zid(), person_id: id, einheit_id: wurzel, rolle, gueltig_von: null, gueltig_bis: null });
+    zeilen.push({ id: "personal|" + id, art: "personal", standort_id: null, person_id: id, datum: null, daten: art === "praktikant" ? { wochenstunden: 20, urlaubsanspruch: 10, beschaeftigung: "praktikum" } : { wochenstunden: 0 } });
+    personen.push({ person_id: id, name, rolle: art || rolle, rolleName: rn, filiale: stamm });
+  }
   const da = new Set(Object.keys(namen));
   for (const f of s.filialen) if (fil(f.id)) {
     const { id, name, betreiber: _b, marke, pilot, art, ...rest } = f;
@@ -2176,7 +2238,7 @@ const M_fb_vorfuehrung = (() => {
   for (const z of R.zutaten) { const { id, ...d } = z; zeilen.push({ id, art: "rz_zutat", standort_id: null, person_id: null, datum: null, daten: { ...d, geprueft: pf(d.geprueft), freigabe: pf(d.freigabe), entwurf: pf(d.entwurf) } }); }
   for (const r of R.rezepte) { const { id, ...d } = r; zeilen.push({ id, art: "rz_rezept", standort_id: null, person_id: null, datum: null, daten: { ...d, freigabe: pf(d.freigabe), fassungen: [] } }); }
   for (const k of Object.keys(s.veroeffentlicht)) { const [f, mo] = k.split("|"); if (fil(f)) zeilen.push({ id: `${fil(f)}|${mo}`, art: "woche", standort_id: fil(f), person_id: null, datum: mo, daten: { zustand: "freigegeben", am: mo + "T08:00:00", von: null } }); }
-  return { zeilen, org: { einheiten, zuordnungen, rollen, personenarten, namen }, personen, erstellt: heute };
+  return { zeilen, org: { einheiten, zuordnungen, rollen, personenarten, namen }, personen, erstellt: heute, stand: VORF_STAND };
 }
 
 // Beispiel-Durchführungen der letzten 6 Tage (Hygiene): fast alles erledigt, ein paar Lücken und eine Abweichung – so sieht man Ampel und Bericht
@@ -2228,7 +2290,7 @@ const M_fb_vorfuehrung = (() => {
   const zeit = opt.zeit || (() => berlinJetzt());
   let daten = gespeichert && gespeichert.zeilen && gespeichert.org ? gespeichert : null;
   // Beispieldaten hängen an der Woche: neue Woche → frische Beispieldaten (sonst stünde der Plan in der Vergangenheit)
-  if (!daten || L.montag(daten.erstellt) !== L.montag(zeit().heute)) daten = vorfuehrDaten(profil, zeit().heute);
+  if (!daten || daten.stand !== VORF_STAND || L.montag(daten.erstellt) !== L.montag(zeit().heute)) daten = vorfuehrDaten(profil, zeit().heute); // KC-KERN-11: neuer Stand → neue Beispieldaten
   const sp = speicherAus(daten.zeilen), mitteilungen = [], protokoll = [], gefragt = new Set();
   let n = 0;
   const ich = () => ({ person_id: personId, admin: false, name: daten.org.namen[personId] || "" });
@@ -2241,7 +2303,7 @@ const M_fb_vorfuehrung = (() => {
     // Rollen weiter oben (Inhaber, Qualität, Berater): alle Standorte darunter
     if (!standorte.length) for (const e of o.einheiten.filter((x) => x.art === "standort")) if (orgRollenIn(baum, o.rollen, pid, e.einheit_id, t).length)
       standorte.push({ id: e.einheit_id, wie: "ueber", rollen: orgRollenIn(baum, o.rollen, pid, e.einheit_id, t), verwalten: orgDarfVerwalten(baum, o.rollen, { person_id: pid }, e.einheit_id, null, t) });
-    return { ok: true, verein: false, stamm: orgStamm(o.zuordnungen, pid, t), standorte,
+    return { ok: true, verein: false, stamm: orgStamm(o.zuordnungen, pid, t), standorte, art: (o.personenarten || {})[pid] || null, // KC-KERN-11
       einheiten: o.einheiten.map((e) => ({ id: e.einheit_id, art: e.art, name: e.name, eltern: e.eltern_id || null, marke: e.marke_id || null, betreiberArt: e.betreiber_art || null, standortArt: e.standort_art || null, aktiv: true })),
       rollenNamen: Object.fromEntries(Object.entries(ORG_ROLLEN).map(([k, v]) => [k, v.name])) };
   }

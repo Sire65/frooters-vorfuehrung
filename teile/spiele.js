@@ -883,7 +883,7 @@ const SCH_TW_SPRUECHE = {
   erSchlaegtDame: ["{dein}! Die nehme ich mit Kusshand.", "Ohje – {dein} ist weg. Das tut mir fast leid … aber nur fast.",
     "{dein} hat gekündigt – und arbeitet ab jetzt bei mir.", "{dein}? Die ist jetzt in meiner Küche. 😄"],
   ichSchach: ["Huch, Schach! Da muss ich aufpassen.", "Oha – mein König schwitzt!", "Schach? Das hab ich natürlich kommen sehen …",
-    "Huch! Wer hat denn die Herdplatte so heiß gedreht?", "Schach? Moment, das war so nicht abgesprochen!", "Keine Panik, Twinkey … keine Panik …"],
+    "Huch! Wer hat denn die Herdplatte so heiß gedreht?", "Schach? Moment, das war so nicht abgesprochen!", pjWort("Keine Panik, Twinkey … keine Panik …")],
   erSchach: ["Schach! Pass auf deinen König auf.", "Schach! Jetzt wird's heiß in der Küche.", "Schach – wohin jetzt mit deinem König?",
     "Ich hol mir jetzt die Kochmütze – Schach!", "Schach! Riechst du das? Da brennt was an – dein König.", "Schach! Dein König sollte langsam die Schürze packen."],
   ichRochade: ["Schöne Rochade – dein König sitzt jetzt sicher.", "Rochade! Da hat jemand aufgepasst."],
@@ -935,7 +935,7 @@ const schTwFuellen = (text, w = {}) => { const s = text.replace(/\{(\w+)\}/g, (_
 const schTwFig = (t) => { const n = schFigWort(t), a = schFigAkk(t), f = t === "q";
   return { mein: (f ? "meine " : "mein ") + n, meinA: (f ? "meine " : "meinen ") + a, dein: (f ? "deine " : "dein ") + n, deinA: (f ? "deine " : "deinen ") + a,
     deinD: (f ? "deiner " : "deinem ") + a, denA: (f ? "die " : "den ") + a, zum: (f ? "zur " : "zum ") + n, bauer: schFigWort("p"), bauerA: schFigAkk("p") }; };
-const schTwHtml = () => `<div class="sch-twinkey${SCH_TW.hinweis ? " hinweis" : ""}${Date.now() < SCH_TW.neuBis ? " neu" : ""}" role="status" aria-live="polite"><span class="sch-tw-kopf" aria-hidden="true">🧑‍🍳</span><p class="sch-tw-blase"><b>Twinkey:</b> ${esc(SCH_TW.text || "…")}</p></div>`;
+const schTwHtml = () => `<div class="sch-twinkey${SCH_TW.hinweis ? " hinweis" : ""}${Date.now() < SCH_TW.neuBis ? " neu" : ""}" role="status" aria-live="polite"><span class="sch-tw-kopf" aria-hidden="true">🧑‍🍳</span><p class="sch-tw-blase"><b>${pjWort("Twinkey")}:</b> ${esc(SCH_TW.text || "…")}</p></div>`;
 function schTwSag(text, { sprich = true, hinweis = false } = {}) {
   if (!text) return;
   SCH_TW.text = text; SCH_TW.hinweis = hinweis; SCH_TW.neuBis = Date.now() + 300;
@@ -955,7 +955,7 @@ function schTwSprich(text) {
 // 🔇 Stumm (Twinkey nur in der Sprechblase) → 🗣️ Nur Twinkey (Sprüche und Tipps) → 🔊 Twinkey + Züge (wie bisher „🔊 Ansage an“).
 // Die Zugansage hängt weiter am bisherigen Ansage-Schalter (spSag) – der wird mitgestellt: an nur bei „Twinkey + Züge“.
 const SCH_SPRACHE_KEY = "kc_club_schach_sprache", SCH_SPRACHEN = ["aus", "twinkey", "alles"];
-const SCH_SPRACHE_TEXT = { aus: "🔇 Stumm", twinkey: "🗣️ Nur Twinkey", alles: "🔊 Twinkey + Züge" };
+const SCH_SPRACHE_TEXT = { aus: "🔇 Stumm", twinkey: pjWort("🗣️ Nur Twinkey"), alles: pjWort("🔊 Twinkey + Züge") };
 function schSprache() {
   try { const w = localStorage.getItem(SCH_SPRACHE_KEY); if (SCH_SPRACHEN.includes(w)) return w; } catch (e) { stillFehler(e); }
   return spAnsageAn("schach") ? "alles" : "aus"; // noch nichts gewählt: wie der alte Ansage-Schalter
@@ -970,7 +970,7 @@ function schSpracheWechseln() {
   w.schach = neu === "alles"; lsSetzen(SP_ANSAGE_KEY, JSON.stringify(w));
   document.querySelectorAll(".sch-sprache-knopf").forEach((b) => (b.outerHTML = schSprachKnopf()));
   try { speechSynthesis.cancel(); } catch (e) { stillFehler(e); }
-  if (neu === "aus") return melde("🔇 Schach ist stumm – Twinkey redet nur in der Sprechblase");
+  if (neu === "aus") return melde(pjWort("🔇 Schach ist stumm – Twinkey redet nur in der Sprechblase"));
   if (!("speechSynthesis" in window)) return melde("Dieses Gerät kann leider nicht vorlesen.", true);
   schTwSprich(neu === "alles" ? "Ich sage dir jetzt jeden Zug an – und gebe meinen Senf dazu." : "Ab jetzt rede nur noch ich. Die Züge siehst du ja selbst.");
 }
@@ -1209,20 +1209,20 @@ async function schPcZeigen() {
   const ch = SCH.ch, ich = SCH.ichFarbe, s = SCH.stand, aus = SCH.uhr?.aus, ende = ch.isGameOver() || !!aus;
   if (SCH_TW.partie !== "pc") { SCH_TW.partie = "pc"; SCH_TW.hinweis = false; SCH_TW.text = schTwWahl(ch.history().length ? "weiter" : schTwStart()); } // KC-CLUB-SCHACH-SPASS: Twinkey begrüßt
   const zeitRemis = aus && !schKannMatt(ch, aus === "w" ? "b" : "w");
-  const banner = !ende ? `<div class="sp-status${ch.turn() === ich ? " sp-ichdran" : ""}">${SCH.denkt ? "🧑‍🍳 Twinkey überlegt …" : schStatusText(ch, ich, "Twinkey")}</div>`
-    : aus ? (zeitRemis ? `<div class="sp-banner remis">⏱️ Zeit abgelaufen – Remis (${aus === ich ? "Twinkey" : "du"} kann nicht mehr mattsetzen)</div>`
-      : aus === ich ? `<div class="sp-banner niederlage">⏱️ Deine Zeit ist abgelaufen – Twinkey gewinnt</div>` : `<div class="sp-banner sieg">⏱️ Die Zeit von Twinkey ist abgelaufen – du hast gewonnen!</div>`)
-    : ch.isCheckmate() ? (ch.turn() !== ich ? `<div class="sp-banner sieg">🏆 Schachmatt – du hast gewonnen!</div>` : `<div class="sp-banner niederlage">🧑‍🍳 Schachmatt – Twinkey gewinnt</div>`)
+  const banner = !ende ? `<div class="sp-status${ch.turn() === ich ? " sp-ichdran" : ""}">${SCH.denkt ? pjWort("🧑‍🍳 Twinkey überlegt …") : schStatusText(ch, ich, pjWort("Twinkey"))}</div>`
+    : aus ? (zeitRemis ? `<div class="sp-banner remis">⏱️ Zeit abgelaufen – Remis (${aus === ich ? pjWort("Twinkey") : "du"} kann nicht mehr mattsetzen)</div>`
+      : aus === ich ? `<div class="sp-banner niederlage">⏱️ Deine Zeit ist abgelaufen – ${pjWort("Twinkey")} gewinnt</div>` : `<div class="sp-banner sieg">⏱️ Die Zeit von ${pjWort("Twinkey")} ist abgelaufen – du hast gewonnen!</div>`)
+    : ch.isCheckmate() ? (ch.turn() !== ich ? `<div class="sp-banner sieg">🏆 Schachmatt – du hast gewonnen!</div>` : `<div class="sp-banner niederlage">🧑‍🍳 Schachmatt – ${pjWort("Twinkey")} gewinnt</div>`)
     : `<div class="sp-banner remis">🤝 Remis${ch.isStalemate() ? " – Patt" : ch.isThreefoldRepetition() ? " – dreimal dieselbe Stellung" : ch.isInsufficientMaterial() ? " – zu wenig Material" : ""}</div>`;
   const wahl = (name, fn, wert, opt) => `<label>${name}<select onchange="${fn}(this.value)">${opt.map(([w, t]) => `<option value="${w}"${String(wert) === w ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
   const st = SCH.uhr ? schUhrStand() : null, partie = "pc:" + (SCH.runde || 0), laeuft = !ende && ch.history().length > 0;
   schFokus(laeuft, partie); // KC-CLUB-SCHACH-FOKUS
   $("spInhalt").innerHTML = `<div class="karte sp-karte sch-karte">
       <div class="sch-einst">${wahl("😊 Stärke", "schPcStaerke", SCH.staerke, [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]])}${wahl("♟️ Farbe", "schPcFarbe", SCH.farbe, [["w", "Weiß"], ["b", "Schwarz"], ["wechsel", "Wechselnd"]])}${wahl("⏱️ Uhr", "schPcUhrMin", String(SCH.uhrMin || 0), [["0", "Ohne"], ...SCH_UHR_MIN.map((m) => [String(m), m + " Min."])])}</div>
-      <div class="sp-stand"><span>Du <b>${s.ich}</b></span><span>🤝 <b>${s.remis}</b></span><span><b>${s.pc}</b> Twinkey</span></div>
+      <div class="sp-stand"><span>Du <b>${s.ich}</b></span><span>🤝 <b>${s.remis}</b></span><span><b>${s.pc}</b> ${pjWort("Twinkey")}</span></div>
       ${banner}
       ${schTwHtml()}
-      ${schTischHtml(schGeschlagenHtml(ch) + schBrettHtml(ch, { unten: ich, auswahl: SCH.auswahl, ziele: SCH.ziele, letzter: (() => { const h = ch.history({ verbose: true }).slice(-1)[0]; return h ? h.from + h.to : null; })(), klick: "schPcKlick", aus: ende || SCH.denkt, tipp: SCH.tipp }), st, "🧑‍🍳 Twinkey")}
+      ${schTischHtml(schGeschlagenHtml(ch) + schBrettHtml(ch, { unten: ich, auswahl: SCH.auswahl, ziele: SCH.ziele, letzter: (() => { const h = ch.history({ verbose: true }).slice(-1)[0]; return h ? h.from + h.to : null; })(), klick: "schPcKlick", aus: ende || SCH.denkt, tipp: SCH.tipp }), st, pjWort("🧑‍🍳 Twinkey"))}
       ${spLeiste(SCH.uhr ? "" : spKnopf("↶", "Zug zurück", "schPcZurueck()", { aus: ch.history().length < 1 || SCH.denkt }), SCH.uhr || ende ? "" : spKnopf("💡", "Tipp", "schPcTipp()", { aus: ch.turn() !== ich || SCH.denkt }),
         spNeuKnopf("schPcNeu()"), spAbbrechenKnopf("spPcAbbrechen()"), schTonKnopf(), schSprachKnopf(), schStilKnopf(), schFokusKnopf(laeuft, partie), spKnopf("📼", "Meine Partien", "schArchivOeffnen()"), spStandKnopf("schPcStandWeg()"))}
       ${schVerlaufHtml(ch.history())}
@@ -1398,7 +1398,7 @@ function schArchivMerken(e) {
 }
 function schArchivPc(ergebnis, grund = "") { // Partie gegen Twinkey aufzeichnen (ergebnis aus meiner Sicht)
   const ch = SCH.ch; if (!ch || ch.history().length < 1) return;
-  schArchivMerken({ id: "pc-" + (SCH.partieSeit || Date.now()), zeit: Date.now(), art: "pc", gegner: "Twinkey", stufe: SCH.staerke, ich: SCH.ichFarbe, ergebnis, grund, zuege: ch.history() });
+  schArchivMerken({ id: "pc-" + (SCH.partieSeit || Date.now()), zeit: Date.now(), art: "pc", gegner: pjWort("Twinkey"), stufe: SCH.staerke, ich: SCH.ichFarbe, ergebnis, grund, zuege: ch.history() });
 }
 const schArchivErgebnis = (e) => ({ gewonnen: "🏆 gewonnen", verloren: "verloren", remis: "🤝 unentschieden", abgebrochen: "abgebrochen" }[e.ergebnis] || "") + (e.grund ? ` (${e.grund})` : "");
 const schArchivTitel = (e) => `Du (${e.ich === "w" ? "Weiß" : "Schwarz"}) gegen ${e.gegner}${e.art === "pc" && e.stufe ? ` (${{ leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" }[e.stufe] || e.stufe})` : ""}`;
@@ -1432,7 +1432,7 @@ async function schNsZeigen() {
       <div class="sch-kopf"><button class="knopf klein" onclick="schNsZu()">‹ Zurück</button><b>📼 Meine Partien</b></div>
       ${l.length ? l.map((e) => `<div class="zeile sch-ns-zeile"><div style="flex:1;min-width:0"><b>${esc(schArchivTitel(e))}</b><div class="hinweis" style="margin:0;font-size:.85rem">${esc(schArchivDatum(e.zeit))} · ${esc(schArchivErgebnis(e))} · ${e.zuege.length} Halbzüge</div></div>
         <button class="knopf klein haupt" onclick="schNachspielen(schArchiv().find((x) => x.id === '${esc(e.id)}'), true)">▶ Nachspielen</button><button class="knopf klein" onclick="schArchivWeg('${esc(e.id)}')" title="Aus der Liste löschen" aria-label="Löschen">🗑️</button></div>`).join("")
-        : `<p class="hinweis">Noch keine Partie aufgezeichnet. Jede Partie gegen Twinkey kommt nach dem Ende von selbst hierher, Partien gegen Mitglieder, sobald du sie beendet ansiehst.</p>`}
+        : `<p class="hinweis">Noch keine Partie aufgezeichnet. Jede Partie gegen ${pjWort("Twinkey")} kommt nach dem Ende von selbst hierher, Partien gegen Mitglieder, sobald du sie beendet ansiehst.</p>`}
       <p class="hinweis sch-tipp">Gespeichert auf diesem Gerät – die letzten ${SCH_ARCHIV_MAX} Partien.</p></div>`;
     return;
   }
@@ -2427,7 +2427,7 @@ const fdkSichtbar = () => aktuelleAnsicht === "spiele" && SP.tab === "pc" && SP.
 let FDK_MG = null;
 let FDKM = { id: null, anim: null, rollt: false, fragt: false, klingelt: false, sendet: false, texte: [], gesehen: null };
 const fdkUi = () => (FDK_MG ? FDKM : FDKP);
-const fdkGeg = () => FDK_MG?.name || "Twinkey";
+const fdkGeg = () => FDK_MG?.name || pjWort("Twinkey");
 const fdkWer = (s) => (s ? fdkGeg() : "Du");
 const fdkZuf = (l) => l[Math.floor(Math.random() * l.length)];
 function fdkSag(text, tw = false) { // Ansage (mit 🔊), Twinkeys Sätze mit Männerstimme
@@ -2535,15 +2535,15 @@ function fdkPcZeigen() {
   if (!F) {
     const wahl = (name, fn, wert, opt) => `<label>${name}<select onchange="${fn}(this.value)">${opt.map(([w, t]) => `<option value="${w}"${String(wert) === String(w) ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
     $("spInhalt").innerHTML = `<div class="karte sp-karte fdk-karte">
-      <div class="sp-stand"><span>Du <b>${s.ich}</b></span><span>🤝 <b>${s.remis}</b></span><span><b>${s.pc}</b> 🧑‍🍳 Twinkey</span></div>
-      <p style="margin:6px 0">🧑‍🍳 <b>Fang den Koch – Küchenrallye</b>: Du (rote Mütze) gegen Twinkey (blaue Mütze). Hol die Zutaten, koch das Gericht, ab an den Pass und klingeln!</p>
+      <div class="sp-stand"><span>Du <b>${s.ich}</b></span><span>🤝 <b>${s.remis}</b></span><span><b>${s.pc}</b> 🧑‍🍳 ${pjWort("Twinkey")}</span></div>
+      <p style="margin:6px 0">🧑‍🍳 <b>Fang den Koch – Küchenrallye</b>: Du (rote Mütze) gegen ${pjWort("Twinkey")} (blaue Mütze). Hol die Zutaten, koch das Gericht, ab an den Pass und klingeln!</p>
       <div class="sch-einst fdk-einst">${wahl("😊 Gerichte", "fdkStufe", FDKP.stufe, [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]])}${wahl("🍽️ Länge", "fdkAnzahl", FDKP.anzahl, [[1, "1 Gericht"], [2, "2 Gerichte"], [3, "3 Gerichte"]])}</div>
       <p class="hinweis" style="margin:6px 0">Leicht z. B. Pfannkuchen, mittel z. B. Gulasch, schwer z. B. Rinderroulade. Beide bekommen gleich schwere Gerichte.</p>
       ${spLeiste(spKnopf("▶", "Los geht’s", "fdkStart()", { haupt: true }), schTonKnopf(), spAnsageKnopf("fdk"), spKnopf("📖", "Regeln", "fdkRegeln()"), s.ich + s.pc + s.remis ? spStandKnopf("fdkStandWeg()") : "")}</div>`; return; }
   const sg = F.phase === "ende" ? fdkSieger(F) : null, [A, B] = F.sp.map((S) => S.punkte);
-  const ende = F.phase !== "ende" ? "" : `<div class="sp-banner ${sg === 0 ? "sieg" : sg === 1 ? "niederlage" : "remis"}">${sg === 0 ? "🏆 Feierabend – du hast gewonnen!" : sg === 1 ? "Feierabend – 🧑‍🍳 Twinkey war besser." : "🤝 Feierabend – unentschieden!"} ⭐ ${A} : ${B}</div>${fdkAbrechnung(F)}`;
+  const ende = F.phase !== "ende" ? "" : `<div class="sp-banner ${sg === 0 ? "sieg" : sg === 1 ? "niederlage" : "remis"}">${sg === 0 ? "🏆 Feierabend – du hast gewonnen!" : sg === 1 ? pjWort("Feierabend – 🧑‍🍳 Twinkey war besser.") : "🤝 Feierabend – unentschieden!"} ⭐ ${A} : ${B}</div>${fdkAbrechnung(F)}`;
   $("spInhalt").innerHTML = `<div class="karte sp-karte fdk-karte">${ende}
-      <div class="sch-twinkey" role="status" aria-live="polite"><span class="sch-tw-kopf" aria-hidden="true">🧑‍🍳</span><p class="sch-tw-blase"><b>Twinkey:</b> ${esc(FDKP.tw || "Auf die Plätze, fertig, kochen!")}</p></div>
+      <div class="sch-twinkey" role="status" aria-live="polite"><span class="sch-tw-kopf" aria-hidden="true">🧑‍🍳</span><p class="sch-tw-blase"><b>${pjWort("Twinkey")}:</b> ${esc(FDKP.tw || "Auf die Plätze, fertig, kochen!")}</p></div>
       <div class="fdk-tisch">${fdkTablett(F, 0)}${fdkBrettHtml(F)}${fdkTablett(F, 1)}</div>
       ${fdkHandHtml(F)}
       <div class="sp-status fdk-ansage${F.dran === 0 && (F.phase === "wuerfeln" || F.phase === "wahl") ? " sp-ichdran" : ""}" aria-live="polite">${esc(FDKP.text || "🎲 Tippe auf den Würfel.")}</div>
@@ -2562,12 +2562,12 @@ const fdkAnzahl = (w) => { FDKP.anzahl = [1, 2, 3].includes(+w) ? +w : 2; fdkMer
 function fdkRegeln(danach) {
   const bild = (n, sym, titel, text) => `<div class="fdk-regel"><div class="fdk-regel-nr">${n}</div><div class="fdk-regel-sym" aria-hidden="true">${sym}</div><div><b>${titel}</b><div class="hinweis" style="margin:2px 0 0">${text}</div></div></div>`;
   const f = blattAuf("fdkRegelBlatt", `<h3 style="margin:0 0 6px">📖 So geht Fang den Koch</h3>
-    ${bild(1, "🧾", "Dein Bon", "Links liegt dein Tablett: das Gericht, die Zutaten (mit der Station, wo es sie gibt) und die Arbeitsschritte. Twinkey hat rechts ein gleich schweres Gericht.")}
+    ${bild(1, "🧾", "Dein Bon", pjWort("Links liegt dein Tablett: das Gericht, die Zutaten (mit der Station, wo es sie gibt) und die Arbeitsschritte. Twinkey hat rechts ein gleich schweres Gericht."))}
     ${bild(2, "🎲", "Würfeln und laufen", "Würfeln – dann ein leuchtendes Feld antippen, links- oder rechtsherum. Kommst du an einer Station vorbei, die du brauchst, darfst du dort anhalten (Schild „Halt“) – die restlichen Augen verfallen. Grün = hier gibt es etwas für dich.")}
     ${bild(3, "🔥", "Kochen", "Erst alle Zutaten aufs Tablett, dann am 🔥 Herd, in der 🍟 Fritteuse oder im ♨️ Ofen zubereiten. Manches dauert 2 Züge.")}
     ${bild(4, "🛎️", "Pass und Klingel", "Fertig? An eine 🛎️ Durchreiche – dann ist das Gericht am Pass und deine Stoppuhr hält an. Wer es eilig hat, darf an der Durchreiche mit „🛎️ Jetzt abgeben“ auch früher klingeln. Jeder Wurf zählt 3 Küchenminuten. Punkte: Grundpunkte, Tempo unter der Richtzeit, +3 Erster am Pass, +2 ohne Pech; −3 je vergessene Zutat, −5 je fehlender Schritt.")}
-    ${bild(5, "❗", "Ereignisse und Zusammenstoß", "Auf einem ❗-Feld ziehst du eine Karte. Pech wirkt sofort und hat eine Aufgabe (z. B. „kein Gas: erst ins 📋 Büro“). Landest du im Gang genau auf Twinkey, lässt er eine Zutat fallen – und umgekehrt!")}
-    ${bild(6, "🃏", "Aktionskarten", "Glückskarten kommen auf die Hand (höchstens 3) – jeder startet mit einer. Vor dem Würfeln darfst du eine ausspielen: ⚡ Turbo (zwei Würfel), 🚪 Abkürzung, 🤏 Zutat klauen, 🔧 Twinkey das Gas abdrehen, 🚚 Lieferant, 🔪 Mise en place. 🛡️ Sous-Chef schützt von selbst vor dem nächsten Pech.")}
+    ${bild(5, "❗", "Ereignisse und Zusammenstoß", pjWort("Auf einem ❗-Feld ziehst du eine Karte. Pech wirkt sofort und hat eine Aufgabe (z. B. „kein Gas: erst ins 📋 Büro“). Landest du im Gang genau auf Twinkey, lässt er eine Zutat fallen – und umgekehrt!"))}
+    ${bild(6, "🃏", "Aktionskarten", pjWort("Glückskarten kommen auf die Hand (höchstens 3) – jeder startet mit einer. Vor dem Würfeln darfst du eine ausspielen: ⚡ Turbo (zwei Würfel), 🚪 Abkürzung, 🤏 Zutat klauen, 🔧 Twinkey das Gas abdrehen, 🚚 Lieferant, 🔪 Mise en place. 🛡️ Sous-Chef schützt von selbst vor dem nächsten Pech."))}
     ${bild(7, "📦", "Knappe Vorräte", "Jede Vorratsstation hat nur 2 Kisten – wer zuerst kommt, nimmt! Ist eine leer, muss jemand im 📋 Büro nachbestellen; das füllt für beide wieder auf.")}
     <div class="sp-knopfreihe"><button class="knopf haupt" id="fdkRegelOk"><span class="kt-ico">👍</span>Verstanden</button></div>`);
   f.style.zIndex = "2100";
@@ -2579,7 +2579,7 @@ function fdkStart() {
   FDKP.runde = (FDKP.runde || 0) + 1;
   const F = fdkNeu({ stufe: FDKP.stufe, anzahl: FDKP.anzahl }); F.dran = FDKP.runde % 2 ? 0 : 1; // wer anfängt, wechselt (fair)
   FDKP.F = F; FDKP.rollt = false; FDKP.anim = null; FDKP.fragt = false; fdkTw("start");
-  FDKP.text = F.dran === 0 ? "Die Küche ist offen – du fängst an. Tippe auf den Würfel!" : "Die Küche ist offen – Twinkey fängt an.";
+  FDKP.text = F.dran === 0 ? "Die Küche ist offen – du fängst an. Tippe auf den Würfel!" : pjWort("Die Küche ist offen – Twinkey fängt an.");
   fdkMerken(); fdkSag(FDKP.text); fdkPcZeigen(); if (F.dran === 1) fdkPcZug();
 }
 async function fdkWurfAnimation(F, s) { // gibt { w, a, b } zurück – mit ⚡ Turbo zwei Würfel
@@ -2713,10 +2713,10 @@ async function fdkPcZug() { // Twinkey zieht von selbst – auch mehrmals hinter
         if (r.zugVorbei) { await fdkNachZug(F); if (F.dran !== 1 || F.phase !== "wuerfeln") return; continue; } }
       fdkWurfBeginn(F, 1); const r = await fdkWurfAnimation(F, 1), w = r.w; if (FDKP.F !== F) return;
       F.wurf = Math.min(6, r.a); const o = fdkKiWahl(F, 1, fdkOptionen(F, 1, w));
-      FDKP.text = `🧑‍🍳 Twinkey würfelt ${fdkWurfText(r)}.`; F.phase = "laeuft";
+      FDKP.text = `🧑‍🍳 ${pjWort("Twinkey")} würfelt ${fdkWurfText(r)}.`; F.phase = "laeuft";
       if (!(await fdkLaufen(F, 1, o.weg))) return;
       const ev = fdkZiehen(F, 1, o); if (F.phase === "laeuft") F.phase = "wuerfeln";
-      if (!ev.length) FDKP.text = `🧑‍🍳 Twinkey würfelt ${w} und läuft weiter.`;
+      if (!ev.length) FDKP.text = `🧑‍🍳 ${pjWort("Twinkey")} würfelt ${w} und läuft weiter.`;
       await fdkEreignisse(F, 1, ev); if (FDKP.F !== F) return;
       await fdkNachZug(F); // ruft fdkPcZug nicht doppelt auf (Kette läuft schon)
       if (F.dran !== 1 || F.phase !== "wuerfeln") return;
@@ -2728,7 +2728,7 @@ function fdkWerten() {
   F.gewertet = true; const sg = fdkSieger(F), [a, b] = F.sp.map((S) => S.punkte);
   if (sg === 0) FDKP.stand.ich++; else if (sg === 1) FDKP.stand.pc++; else FDKP.stand.remis++;
   fdkTw(sg === 1 ? "sieg" : "niederlage");
-  FDKP.text = sg === 0 ? `Feierabend! Du gewinnst mit ${a} zu ${b} Punkten.` : sg === 1 ? `Feierabend! Twinkey gewinnt mit ${b} zu ${a} Punkten.` : `Feierabend! Unentschieden, ${a} zu ${b}.`;
+  FDKP.text = sg === 0 ? `Feierabend! Du gewinnst mit ${a} zu ${b} Punkten.` : sg === 1 ? `Feierabend! ${pjWort("Twinkey")} gewinnt mit ${b} zu ${a} Punkten.` : `Feierabend! Unentschieden, ${a} zu ${b}.`;
   fdkMerken(); fdkSag(FDKP.text);
   try { navigator.vibrate?.(sg === 0 ? [60, 40, 60, 40, 120] : 80); } catch (e) { stillFehler(e); }
   fdkPcZeigen();

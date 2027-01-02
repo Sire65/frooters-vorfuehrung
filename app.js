@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.23.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.24.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -117,14 +117,14 @@ const TEILE_LISTE = {
   druckordner: { einstieg: ["doStart"], sri: "sha384-6d17NaaUdP2W1CmQIB7P2PwoAb00XwHREu6zspYKFkCyYakERyLtkP18tGcbuPG2" }, // KC-CLUB-DRUCKORDNER: Büro → Drucker → 🗂️ Druckordner (Kundenpreisliste, Interne Preisliste, Allergene, Etiketten, Kassen-Karten, Ordner Weihnachtsmarkt)
   kundenpreisliste: { einstieg: ["kplStart"], sri: "sha384-BxEjHxxnYSpZ+UXvDIXjrrJGku7FC7V6f5WYw0TQnHEPzSV/VDSczBcDYouux+DN" }, // KC-CLUB-KUNDENPREISLISTE (3.32.0): Büro → Drucker → 📋 Kundenpreisliste (Entwurf 20, Preise/Allergene automatisch, nur Clubleitung)
   etiketten: { einstieg: ["peStart"], sri: "sha384-RsLmUNF6uN5zYnaOMeujQh2WO6lk3e0XLjX6OVSHOMglvhryO1BEBUyJbi5uwkpH" }, // KC-CLUB-PREISETIKETTEN (12.11.2026): Büro → Drucker → 🏷️ Preisetiketten (nur Clubleitung)
-  videos: { einstieg: ["erklaerVideos", "rgListeAbspielen", "rundgangStart", "stimmenWahl", "installAnleitung"], sri: "sha384-ACFIIRT3TPTOKFvz00rOA7A2W/aX1KGQmaica1YyUn6ndZV38pQSt29M5mi1oc6d" }, // Stufe 1: Erklär-Videos (Abspieler, Drehbücher, Stimmen)
+  videos: { einstieg: ["erklaerVideos", "rgListeAbspielen", "rundgangStart", "stimmenWahl", "installAnleitung"], sri: "sha384-aOCdMh5Z1m/9CeIQR65RX4qfhmPP6GqIrbAH9pQJXkjjpIn1R/LnKfgZM7tquHau" }, // Stufe 1: Erklär-Videos (Abspieler, Drehbücher, Stimmen)
   szenen: { einstieg: ["jahreszeitVorschau"], sri: "sha384-u8wBhUeeRbuXWmogU9AodtTmDFglc/irjWthx2JMAyXpgy+JFz3Bg+lchQDvIQUs" }, // Stufe 3b: Kopf-Szenen (Jahreszeiten, Sim-Jü, Themen) – kurz nach dem Start über szenenSpaeter
-  sprache: { einstieg: ["spracheEnglisch", "spracheDeutsch"], sri: "sha384-N/3MmoyPfl7dUGDmNgaq9X3s7HvHzk5VRKZs/xLaBNnkNSYK7xQLANES8BjD8iPs" }, // KC-CLUB-SPRACHE: Bedienung auf Englisch – nur geladen, wenn jemand 🇬🇧 wählt
-  rueckseite: { einstieg: ["bwClubSong"], sri: "sha384-64Fth+T42SuGeu9xaSL2CgY1iQQo6NOFdc1KofPSz3TuRIFQCwrRNDFYxEACem44" }, // Stufe 3: Rückseite (Rätsel, Spiegel, Diashow, Tafel, Flipchart, Bühne) – sonst über esTab
-  spiele: { einstieg: ["spStart", "spZeigen", "spLaden", "spNachsehen", "spOeffnen", "spTab", "spZurueck", "spArtWahl", "spArtSchalten", "spBereitSetzen", "spEinlSchalter", "spEinlAntwort", "spLiveAntwort", "spMitgliedKnopf"], sri: "sha384-hA+OJZvXHJG7g0f3Dv0rQUmKECB6hD+e/KMiNc+F743USc+ynPDOKSLZwR7ZXgSP" }, // Stufe 2: Spiele (Schach, Doppelkopf, Bauernskat, MÄDN, Fang den Koch, Küchenterror)
+  sprache: { einstieg: ["spracheEnglisch", "spracheDeutsch"], sri: "sha384-QcuOYB3J9EZOBCbeI35fbJ44vpTlN6OdtoC+0pylP5M2ybti+bdYC0bj1r4iIhgy" }, // KC-CLUB-SPRACHE: Bedienung auf Englisch – nur geladen, wenn jemand 🇬🇧 wählt
+  rueckseite: { einstieg: ["bwClubSong"], sri: "sha384-h2FlimCxjbqvYgNKt6jKledCCJc3Q5IoNezLxpaqtgB9BouwsyJHtb+k800iuyBQ" }, // Stufe 3: Rückseite (Rätsel, Spiegel, Diashow, Tafel, Flipchart, Bühne) – sonst über esTab
+  spiele: { einstieg: ["spStart", "spZeigen", "spLaden", "spNachsehen", "spOeffnen", "spTab", "spZurueck", "spArtWahl", "spArtSchalten", "spBereitSetzen", "spEinlSchalter", "spEinlAntwort", "spLiveAntwort", "spMitgliedKnopf"], sri: "sha384-BymY09eC7JAKGNp3VMPG+S35hyMjWzLftlXAPns2MIa57seXPVQloZWrpGhWT+6E" }, // Stufe 2: Spiele (Schach, Doppelkopf, Bauernskat, MÄDN, Fang den Koch, Küchenterror)
   tischlive: { einstieg: ["tlStart", "tlStopp", "tlZeichnen", "tlPlatz", "tlRegeln"], sri: "sha384-xP4LXyeyTp1iHZNWH93P74wgJzhX7GEm1y/XT6pUWPCmGC/b7krunCwxbopoxfs4" }, // 2.766.0 KC-CLUB-RUNDER-TISCH-LIVE: Ton, Kamera, Bildschirm, Unterlagen zeigen am Tisch
   buero: { einstieg: ["ersBuchOeffnen", "eblDruck", "buStart", "buEingang", "buEingangLaden", "buLaden", "buZeigen", "buZurueck", "buNachherNeu", "buSitzungOeffnen", "buFeste", "buFreudLeid", "buNeuOeffnen", "buNeuWeg", "begruessungSenden", "tiHeuteAus", "dvStart", "ersCsvOeffnen", "ggUebersicht", "ggWahl", "leitungStartSetzen", "sbBrief", "druckSitzung", "druckBrief", "druckFeste", "druckMitgliederliste", "druckDienstUebersicht", "adbStart", "buAufgabePruefen", "buInformierenFragen"], sri: "sha384-367aNLaxNFqmf+ovq87pFR0zUBNi7HP8fJmfYN4AdPUoqpwaEcKmqJ4FQj6gneQM" }, // Stufe 4: Büro-Werkzeuge der Clubleitung – beim ersten Öffnen des Büros; Ausdrucke (DRUCKARTEN) warten über die druck…-Platzhalter
-  hilfe: { einstieg: ["twFrageStart", "twOffenStart", "sucheAuf", "suSucheKnopf"], sri: "sha384-qPLMnhcqXtOulVnB+xvLOQCuzgcm/XM6lEc0Z0UAr6s3xJLhxtGfx4Ntckd3PqD5" }, // Stufe 5: Hilfe-Werkzeuge (Frag Twinkey, Mitglied fragen, Schnellsuche) – beim ersten Antippen
+  hilfe: { einstieg: ["twFrageStart", "twOffenStart", "sucheAuf", "suSucheKnopf"], sri: "sha384-A2K5Ql7Rn7Sxd94YsC9wDN1MnW9yOzV5kH39A5rBw/tVLr0sUjwPVaG0ClcH+fWO" }, // Stufe 5: Hilfe-Werkzeuge (Frag Twinkey, Mitglied fragen, Schnellsuche) – beim ersten Antippen
   hilfetexte: { einstieg: ["hilfetexteLaden"], sri: "sha384-wJYGA/L5KMB4IDcdGbylIPv5IX5ufkXQcy6sDYdgVWFDO/y936RcJWM9cdxF8hhl" }, // Stufe 6: Texte des Hilfe-Zentrums (const HILFE) – kurz nach dem Start über hilfetexteSpaeter
   rechner: { einstieg: ["rechnerOeffnen"], sri: "sha384-H7GyX7+n/snYo2KCsg0NEVh+/3f5+VKc3Q0v929ZakcH9CY2q/Sm4DDRP8wb06KV" }, // 2.811.0 KC-CLUB-RECHNER: Tischrechner im Büro, „rechne …“ per Sprache
   tippspiel: { einstieg: ["tpStart", "tpTag", "tpMitmachen", "tpTippen", "tpZeigen"], sri: "sha384-TmTT8moklRMnlMkFMEvDoG4n77J38FZ0y9shOSl+WdZZEJ3TwUy0xx6MdmBzN4EN" }, // 2.971.0 KC-CLUB-TIPPSPIEL (Wunschliste #96): Bundesliga-Tippspiel
@@ -136,7 +136,7 @@ const TEILE_LISTE = {
   anbieter: { einstieg: ["anbStart"], sri: "sha384-VRKQJRpJ0sFMbWvGXMd4PTMx696w8wb+P2rYefQ6qAvAXKbkvQm4Ck5xde017jvX" }, // 2.842.0 KC-CLUB-ANBIETER-NEUES (Wunschliste #78): Admin-Kachel „📰 Anbieter“ (nur beim Öffnen)
   istzeit: { einstieg: ["irOeffnen", "irAenderungen"], sri: "sha384-eXr7D0BMY96JkI9jnzENVBNfGWrVap475CUNOMs2k8Afsosh01kWnDdJTJtXedsc" }, // KC-CLUB-IST-RUECKFRAGE: „🗓️ Meine Ist-Zeiten“ nach dem Dienst (nur beim Öffnen)
   nutzperson: { einstieg: ["npStart", "npAlle"], sri: "sha384-Z+v9oW3/Vp/DObApKnj6423OFyD/mLKqkI6+rUmBzRUYABaoE9X1rnta/qubtMEX" }, // KC-CLUB-NUTZUNG-PERSON: „📊 Meine Nutzung“ / „📊 Nutzung je Mitglied“ (nur beim Öffnen)
-  meinjahr: { einstieg: ["mjStart", "mjAlle"], sri: "sha384-cfCYb2r6iHDU1HRMExe08gPgchSUl9Dz1evEgIS0LpC/FMAtxG/wTT4kvyBuolFr" }, // KC-CLUB-MEIN-JAHR: „🎁 Mein Club-Jahr“ / „alle im Vergleich“ (nur beim Öffnen)
+  meinjahr: { einstieg: ["mjStart", "mjAlle"], sri: "sha384-gHEYcxRYBHOaOBpSl/WsuWqtHRe9pGp4xY1jB8Jcc3cGjFN59rd35nySAT8RGQBF" }, // KC-CLUB-MEIN-JAHR: „🎁 Mein Club-Jahr“ / „alle im Vergleich“ (nur beim Öffnen)
   nutzung: { einstieg: ["nuStart"], sri: "sha384-V8qj7CYfmmydkhppRZkaB/XjF0ATARL/4dwYcdXMeRUQ+cFMm2ijWGLzZIt1uha/" }, // 2.829.0 KC-CLUB-NUTZUNG-ALLE: „📈 So nutzen wir die App“ für alle (nur beim Öffnen)
   hoernchen: { einstieg: ["hoernchenTag", "hoernchenBuehne", "hoernchenSchenken", "hoernchenVorschau"], sri: "sha384-8g4o24UwN8n77Slf5FiwRl+jMPUynYyolfjt2QQ+xFyN7XKKeHFyQAQ8kRP33y0T" }, // KC-CLUB-HOERNCHEN (11.12.2026): „🐿️ Streifenhörnchen“ – nur bei neuen Nüssen und beim Öffnen
   garten: { einstieg: ["gartenStart", "gartenTag", "gartenReif", "gartenGeschenk", "gartenNeujahr", "gartenNeujahrWahl", "gtAblegerFrage", "gtAblegerVerschenken", "gtAblegerGeschenk"], sri: "sha384-0qnSHh6BrGD/xDOjZDInjl8Y6rctuOveVJ5dNCZA9q1UgQGU3wu090Qrd+cgSSk3" }, // KC-CLUB-SAMEN (#84): „🌱 Mein Garten“ – nur beim Öffnen und einmal am Tag beim Start
@@ -152,9 +152,10 @@ const TEILE_LISTE = {
   stechuhr: { einstieg: ["fbStechuhrStart"], sri: "sha384-f78j/7niEVczFsferwR8W2Qx9tpuAb2OjXFu6XqHVUbCCIJduJzobv6HukdrhhSV" }, // KC-KERN-7 (5.13.0): „⏱️ Stechuhr“ – stempeln, Stundenkonto, Woche prüfen, Monatsliste (nur beim Öffnen)
   abwesenheit: { einstieg: ["fbAbwesenheitStart"], sri: "sha384-KJ9D77erduhKUWMtXEtO5lcO5rs2C0is7xaPcK2tKms0rOFcacC1IzrQRt6ij6o3" }, // KC-KERN-7 (5.13.0): „🏖️ Abwesenheit“ – Urlaub, krank, Urlaubskonto, Anträge (nur beim Öffnen)
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-/oFrabDGWY2e7nKk7Un6gg/wDnRFdoxPAnXVwu6UKGxZDW2vf3DaN4qvMRHR9gqq" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
+  fbueberblick: { einstieg: ["fbUeberblickStart"], sri: "sha384-hwbqoL2XqOLWx3tsnjlCwJ4/BX6DkE74kChBryfG1VZyQ4HpGraEwtuTApd1nKWN" }, // KC-KERN-11 (5.24.0): „🚦 Filialen im Blick“ – Ampel je Filiale, Filiale wählen
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-sFXd6iKBqqrpY7CJPw6uizPw1DVGudWquRKsUVGMMoTnnCirfr7InenFjofn3JJD" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-CnRuiTCk+cXxH7Axy3jejDopFysIRsv+WmYT81pogx8vKW2+J6nOdORBmqMYl7VP" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};
@@ -1129,13 +1130,13 @@ const ENTWICKLER = { person_id: "KC-P-002", name: "Hans-Joachim Koch", bild: "en
 function entwicklerZeigen() {
   const ich = ICH?.person_id === ENTWICKLER.person_id;
   blattAuf("entwicklerBlatt", `<div class="ew-kopf"><img class="ew-foto" src="${ENTWICKLER.bild}" alt="${esc(ENTWICKLER.name)}" width="120" height="161"><div>
-      <h3 style="margin:0">${esc(ENTWICKLER.name)}</h3><div class="hinweis">Entwickler und Designer der Köcheclub-App</div>
-      <div class="hinweis" style="margin-top:4px">👨‍🍳 Köcheclub Werne · since 1991</div></div></div>
+      <h3 style="margin:0">${esc(ENTWICKLER.name)}</h3><div class="hinweis">Entwickler und Designer der ${pjWort("Köcheclub-App")}</div>
+      <div class="hinweis" style="margin-top:4px">👨‍🍳 ${pjWort("Köcheclub Werne")} · since 1991</div></div></div>
     <p>Hans-Joachim Koch wurde 1961 in Holzwickede geboren. Bereits mit 16 Jahren begann er seine Ausbildung zum Koch. Nach mehreren Jahren Berufserfahrung legte er im Alter von 25 Jahren erfolgreich seine Meisterprüfung ab. Anschließend absolvierte er die Weiterbildung zum diätetisch geschulten Koch.</p>
     <p>Seine beruflichen Stationen führten ihn durch verschiedene Restaurants sowie Großküchen in Krankenhäusern, Altenheimen, Einrichtungen der Behindertenhilfe, Kindergärten und Schulen, in denen er bis zu seinem Ruhestand tätig war.</p>
-    <p>Seit der Gründung des Köcheclubs Werne im Jahr 1991 ist er aktives Gründungsmitglied. Neben seiner Leidenschaft für das Kochen begeisterte ihn schon immer die Computertechnik.</p>
-    <p>Die <b>Köcheclub-App</b> entwickelte er, damit alle Mitglieder einfach in Verbindung bleiben – Termine, Nachrichten, Dienstwünsche und vieles mehr an einem Ort, verständlich und kostenlos.</p>
-    <p class="hinweis" style="margin:0 0 10px">Version ${esc(APP_VERSION)} · © 2026 Köcheclub Werne · kostenlos und werbefrei</p>
+    <p>Seit der Gründung des ${pjWort("Köcheclubs Werne")} im Jahr 1991 ist er aktives Gründungsmitglied. Neben seiner Leidenschaft für das Kochen begeisterte ihn schon immer die Computertechnik.</p>
+    <p>Die <b>${pjWort("Köcheclub-App")}</b> entwickelte er, damit alle Mitglieder einfach in Verbindung bleiben – Termine, Nachrichten, Dienstwünsche und vieles mehr an einem Ort, verständlich und kostenlos.</p>
+    <p class="hinweis" style="margin:0 0 10px">Version ${esc(APP_VERSION)} · © 2026 ${pjWort("Köcheclub Werne")} · kostenlos und werbefrei</p>
     <div class="knoepfe" style="flex-direction:column;align-items:stretch">${ich ? "" : `<button class="knopf haupt" onclick="fensterZu($('entwicklerBlatt'));direkt('${ENTWICKLER.person_id}')">💬 Hansi schreiben</button>`}
       <button class="knopf" onclick="fensterZu($('entwicklerBlatt'))">Schließen</button></div>`);
 }
@@ -1144,11 +1145,11 @@ function entwicklerZeigen() {
 // Registry IMPRESSUM: die Angaben einer Anbieterkennzeichnung (Name, Rechtsform, Anschrift, Vertretung, Kontakt, Register, inhaltlich verantwortlich).
 // Nichts wird erfunden: Leere Felder (null) sieht der Admin als „⚠️ fehlt noch“, Mitglieder sehen die Zeile nicht. Ausfüllen nur hier (eine Stelle).
 const IMPRESSUM = {
-  anbieter: "Köcheclub Werne",
+  anbieter: pjWort("Köcheclub Werne"),
   // 2.831.0 Angaben von Hansi (03.11.2026): „Kein e. V. – nur loser Zusammenschluss von Berufsköchen und Köchinnen“, Anschrift c/o Klaus Zander,
   // vertreten wie Anschrift (Klaus Zander), verantwortlich derzeit der Entwickler (ohne Anschrift); Kontakt = E-Mail von Klaus (2.832.0).
   rechtsform: "Kein eingetragener Verein – loser Zusammenschluss von Berufsköchinnen und Berufsköchen",
-  anschrift: "Köcheclub Werne\nc/o Klaus Zander\nAn den 12 Bäumen 5\n59368 Werne",
+  anschrift: pjWort("Köcheclub Werne\nc/o Klaus Zander\nAn den 12 Bäumen 5\n59368 Werne"),
   vertreten: "Klaus Zander",
   kontakt: "E-Mail: zander-k@web.de", // 2.832.0 Hansi: „E-Mail-Adresse von Klaus raussuchen und eintragen“ (aus den Mitgliederdaten)
   register: false,           // false = entfällt (kein eingetragener Verein, daher kein Vereinsregister)
@@ -1167,7 +1168,7 @@ function impressumZeigen() {
     ${zeile("Kontakt", I.kontakt, "E-Mail-Adresse (Telefon freiwillig)")}
     ${I.register ? zeile("Registereintrag", I.register, "") : I.register === null && adm ? `<p><b>Registereintrag</b><br>${fehlt("nur bei e. V.: Registergericht und Nummer")}</p>` : ""}
     ${zeile("Inhaltlich verantwortlich", I.verantwortlich, "Name und Anschrift")}
-    <p><b>Zweck der App</b><br>Die Köcheclub-App ist ein internes Angebot für die Mitglieder des Köcheclubs Werne: Termine, Nachrichten, Dienstpläne und Club-Unterlagen an einem Ort. Sie ist kostenlos und werbefrei und nur mit persönlichem Zugangslink nutzbar.</p>
+    <p><b>Zweck der App</b><br>Die ${pjWort("Köcheclub-App")} ist ein internes Angebot für die Mitglieder des ${pjWort("Köcheclubs Werne")}: Termine, Nachrichten, Dienstpläne und Club-Unterlagen an einem Ort. Sie ist kostenlos und werbefrei und nur mit persönlichem Zugangslink nutzbar.</p>
     <p><b>Haftung für Inhalte</b><br>Die Inhalte werden mit Sorgfalt erstellt. Für Beiträge, die Mitglieder selbst einstellen (z. B. Nachrichten, Pinnwand, Fotos), sind die jeweiligen Mitglieder verantwortlich. Hinweise auf fehlerhafte Inhalte bitte an die Clubleitung.</p>
     <p><b>Haftung für Links</b><br>Die App kann Links zu Seiten anderer Anbieter enthalten. Für deren Inhalte ist der jeweilige Anbieter verantwortlich.</p>
     <p><b>Urheberrecht</b><br>Texte, Bilder und Programm der App sind urheberrechtlich geschützt. Fotos und Dokumente von Mitgliedern bleiben deren Eigentum und dürfen nur im Club verwendet werden.</p>
@@ -1323,10 +1324,24 @@ function orgMeineMerken(d) {
   const o = orgMerkLesen(), ids = (d.standorte || []).map((s) => s.id);
   o.namen = Object.fromEntries((d.einheiten || []).filter((e) => ids.includes(e.id)).map((e) => [e.id, e.name]));
   if (!ids.includes(o.id)) o.id = ids.includes(d.stamm) ? d.stamm : ids[0] || null;
+  const vorher = orgStartGruppe();
+  o.rollen = Object.fromEntries((d.standorte || []).map((s) => [s.id, s.rollen || []])); o.art = d.art || null; // KC-KERN-11: für den Startbildschirm je Rolle
   try { localStorage.setItem(ORG_MERK, JSON.stringify(o)); } catch (e) { stillFehler(e); }
+  if (orgStartGruppe() !== vorher) try { if (typeof aktuelleAnsicht !== "undefined" && aktuelleAnsicht === "start") kachelnZeigen(); } catch (e) { stillFehler(e); }
+}
+// KC-KERN-11 (5.24.0, Hansi „anhand der Rollen müssen sich auch die Startbildschirme ändern“): Startgruppe aus meinen Rollen an der gewählten Filiale.
+// blick = Unternehmensleitung, Bezirk (auch Vertretung), Qualität, Extern · leitung = Shopleitung und Vertretung · personal = Personalabteilung · sonst team.
+// Nur die Anordnung der Startseite – was jemand darf, prüft der Server bei jedem Befehl.
+const ORG_GRUPPE_ROLLEN = { blick: ["unternehmensleitung", "unternehmensleitung_v", "betreiber", "bezirksleitung", "bezirksleitung_v", "qualitaet", "hygiene_extern", "extern_lesen"],
+  leitung: ["shopleitung", "shopleitung_v", "schichtleitung"], personal: ["personal"] };
+function orgStartGruppe() {
+  if (!ORG_AN) return null;
+  const o = orgMerkLesen(), r = (o.rollen || {})[o.id] || [];
+  for (const g of ["blick", "leitung", "personal"]) if (r.some((x) => ORG_GRUPPE_ROLLEN[g].includes(x))) return g;
+  return "team";
 }
 const orgUnter = () => { const o = orgMerkLesen(); return o.id ? `📍 ${o.namen?.[o.id] || o.id}` : "Filiale wählen"; };
-if (ORG_AN) setTimeout(() => { if (ICH && zugang() !== "gast") api("org_meine").then(orgMeineMerken).catch(stillFehler); }, 15000); // einmal nach dem Start abgleichen
+if (ORG_AN) setTimeout(() => { if (ICH && zugang() !== "gast") api("org_meine").then(orgMeineMerken).catch(stillFehler); }, orgMerkLesen().rollen ? 15000 : 800); // einmal nach dem Start abgleichen (KC-KERN-11: ohne gemerkte Rollen gleich)
 // ---------- KC-KERN-7 (Stufe 7, 5.12.0): Vorführung im Browser (Profil vorfuehrung: true, nur Projekte mit Standorten) ----------
 // Beispieldaten statt Server: dieselben Befehle wie auf dem Server (teile/fbvorf.js, gebaut aus den Server-Modulen), der Speicher liegt im Gerät.
 // Keine Anfrage verlässt das Gerät, kein Zugangslink, keine echten Personen. Rolle wechseln = als andere Beispielperson ansehen.
@@ -1359,7 +1374,7 @@ async function vorfApi(action, daten) {
 async function vorfWahl() {
   blattAuf("vorfBlatt", `<h3 style="margin:0">🎬 Vorführung</h3><div id="vorfInhalt"><p class="hinweis">Wird vorbereitet …</p></div>`);
   let v; try { v = await vorfBereit(VORF.person || "-"); } catch (e) { if ($("vorfInhalt")) $("vorfInhalt").innerHTML = `<p class="hinweis">⚠️ ${esc(fehlerText(e))}</p>`; return; }
-  const ORDNUNG = ["zentrale", "qualitaet", "bezirk", "shopleitung", "stv", "mitarbeiter", "aushilfe", "berater"];
+  const ORDNUNG = ["zentrale", "unternehmensleitung_v", "personal", "qualitaet", "bezirk", "shopleitung", "stv", "mitarbeiter", "aushilfe", "praktikant", "berater"]; // KC-KERN-11
   const filName = (id) => (VORF.profil?.organisation?.standorte || []).find((s) => s.kennung === id)?.name || "";
   const leute = [...v.personen].sort((a, b) => ORDNUNG.indexOf(a.rolle) - ORDNUNG.indexOf(b.rolle) || String(a.filiale).localeCompare(String(b.filiale)) || a.name.localeCompare(b.name, "de"));
   $("vorfInhalt").innerHTML = `<p class="hinweis" style="margin:4px 0">Beispieldaten – alles bleibt auf diesem Gerät, nichts geht an einen Server. Alle Namen sind erfunden.<br>Als wer möchtest du die App ansehen?</p>
@@ -2153,11 +2168,18 @@ const EINFACH_KACHELN = ["clubabend", "clubjahr", "termine", "kommunikation", "p
 const DIENSTWUNSCH_EINFACH = false;
 // KC-KERN-7 (5.14.0): Projekte mit Standorten (Filialbetrieb) – die Pilot-Module stehen auch in der einfachen Ansicht vorn (Köcheclub: ORG_AN aus, nichts ändert sich)
 const FB_EINFACH = ["vorf", "filiale", "fb_stechuhr", "fb_dienste", "fb_hygiene", "fb_abwesenheit", "fb_rezepte"];
+// KC-KERN-11 (5.24.0): Startseite je Rolle (Startgruppe aus orgStartGruppe) – Reihenfolge der Kacheln in der einfachen Ansicht
+const FB_START = {
+  team: FB_EINFACH,
+  leitung: ["vorf", "fb_ueberblick", "fb_dienste", "fb_stechuhr", "fb_hygiene", "fb_abwesenheit", "fb_rezepte", "fb_personal", "filiale"],
+  blick: ["vorf", "fb_ueberblick", "filiale", "fb_hygiene", "fb_rezepte", "fb_dienste", "fb_abwesenheit", "fb_personal"],
+  personal: ["vorf", "fb_personal", "filiale"],
+};
 let ANSICHT = (() => { try { return localStorage.getItem("kc_club_ansicht") === "erweitert" ? "erweitert" : "einfach"; } catch { return "einfach"; } })();
 const einfach = () => ANSICHT === "einfach";
 document.body.classList.toggle("einfach", einfach()); // sofort, damit beim Start nichts „umspringt“
 function einfachKacheln() {
-  const alle = Object.values(KACHELN).flat(), ids = [...(ORG_AN ? FB_EINFACH : []), ...EINFACH_KACHELN, "abrechnung", ...(DIENSTWUNSCH_EINFACH ? ["dienstwunsch"] : [])]; // KC-CLUB-EIN-WEG: + abrechnung (löst „erstattung“ ab, sobald für alle frei)
+  const alle = Object.values(KACHELN).flat(), ids = [...(ORG_AN ? FB_START[orgStartGruppe()] || FB_EINFACH : []), ...EINFACH_KACHELN, "abrechnung", ...(DIENSTWUNSCH_EINFACH ? ["dienstwunsch"] : [])]; // KC-CLUB-EIN-WEG: + abrechnung (löst „erstattung“ ab, sobald für alle frei)
   // einfache Namen wie in der Kurzanleitung und der Leiste unten
   const NAME = { kommunikation: "Nachrichten", meindienst: "Mein Dienst", mitglieder: pjWort("Mitglieder"), fotos: "Fotos" }; // KC-KERN-2
   // KC-CLUB-EINFACH-ANORDNEN (1.48.0): eigene Reihenfolge der einfachen Ansicht (KA.reihenfolge.einfach), nur oben/unten
@@ -2841,7 +2863,7 @@ function sonderstundenDirekt(einsatz, datum = "") { // datum: Tag des Einsatzes 
   let schritt = 0;
   const weiter = () => {
     const w = doc(); if (!document.getElementById("dwFenster")) return;
-    if (Date.now() > ende) return melde("Tippe bei Twinkey auf „Sonderstunden melden“ – dort trägst du Stunden ein, danach die Kilometer.");
+    if (Date.now() > ende) return melde(pjWort("Tippe bei Twinkey auf „Sonderstunden melden“ – dort trägst du Stunden ein, danach die Kilometer."));
     try {
       if (schritt === 0 && w?.KCDP?.twinkey?.start && w.KCDP.currentUser && w.KCDP.hourReportsCore) { w.KCDP.twinkey.start(); schritt = 1; }
       else if (schritt === 1) { const b = w.document.querySelector('[data-tw-task="hours"]'); if (b) { b.click(); schritt = 2; if (!einsatz) return; } }
@@ -2861,16 +2883,16 @@ const TIPP_SPAETER_TAGE = 3;
 const TIPPS = [
   // 2.300.0 KC-CLUB-RUECKSEITE-HILFE (Wunsch Hansi): ganz vorne = kommt als nächster Tipp
   { id: "eselsohr_rueckseite", thema: "start", sym: "📄", t: "Dreh doch mal den Kopf um!",
-    x: "Unten rechts am grünen Kopf ist eine Ecke umgeknickt – das <b>Eselsohr</b>. <b>Doppelt tippen</b>, und der Kopf dreht sich um: <b>🖼️ Diashow</b> mit euren Fotos, <b>🖍️ Tafel</b> und <b>📋 Flipchart</b> zum Skizzieren, eine <b>🕰️ große Uhr</b> und die <b>🎭 Bühne</b>, auf der Twinkey mit Musik Bewegungsübungen vormacht. Nochmal doppelt tippen dreht zurück.",
+    x: pjWort("Unten rechts am grünen Kopf ist eine Ecke umgeknickt – das <b>Eselsohr</b>. <b>Doppelt tippen</b>, und der Kopf dreht sich um: <b>🖼️ Diashow</b> mit euren Fotos, <b>🖍️ Tafel</b> und <b>📋 Flipchart</b> zum Skizzieren, eine <b>🕰️ große Uhr</b> und die <b>🎭 Bühne</b>, auf der Twinkey mit Musik Bewegungsübungen vormacht. Nochmal doppelt tippen dreht zurück."),
     ja: "📄 Rückseite zeigen", testen: () => esOeffnen("buehne"), nur: () => esAn(), seit: "2.300.0" },
   // KC-CLUB-SPRACH-TRAINING (2.152.0, Wunsch Hansi „alle sollen es beim Tipp des Tages bekommen“)
   { id: "sprach_training", thema: "start", sym: "🎓", t: "Steuere die App mit deiner Stimme",
     x: "Du kannst wichtige Dinge in der App mit deiner Sprache steuern – zum Beispiel <i>„Chat mit Klaus öffnen“</i>, <i>„Nächster Termin“</i> oder <i>„Lies mir die neuen Nachrichten vor“</i>. Schalte dazu die <b>Sprachsteuerung</b> ein und <b>trainiere deine Befehle</b>: Die App zeigt dir die Sätze, du sprichst sie nach – so lernt sie, wie <b>du</b> sprichst. Ausgeführt wird beim Training nichts.",
     ja: "🎓 Jetzt trainieren", testen: () => sbtStart(), nur: () => !!DIKTAT_GEHT, seit: "2.152.0" },
   // KC-CLUB-TWINKEY (2.23.49, Wunsch Hansi): ganz vorne = kommt als nächster Tipp
-  { id: "frag_twinkey", sym: "🧑‍🍳", t: "Frag einfach Twinkey!",
-    x: "Du suchst etwas in der App? Tippe auf <b>🧑‍🍳 Frag Twinkey</b> und frag in deinen eigenen Worten – getippt oder mit 🎤 gesprochen. Zum Beispiel: <i>„Wie schicke ich ein Foto?“</i> Weiß Twinkey es noch nicht, recherchiert er und schickt dir die Antwort später.",
-    ja: "🧑‍🍳 Twinkey fragen", testen: () => twFrageStart(), seit: "2.23.49" },
+  { id: "frag_twinkey", sym: "🧑‍🍳", t: pjWort("Frag einfach Twinkey!"),
+    x: pjWort("Du suchst etwas in der App? Tippe auf <b>🧑‍🍳 Frag Twinkey</b> und frag in deinen eigenen Worten – getippt oder mit 🎤 gesprochen. Zum Beispiel: <i>„Wie schicke ich ein Foto?“</i> Weiß Twinkey es noch nicht, recherchiert er und schickt dir die Antwort später."),
+    ja: pjWort("🧑‍🍳 Twinkey fragen"), testen: () => twFrageStart(), seit: "2.23.49" },
   // KC-CLUB-TIPP-TABLET-PC (2.23.45, Wunsch Hansi): ganz vorne = kommt als nächster Tipp. Weg über den vorhandenen 6-stelligen Anmelde-Code.
   { id: "tablet_pc", sym: "💻", t: "Club-App auch auf Tablet oder PC nutzen?",
     x: () => `Du kannst die ${pjWort("Köcheclub-App")} zusätzlich auf deinem <b>Tablet</b> oder <b>PC</b> einrichten – mit deinen Nachrichten, Terminen und Einstellungen.<br><b>1.</b> Tippe hier auf <b>„🔢 Code holen“</b> – du bekommst einen 6-stelligen Code (gilt nur kurz und nur einmal).<br><b>2.</b> Öffne am Tablet oder PC den Internet-Browser und gib diese Adresse ein: <b>${esc(APP_URL_CLUB.replace(/^https?:\/\//, ""))}</b>. Tippe dort auf <b>„🔢 Mit Code anmelden“</b> und gib den Code ein.<br><b>3.</b> Damit die App dort ein eigenes Symbol bekommt: im Browser-Menü <b>„Zum Startbildschirm hinzufügen“</b> (Tablet) bzw. <b>„App installieren“</b> (PC) wählen.<br>🔒 Deine Zugangsdaten sind persönlich – bitte nicht weitergeben.`,
@@ -10555,9 +10577,9 @@ function dwOeffnen() {
     <div class="dw-reihe2"><details class="dw-tipp"><summary>💡 Tipp: Wann eine Sperrzeit?</summary><b>Sperrzeit nur, wenn du innerhalb deiner Kann-Zeit kurz weg musst.</b> Beispiel: Kann 10–18 Uhr, Arzt 13–14 Uhr → Sperrzeit 13–14 Uhr.
       Außerhalb der Kann-Zeit bist du automatisch frei.</details>${dvKnopf()}</div></div>
     <div style="flex:1;position:relative;display:flex">
-      <!-- 1.40.0: drehende Mütze schon, während die Twinkey-Seite selbst noch lädt (danach zeigt die Seite ihre eigene) -->
-      <div class="warten an" style="position:absolute;left:50%;top:42%;z-index:0"><div class="muetze"><img src="kc-kochmuetze-weiss.webp" alt=""></div><b>Twinkey wird geladen …</b></div>
-      <iframe title="Dienstwünsche mit Twinkey" src="dienstwunsch.html?v=${APP_VERSION}${VT.fuer ? "&fuer=" + encodeURIComponent(VT.fuer.person_id) : ""}" style="flex:1;border:0;width:100%;background:transparent;position:relative;z-index:1" allow="autoplay" onload="this.previousElementSibling?.remove();this.style.background='#fff8ee'"></iframe></div>`;
+      <!-- 1.40.0: drehende Mütze schon, während die ${pjWort("Twinkey")}-Seite selbst noch lädt (danach zeigt die Seite ihre eigene) -->
+      <div class="warten an" style="position:absolute;left:50%;top:42%;z-index:0"><div class="muetze"><img src="kc-kochmuetze-weiss.webp" alt=""></div><b>${pjWort("Twinkey")} wird geladen …</b></div>
+      <iframe title="Dienstwünsche mit ${pjWort("Twinkey")}" src="dienstwunsch.html?v=${APP_VERSION}${VT.fuer ? "&fuer=" + encodeURIComponent(VT.fuer.person_id) : ""}" style="flex:1;border:0;width:100%;background:transparent;position:relative;z-index:1" allow="autoplay" onload="this.previousElementSibling?.remove();this.style.background='#fff8ee'"></iframe></div>`;
   f.querySelector('[data-k="zu"]').onclick = dwZurueck; DWB.geaendert = false; DWB.bestaetigt = false;
   if (!VT.fuer) { f.querySelector('[data-k="fertig"]').onclick = (e) => einmal(e.currentTarget, () => dwBestaetigen());
     f.querySelector('[data-k="bogen"]').onclick = () => wbStart(); } // KC-CLUB-VERTRETUNG: Bestätigung/Bogen gehen an einen selbst – in Vertretung nicht
@@ -10613,7 +10635,7 @@ async function wbAntwort(d) {
   WB.pdf = new Blob([d.bytes], { type: "application/pdf" }); WB.name = String(d.name || "Wunschbogen.pdf").replace(/[^\wäöüÄÖÜß.() -]+/g, "_"); WB.bilder = [];
   const f = blattAuf("wbBlatt", `<h3 style="margin-top:0">🖨️ Dein leerer Wunschbogen</h3>
     <p class="hinweis" style="margin:0 0 8px">Mit deinem Namen und oben rechts dem QR-Code mit deiner Mitglieds-ID – daran erkennt die Dienstplanung deinen Bogen.
-      Von Hand ausfüllen, danach die Zeiten hier mit Twinkey eintragen.</p>
+      Von Hand ausfüllen, danach die Zeiten hier mit ${pjWort("Twinkey")} eintragen.</p>
     <div id="wbSeiten" class="wb-seiten"><p class="hinweis">Vorschau wird geladen …</p></div>
     <div class="wb-knoepfe">
       <button class="knopf haupt" id="wbDrucken" onclick="wbDrucken()" disabled>🖨️ Drucken</button>
@@ -10993,6 +11015,7 @@ const KACHELN = {
     { id: "wm_prospekt", sym: "🎄", t: "Weihnachtsmarkt-Prospekt", u: () => (nurTest("wm_prospekt") ? "🔒 nur für dich (Entwurf) · " : "") + "Unser Angebot zum Blättern", aktion: "wmProspekt()", nur: () => frei("wm_prospekt") },
   ],
   mein: [
+    { id: "fb_ueberblick", sym: "🚦", t: "Filialen im Blick", u: "Ampel je Filiale · Filiale wählen", aktion: "fbUeberblickStart()", nur: () => ORG_AN && ["blick", "leitung"].includes(orgStartGruppe()) }, // KC-KERN-11 (5.24.0)
     { id: "fb_dienste", sym: "📅", t: "Dienstplan", u: "Wünsche, Plan, Tausch", aktion: "fbDiensteStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.12.0): Paket Filialbetrieb, nur Projekte mit Standorten
     { id: "fb_stechuhr", sym: "⏱️", t: "Stechuhr", u: "Kommen · Pause · Gehen", aktion: "fbStechuhrStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.13.0)
     { id: "fb_abwesenheit", sym: "🏖️", t: "Abwesenheit", u: "Urlaub, krank, Urlaubskonto", aktion: "fbAbwesenheitStart()", nur: () => ORG_AN },
@@ -11105,7 +11128,7 @@ const ZUGANG_AKTIONEN = {
     "wg_senden", "wg_liste", "wg_gesehen", "wg_danke", "wg_geplant_loeschen", "wg_wand", // 4.153.0 KC-CLUB-WEIHNACHTSGRUSS-AUSHILFEN-ZUGANG
     "fstatus_neu", "fstatus_liste", "fstatus_gesehen", "fstatus_wer", "fstatus_loeschen", // 4.153.0 KC-CLUB-FOTOSTATUS
     "ort_lage", // KC-CLUB-ORT: Aushilfen nur Markt-Stand, keine Clubtreffen
-    "fb_start", "fb_dienst_woche", "fb_dienst_wunsch", "fb_dienst_meine", "fb_dienst_vorschlag", "fb_dienst_setzen", "fb_dienst_loeschen", "fb_dienst_kandidaten", "fb_dienst_freigeben", "fb_tausch_liste", "fb_tausch_anbieten", "fb_tausch_uebernehmen", "fb_tausch_entscheiden", "fb_tausch_zurueck",
+    "fb_start", "fb_ueberblick", "fb_dienst_woche", "fb_dienst_wunsch", "fb_dienst_meine", "fb_dienst_vorschlag", "fb_dienst_setzen", "fb_dienst_loeschen", "fb_dienst_kandidaten", "fb_dienst_freigeben", "fb_tausch_liste", "fb_tausch_anbieten", "fb_tausch_uebernehmen", "fb_tausch_entscheiden", "fb_tausch_zurueck",
     "fb_stempel_stand", "fb_stempel_setzen", "fb_stempel_woche", "fb_stempel_bestaetigen", "fb_stempel_aendern", "fb_stunden_konto", "fb_stunden_monatsliste", "fb_abw_liste", "fb_abw_beantragen", "fb_abw_entscheiden", "fb_abw_zurueck", "fb_hyg_tag", "fb_hyg_abhaken", "fb_hyg_umverteilen", "fb_hyg_bericht", "fb_hyg_regel_schalten", "fb_hyg_regeln",
     "fb_rz_liste", "fb_rz_rezept", "fb_rz_quiz", "fb_rz_entwurf", "fb_rz_freigaben", "fb_rz_freigeben", // KC-KERN-7 (5.12.0–5.14.0): Paket Filialbetrieb – Rechte je Filiale prüft fb-aktionen.js
     "org_meine", "sondereinsatz_zusage", "stunden_melden", "mein_ausweis", "dienst_stand", "dienst_buchen", "dienst_korrigieren", "dienst_tausch_liste", "dienst_tausch_anbieten", "dienst_tausch_aktion", "dp_einzelplan", "ist_offen", "ist_antworten", "ist_feedback"], // 2.590.0 KC-CLUB-DIENST-STEMPEL; 2.606.0 KC-CLUB-DIENST-TAUSCH
@@ -11680,7 +11703,7 @@ const POSTAUTO_SVG = (b) => `<svg viewBox="0 0 200 110" width="${b}" height="${M
     <g stroke="#3b2a00" stroke-width="2.5" stroke-linejoin="round"><path d="M70 20h112q8 0 8 8v62H70Z" fill="#f5c400"/><path d="M70 36H38q-6 0-10 6L14 62q-4 4-4 10v18h60Z" fill="#f5c400"/></g>
     <path d="M64 42H40q-4 0-6 4l-10 16h40Z" fill="#cfe9f7" stroke="#3b2a00" stroke-width="2"/>
     <rect x="98" y="34" width="56" height="36" rx="3" fill="#fff" stroke="#7b1e2b" stroke-width="2.5"/><path d="M98 34 126 56 154 34" fill="none" stroke="#7b1e2b" stroke-width="2.5"/><circle cx="126" cy="56" r="4" fill="#7b1e2b"/>
-    <text x="126" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#3b2a00" font-family="sans-serif">KÖCHECLUB-POST</text>
+    <text x="126" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#3b2a00" font-family="sans-serif">${pjWort("KÖCHECLUB")}-POST</text>
     <rect x="8" y="76" width="8" height="6" rx="2" fill="#ffe680" stroke="#3b2a00" stroke-width="1.5"/>${RAD(42)}${RAD(158)}
     <g class="fz-rauch" fill="#d6d1c8"><circle cx="198" cy="94" r="5"/><circle cx="210" cy="88" r="7"/><circle cx="224" cy="82" r="9"/></g></svg>`;
 const BLAULICHT_SVG = (b) => `<svg viewBox="0 0 200 110" width="${b}" height="${Math.round(b * 0.55)}" overflow="visible">
@@ -13533,7 +13556,7 @@ function bwFigur(a, sitz, p, ding, b, ph, farbe) {
     : ding === "seil" ? `<g class="bw-seil" style="transform-origin:60px 95px"><path d="M30 95 Q60 -59 90 95" fill="none" stroke="#f5f0e6" stroke-width="2.2" stroke-linecap="round"/></g><rect x="26" y="90" width="7" height="11" rx="2.5" fill="#e03131"/><rect x="87" y="90" width="7" height="11" rx="2.5" fill="#e03131"/>`
     : ding === "reifen" ? `<g class="bw-ding" style="transform-origin:60px ${H - 4}px"><ellipse cx="60" cy="${H - 4}" rx="27" ry="6" fill="none" stroke="#ff4fa3" stroke-width="3"/><path d="M33 ${H - 4} a27 6 0 0 0 54 0" fill="none" stroke="#ffe14d" stroke-width="3" stroke-dasharray="6 6"/></g>`
     : "";
-  return `<svg class="bw-figur bw-a-${a}${sitz ? " bw-sitz" : ""}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="Twinkey macht es vor" ${o(60, 152)}>
+  return `<svg class="bw-figur bw-a-${a}${sitz ? " bw-sitz" : ""}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="${pjWort("Twinkey")} macht es vor" ${o(60, 152)}>
     ${stuhl}<g class="bw-ganz" ${o(60, 152)}><g class="bw-beine">${bein("L", 54)}${bein("R", 66)}</g>
     <g class="bw-oben" ${o(60, H)}>${ding === "hoop" ? bwHoop(H, 0) : ""}${rumpf}${kopf}${ding === "nudel" || ding === "reifen" ? dingSvg : ""}${ding === "hoop" ? bwHoop(H, 1) : ""}${arm("L", 45, links)}${arm("R", 75, rechts)}${ding === "seil" ? dingSvg : ""}</g></g>${ding && !["nudel", "reifen", "hoop", "seil"].includes(ding) ? dingSvg : ""}</svg>`;
 }
@@ -13558,7 +13581,7 @@ let jzbBedient = Date.now();
 let jzbAkkuKnapp = false;
 // ---------- 2.355.0 KC-CLUB-VORSCHAU-ENDE (Fund Hansi „in den Einstellungen z. B. Nikolaus-Stiefel gewählt, wird angezeigt – wie bekomme ich ihn
 // wieder weg?“): solange eine Vorschau läuft, steht auf der Startseite ein Knopf „✕ Vorschau beenden“ (vorher nur „📅 Heute“ in den Einstellungen)
-const JZ_VORSCHAU_NAME = { nikolaus: "Nikolaus-Stiefel", regen: "Regen", topf: "Kochtopf am Treffen-Tag", ostern: "Ostereier", igel: "Igel", kuerbis: "Kürbis-Hund", twinkey: "Twinkey fegt",
+const JZ_VORSCHAU_NAME = { nikolaus: "Nikolaus-Stiefel", regen: "Regen", topf: "Kochtopf am Treffen-Tag", ostern: "Ostereier", igel: "Igel", kuerbis: "Kürbis-Hund", twinkey: pjWort("Twinkey fegt"),
   herbst: "Herbst", winter: "Winter", fruehling: "Frühling", sommer: "Sommer", kirmes: "Sim-Jü", wiesn: "Oktoberfest", karibik: "Karibik", karneval: "Karneval", halloween: "Halloween", unterwasser: "Unterwasserwelt", see: "Am See", weltraum: "Weltraum", bauernhof: "Bauernhof", kegeln: "Kegelabend", wildwest: "Wilder Westen", wueste: "Wüste", baustelle: "Baustelle", seifenblasen: "Seifenblasen", graffiti: "Graffiti", advent: "Advent" };
 function jzVorschauLeiste(v = aktuelleAnsicht) {
   const an = !!(JZB.vorschau || JZB.extra) && v === "start" && !(typeof RG !== "undefined" && RG.an);
@@ -13643,7 +13666,7 @@ const KACHEL_RUECK = {
   schulung_admin: [["📝", "Besuche", () => scStart("besuche")], ["📅", "Termine & Einladungen", () => scStart("termine")]],
   // 2.849.0 KC-CLUB-KACHEL-DREHZEICHEN (Wunschliste #80 „prüfe, ob es weitere Kacheln gibt, wo noch Funktionen bzw. Shortcuts hinpassen“): weitere Rückseiten
   dienste: [["🙋", "Mein Dienst", () => mdStart()], ["📝", "Dienstwünsche", () => dwOeffnen()], ["📅", "Alle Dienstpläne", () => zeige("dienste")]],
-  hilfezentrum: [["🧑‍🍳", "Frag Twinkey", () => twFrageStart()], ["🎬", "Erklär-Videos", () => erklaerVideos(), () => modulAn("videos")], ["❓", "Alle Hilfen", () => hzStart()]],
+  hilfezentrum: [["🧑‍🍳", pjWort("Frag Twinkey"), () => twFrageStart()], ["🎬", "Erklär-Videos", () => erklaerVideos(), () => modulAn("videos")], ["❓", "Alle Hilfen", () => hzStart()]],
   buero: [["📥", "Eingang", async () => { await buStart(); buEingang(); }, () => !!ICH?.vorstand], ["🗂️", "Büro öffnen", () => buStart()]],
 };
 const krAn = () => !einfach() && einst("kachelrueck", true);
@@ -14556,8 +14579,8 @@ const AK_TUERCHEN = [ // KC-CLUB-ADVENT-SUESS (28.11.2026): Tag 1–24; art: rie
   AK_RIEGEL("s2", "Die erste Süßigkeit im Kalender – lass sie dir schmecken!"),
   { art: "basteln", sym: "⭐", t: "Sterne aus Butterbrottüten", dauer: "ca. 30 Minuten", kinder: true, z: ["7 Butterbrottüten", "Klebestift", "Schere, Bleistift", "Band zum Aufhängen"], s: ["Die Tüten flach aufeinanderkleben – jeweils unten einen breiten Streifen und senkrecht einen in der Mitte (wie ein „T“).", "Oben eine Spitze oder einen Bogen aufzeichnen und den ganzen Stapel zuschneiden, an den Seiten kleine Muster herausschneiden.", "Die oberste und die unterste Tüte zusammenkleben – der Stern klappt auf.", "Band durchziehen und ans Fenster hängen."], tipp: "Mit einer Lichterkette dahinter leuchtet der Stern wie eine Laterne.", link: "https://www.dm.de/tipps-und-trends/bastelideen/bastelideen-weihnachten/himmlische-papiersterne-aus-butterbrottueten-475304" },
   AK_RIEGEL("s4", "Heute gibt es wieder etwas Süßes für dich."),
-  { art: "geschichte", sym: "🥾", t: "Warum wir heute Abend die Stiefel rausstellen", absaetze: ["Vor langer Zeit lebte in der Stadt Myra ein Bischof, der hieß Nikolaus. Er hatte von seinen Eltern viel geerbt – aber er behielt es nicht für sich.", "In seiner Stadt wohnte ein armer Mann mit drei Töchtern. Er hatte kein Geld, um ihnen eine Aussteuer zu geben, und ohne Aussteuer konnten sie nicht heiraten. Der Vater war verzweifelt.", "Nikolaus hörte davon. Er wollte helfen, aber niemand sollte es wissen. In der Nacht schlich er zum Haus und warf einen Beutel mit Gold durchs offene Fenster. Am Morgen fand die Familie das Gold – und die älteste Tochter konnte heiraten.", "So machte er es noch ein zweites und ein drittes Mal. Beim dritten Mal, so erzählt man, fiel das Gold in die Strümpfe, die am Kamin zum Trocknen hingen.", "Deshalb stellen wir bis heute am Abend vor dem Nikolaustag unsere Stiefel vor die Tür – und hoffen, dass am Morgen etwas Gutes darin steckt."], von: "Legende vom heiligen Nikolaus, nacherzählt für den Köcheclub" },
-  AK_RIEGEL("nikolaus", "Der Nikolaus war da – und hat für jede und jeden im Köcheclub einen kleinen Schoko-Nikolaus dagelassen. Schönen 2. Advent!"),
+  { art: "geschichte", sym: "🥾", t: "Warum wir heute Abend die Stiefel rausstellen", absaetze: ["Vor langer Zeit lebte in der Stadt Myra ein Bischof, der hieß Nikolaus. Er hatte von seinen Eltern viel geerbt – aber er behielt es nicht für sich.", "In seiner Stadt wohnte ein armer Mann mit drei Töchtern. Er hatte kein Geld, um ihnen eine Aussteuer zu geben, und ohne Aussteuer konnten sie nicht heiraten. Der Vater war verzweifelt.", "Nikolaus hörte davon. Er wollte helfen, aber niemand sollte es wissen. In der Nacht schlich er zum Haus und warf einen Beutel mit Gold durchs offene Fenster. Am Morgen fand die Familie das Gold – und die älteste Tochter konnte heiraten.", "So machte er es noch ein zweites und ein drittes Mal. Beim dritten Mal, so erzählt man, fiel das Gold in die Strümpfe, die am Kamin zum Trocknen hingen.", "Deshalb stellen wir bis heute am Abend vor dem Nikolaustag unsere Stiefel vor die Tür – und hoffen, dass am Morgen etwas Gutes darin steckt."], von: pjWort("Legende vom heiligen Nikolaus, nacherzählt für den Köcheclub") },
+  AK_RIEGEL("nikolaus", pjWort("Der Nikolaus war da – und hat für jede und jeden im Köcheclub einen kleinen Schoko-Nikolaus dagelassen. Schönen 2. Advent!")),
   { art: "spruch", sym: "🎅", t: "Knecht Ruprecht", zeilen: ["Von drauß’ vom Walde komm ich her;", "Ich muß euch sagen, es weihnachtet sehr!", "Allüberall auf den Tannenspitzen", "Sah ich goldene Lichtlein sitzen;", "Und droben aus dem Himmelsthor", "Sah mit großen Augen das Christkind hervor."], von: "Theodor Storm (1817–1888), Anfang des Gedichts „Knecht Ruprecht“", quelle: "https://de.wikisource.org/wiki/Knecht_Ruprecht" },
   AK_RIEGEL("s8", "Etwas zum Dekorieren – zum Beispiel für ein kleines Gesteck."), // 3.74.0 KC-CLUB-ADVENT-KUGEL-DEKO (Hansi 30.11.: keine Süßigkeit, sondern Deko)
   { art: "basteln", essbar: true, sym: "🚂", t: "Süße Lokomotive aus Dominosteinen", dauer: "ca. 20 Minuten", kinder: true, z: ["Butterkekse", "Dominosteine (2–3 je Lok)", "rundes Weingummi als Räder", "Kekssticks (Schornstein)", "bunte Streusel, weiße und braune Zuckerschrift"], s: ["Einen Butterkeks als Boden hinlegen – darauf baut die Lok.", "Zwei Dominosteine hintereinander daraufkleben (mit Zuckerschrift), einen dritten hinten obendrauf als Führerhaus.", "Weingummi-Räder an die Seiten kleben, vorne einen Keksstick als Schornstein in den Dominostein stecken.", "Mit weißer Zuckerschrift ein Fenster malen, Streusel aufs Dach, mit brauner Zuckerschrift Schienen auf den Keks."], tipp: "Mehrere Loks hintereinander – fertig ist der Weihnachtszug auf dem Kaffeetisch.", foto: "advent/bastel-lokomotive.webp", b: 640, h: 418, fotoKI: true }, // KC-CLUB-ADVENT-NASCHFOTO (Hansi 29.11.): KI-Beispielbild von Hansi
@@ -14568,7 +14591,7 @@ const AK_TUERCHEN = [ // KC-CLUB-ADVENT-SUESS (28.11.2026): Tag 1–24; art: rie
   AK_RIEGEL("s14", "Süßes für den Wochenstart."),
   { art: "basteln", sym: "💌", t: "Karte mit Stehauf-Tannenbäumen", dauer: "ca. 30 Minuten", kinder: true, z: ["Tonpapier (doppelte Kartengröße)", "grünes Papier", "Schere, Klebestift", "Plätzchenform als Vorlage"], s: ["Das Tonpapier zuschneiden und in der Mitte falten – das ist die Karte.", "Auf grünes Papier Tannenbäume in verschiedenen Größen zeichnen und unten an beiden Seiten einen schmalen Klebestreifen dazuzeichnen.", "Ausschneiden, jeden Baum senkrecht in der Mitte falten, die Klebestreifen nach hinten knicken.", "Die Streifen mit Kleber bestreichen und die Bäume mittig in die Falz kleben – beim Aufklappen stehen sie auf."], tipp: "Ein paar Sterne aus Goldpapier über den Bäumen – fertig ist der Winterwald.", link: "https://www.fuersie.de/lifestyle/weihnachten/galerie/weihnachtskarten-selbermachen" },
   AK_RIEGEL("s16", "Noch acht Tage bis Heiligabend – Zeit für etwas Süßes."),
-  { art: "geschichte", sym: "🧇", t: "Die Waffel vom Marktplatz", absaetze: ["Es war der kälteste Abend auf dem Weihnachtsmarkt. Vor dem alten Rathaus leuchteten die Buden, und am Stand des Köcheclubs duftete es nach frischen Waffeln und heißem Punsch.", "Ein Junge stand schon eine ganze Weile da, die Hände tief in den Jackentaschen. Er schaute auf die Waffeln, dann auf die Preistafel, dann wieder auf die Waffeln. Gekauft hat er nichts.", "Einer der Köche hatte ihn längst gesehen. Er nahm eine Waffel vom Eisen, streute extra viel Puderzucker darauf und rief: „Du da – kannst du mir helfen? Die hier ist ein bisschen zu dunkel geraten, die darf ich nicht verkaufen. Probierst du, ob sie trotzdem schmeckt?“", "Der Junge probierte. Sie schmeckte wunderbar. „Und?“, fragte der Koch. „Die beste Waffel der Welt“, sagte der Junge mit vollem Mund. Dann lachten beide.", "Viele Jahre später stand ein junger Mann am selben Stand – diesmal auf der anderen Seite, mit Schürze und Kochmütze. Und immer, wenn ein Kind lange auf die Waffeln schaute, geriet ihm eine „ein bisschen zu dunkel“."], von: "Eine ausgedachte Geschichte – für den Köcheclub Werne geschrieben" },
+  { art: "geschichte", sym: "🧇", t: "Die Waffel vom Marktplatz", absaetze: [pjWort("Es war der kälteste Abend auf dem Weihnachtsmarkt. Vor dem alten Rathaus leuchteten die Buden, und am Stand des Köcheclubs duftete es nach frischen Waffeln und heißem Punsch."), "Ein Junge stand schon eine ganze Weile da, die Hände tief in den Jackentaschen. Er schaute auf die Waffeln, dann auf die Preistafel, dann wieder auf die Waffeln. Gekauft hat er nichts.", "Einer der Köche hatte ihn längst gesehen. Er nahm eine Waffel vom Eisen, streute extra viel Puderzucker darauf und rief: „Du da – kannst du mir helfen? Die hier ist ein bisschen zu dunkel geraten, die darf ich nicht verkaufen. Probierst du, ob sie trotzdem schmeckt?“", "Der Junge probierte. Sie schmeckte wunderbar. „Und?“, fragte der Koch. „Die beste Waffel der Welt“, sagte der Junge mit vollem Mund. Dann lachten beide.", "Viele Jahre später stand ein junger Mann am selben Stand – diesmal auf der anderen Seite, mit Schürze und Kochmütze. Und immer, wenn ein Kind lange auf die Waffeln schaute, geriet ihm eine „ein bisschen zu dunkel“."], von: pjWort("Eine ausgedachte Geschichte – für den Köcheclub Werne geschrieben") },
   AK_RIEGEL("s18", "Heute wartet wieder etwas Süßes auf dich."),
   { art: "spruch", sym: "✨", t: "Weihnachten", zeilen: ["Markt und Straßen stehn verlassen,", "Still erleuchtet jedes Haus,", "Sinnend geh’ ich durch die Gassen,", "Alles sieht so festlich aus.", "", "An den Fenstern haben Frauen", "Buntes Spielzeug fromm geschmückt,", "Tausend Kindlein stehn und schauen,", "Sind so wunderstill beglückt.", "", "Und ich wandre aus den Mauern", "Bis hinaus in’s freie Feld,", "Hehres Glänzen, heil’ges Schauern!", "Wie so weit und still die Welt!", "", "Sterne hoch die Kreise schlingen,", "Aus des Schneees Einsamkeit", "Steigt’s wie wunderbares Singen –", "O du gnadenreiche Zeit!"], von: "Joseph von Eichendorff (1788–1857)", quelle: "https://de.wikisource.org/wiki/Weihnachten_(Eichendorff)" },
   AK_RIEGEL("kinderriegel", "Schönen 4. Advent! Nur noch vier Tage bis Heiligabend."),
@@ -14612,7 +14635,7 @@ function akZeigen() {
     <div class="ak-legende">${["riegel", "basteln", "spruch", "geschichte", "einladung"].map((a) => `<span>${AK_ARTEN[a][0]} ${AK_ARTEN[a][1]}</span>`).join("")}</div>
     <div id="akInhalt" class="ak-inhalt" aria-live="polite"></div>
     ${h || vorschau ? `<button type="button" class="knopf ak-fach" onclick="akNaschFach()">📖 Alle Bastel- und Naschideen</button>` : ""}${ICH?.admin ? `<button type="button" class="knopf ak-fach" onclick="akPreisListe()">📋 Wer bekommt was</button>` : ""}${ICH?.admin ? `<button type="button" class="knopf ak-fach" onclick="akMitnehmen()">🎒 Mitnehmen zum Markt</button>` : ""}
-    <p class="ak-quelle">Bild: Altes Rathaus Werne im Advent – Hansi, Köcheclub Werne</p>`);
+    <p class="ak-quelle">Bild: Altes Rathaus Werne im Advent – Hansi, ${pjWort("Köcheclub Werne")}</p>`);
   f.classList.add("ak-blatt");
 }
 const akListe = (titel, l, tag) => `<div class="ak-ueber">${titel}</div><${tag} class="ak-liste">${l.map((x) => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
@@ -14735,7 +14758,7 @@ async function akTuer24Melden() {
 }
 function akEinladungKarte() {
   return `<div class="ak-karte ak-einladung"><div style="width:100%"><div class="ak-gross" aria-hidden="true">☕🥐🍳</div>
-    <p style="margin:4px 0">Der Köcheclub Werne wünscht dir und deiner Familie <b>frohe Weihnachten</b> und gesegnete Festtage!</p>
+    <p style="margin:4px 0">Der ${pjWort("Köcheclub Werne")} wünscht dir und deiner Familie <b>frohe Weihnachten</b> und gesegnete Festtage!</p>
     <h4>Einladung zum Frühstück</h4><p style="margin:0 0 8px">Weil das <b>Grillen im August</b> bei mir leider ausgefallen ist, lade ich dich im neuen Jahr zum <b>Frühstück</b> ein.</p>
     <div class="ak-gutschein">📅 <b>Im Januar oder Februar</b><br>Der genaue Termin wird noch bekannt gegeben.</div>
     <div id="akAntwort" class="ak-antwort"><p class="hinweis">Einen Moment …</p></div><div class="ak-unterschrift">Herzlich, euer Hansi 🧑‍🍳</div></div></div>`;
@@ -17486,7 +17509,7 @@ function fiPlan(stufe, dauer) {
 }
 // Twinkey als Figur (vorne): Mütze, Kopf, Jacke, Arme/Beine als eigene Teile – die Bewegung kommt aus CSS (fi-a-…)
 function fiFigur(a, sitz) {
-  return `<svg class="fi-figur fi-a-${a}${sitz ? " fi-sitz" : ""}" viewBox="0 0 120 160" role="img" aria-label="Twinkey macht es vor">
+  return `<svg class="fi-figur fi-a-${a}${sitz ? " fi-sitz" : ""}" viewBox="0 0 120 160" role="img" aria-label="${pjWort("Twinkey")} macht es vor">
     ${sitz ? '<g class="fi-stuhl"><rect x="30" y="58" width="60" height="7" rx="2"/><rect x="34" y="104" width="52" height="7" rx="2"/><rect x="36" y="111" width="5" height="40"/><rect x="79" y="111" width="5" height="40"/></g>' : ""}
     <g class="fi-beine"><g class="fi-beinL"><rect x="49" y="${sitz ? 106 : 96}" width="9" height="${sitz ? 40 : 50}" rx="4.5"/><ellipse cx="51" cy="${sitz ? 148 : 148}" rx="8" ry="4" class="fi-schuh"/></g>
       <g class="fi-beinR"><rect x="62" y="${sitz ? 106 : 96}" width="9" height="${sitz ? 40 : 50}" rx="4.5"/><ellipse cx="69" cy="148" rx="8" ry="4" class="fi-schuh"/></g></g>
@@ -17524,10 +17547,10 @@ function fiZeigen() {
   if (FI.tab === "auswertung") return fiAuswertung();
   const w = fiWahl(), hinweis = !fiLs(FI_HINWEIS_KEY, false), plan = fiPlan(w.stufe, w.dauer), heute = fiAlle().filter((e) => berlinTagApp(e.z) === heuteIso());
   $("fiInhalt").innerHTML = `${hinweis ? `<div class="karte fi-hinweis"><b>🩺 Bitte kurz lesen</b><p style="margin:4px 0 8px">Mach nur so viel, wie es dir angenehm ist. Bei Schmerzen, Schwindel oder Atemnot sofort aufhören – und bei Beschwerden vorher mit dem Arzt sprechen. Die Übungen ersetzen keine Behandlung.</p><button class="knopf klein" onclick="fiLsSetzen(FI_HINWEIS_KEY,true);fiZeigen()">👍 Verstanden</button></div>` : ""}
-    <div class="fi-vorschau">${fiFigur("armkreis", w.stufe === 1)}<div><b>Twinkey macht es vor</b><p class="hinweis" style="margin:2px 0 0">Schau hin und mach einfach mit – in deinem Tempo.${heute.length ? `<br>✅ Heute schon ${heute.length}× trainiert (${Math.round(heute.reduce((s, e) => s + e.sek, 0) / 60)} Min.)` : ""}</p></div></div>
+    <div class="fi-vorschau">${fiFigur("armkreis", w.stufe === 1)}<div><b>${pjWort("Twinkey")} macht es vor</b><p class="hinweis" style="margin:2px 0 0">Schau hin und mach einfach mit – in deinem Tempo.${heute.length ? `<br>✅ Heute schon ${heute.length}× trainiert (${Math.round(heute.reduce((s, e) => s + e.sek, 0) / 60)} Min.)` : ""}</p></div></div>
     <div class="ps-schritt"><b>Stufe</b><div class="hl-chips">${FI_STUFEN.map(([n, t, u]) => `<button type="button" class="chip${w.stufe === n ? " an" : ""}" onclick="fiWahlSetzen({stufe:${n}})" title="${u}">${t}</button>`).join("")}</div><small class="hinweis">${FI_STUFEN[w.stufe - 1][2]}</small></div>
     <div class="ps-schritt"><b>Dauer</b><div class="hl-chips">${FI_DAUER.map((d) => `<button type="button" class="chip${w.dauer === d ? " an" : ""}" onclick="fiWahlSetzen({dauer:${d}})">${d} Min.</button>`).join("")}</div></div>
-    <label class="schalter"><div><b>🔊 Ansage</b><div class="hinweis">Twinkey sagt die Übungen an</div></div><input type="checkbox" ${w.ton ? "checked" : ""} onchange="fiWahlSetzen({ton:this.checked}, true)"></label>
+    <label class="schalter"><div><b>🔊 Ansage</b><div class="hinweis">${pjWort("Twinkey")} sagt die Übungen an</div></div><input type="checkbox" ${w.ton ? "checked" : ""} onchange="fiWahlSetzen({ton:this.checked}, true)"></label>
     <details class="karte" data-klappe="fi_plan" data-ohne-unten><summary>📋 Heute dran: ${plan.length} Übungen</summary>${plan.map((x, i) => { const u = FI_UEBUNGEN.find((y) => y.id === x.id); return `<div class="zeile"><span style="flex:1">${i + 1}. <b>${esc(u.t)}</b> <small class="hinweis">– ${esc(u.k)}</small></span><small>${x.sek} s</small></div>`; }).join("")}</details>
     <button class="knopf haupt breit fi-los" onclick="fiLos()" ${hinweis ? "disabled" : ""}>▶️ Los geht’s</button>`;
   klappenMerken($("fiInhalt"));
@@ -18232,7 +18255,7 @@ async function notfallStandort(knopf) {
 }
 // WhatsApp/SMS: kein kostenloser automatischer Versand möglich (WhatsApp-Business-Schnittstelle kostet) – deshalb fertig vorbereitet:
 // ein Tipp öffnet WhatsApp bzw. SMS mit dem Text, dort Club-Gruppe/Empfänger wählen und senden.
-const WA_GRUPPE = "KCW Köcheclub Werne"; // 2.22.6: Name der WhatsApp-Gruppe des Clubs (zum Wiederfinden in der WhatsApp-Auswahl)
+const WA_GRUPPE = pjWort("KCW Köcheclub Werne"); // 2.22.6: Name der WhatsApp-Gruppe des Clubs (zum Wiederfinden in der WhatsApp-Auswahl)
 const notfallTeilText = (text) => `🚨 NOTFALL – ${pjWort("Köcheclub Werne")} (${ICH?.vorname || "Admin"}):\n${text}\n\nMehr in der Club-App.`;
 async function notfallSenden() {
   const text = ($("notfallText")?.value || "").trim();
@@ -18829,7 +18852,7 @@ const IL_WERNE = [
   ["🏛️", "Das Alte Rathaus am Markt", "Mit seinen Arkaden das Wahrzeichen von Werne – davor steht der Ausrufer aus Bronze"],
   ["🏭", "Das Gersteinwerk steht in Stockum", "Die Kühltürme des Kraftwerks sieht man von weit her"],
   ["🏘️", "Stockum, Langern und Horst", "… gehören zu Werne – Cappenberg dagegen zu Selm"],
-  ["👥", "Rund 30.000 Menschen leben in Werne", "Und mittendrin unser Köcheclub 👨‍🍳"],
+  ["👥", "Rund 30.000 Menschen leben in Werne", pjWort("Und mittendrin unser Köcheclub 👨‍🍳")],
   ["🦌", "Wildgehege im Buschkämpken", "Dort leben Wildschweine und Damwild – ein schöner Spaziergang"],
   ["⛲", "Der Sprichwörterbrunnen", "Seine Figuren zeigen bekannte Redensarten – findest du sie alle?"],
 ];
@@ -18950,7 +18973,7 @@ function ilMeldungen() {
     add({ id: "wetter:" + wt.datum, stufe: nass ? "gold" : "weiss", sym: a.sym, t: nass ? "Am Treffen-Tag wird es nass – Schirm mitnehmen" : `Wetter am Treffen-Tag: ${a.text}`, u: `${grad(wt.max)} / ${grad(wt.min)}${wt.regenWkt != null ? ` · ☔ ${wt.regenWkt} %` : ""}`, auf: "infoGehe(INFO_FELDER.findIndex((f) => f.id === 'wetter'))" }); }
   const nh = ilNeuheit(); if (nh) add(nh); // 🆕 eine Neuheit pro Runde
   // 2.493.0 KC-CLUB-DW-LAUFBAND (Wunsch Hansi): Dienstwünsche Weihnachtsmarkt noch nicht abgegeben → Twinkey führt durch (der Server weiß, wer schon abgegeben hat)
-  if (INIT?.dienstwunschFehlt === true && !DW_LB.geoeffnet) add({ id: "dw-fehlt", stufe: "rot", sym: "🎄", t: "Dienstplan Weihnachtsmarkt: Wünsche eingeben?", u: "Twinkey führt dich Schritt für Schritt durch", auf: "dwLaufbandAuf()", knoepfe: [["📝 Mit Twinkey eingeben", "dwLaufbandAuf()"]], fertig: "Dienstwünsche Weihnachtsmarkt eingegeben" });
+  if (INIT?.dienstwunschFehlt === true && !DW_LB.geoeffnet) add({ id: "dw-fehlt", stufe: "rot", sym: "🎄", t: "Dienstplan Weihnachtsmarkt: Wünsche eingeben?", u: pjWort("Twinkey führt dich Schritt für Schritt durch"), auf: "dwLaufbandAuf()", knoepfe: [[pjWort("📝 Mit Twinkey eingeben"), "dwLaufbandAuf()"]], fertig: "Dienstwünsche Weihnachtsmarkt eingegeben" });
   if (PW.neu > 0) add({ id: "pw-neu:" + PW.neu, stufe: "gold", sym: "📌", t: PW.neu === 1 ? "Ein neuer Zettel an der Pinnwand" : `${PW.neu} neue Zettel an der Pinnwand`, u: "Antippen zum Lesen", auf: "zeige('pinnwand')" }); // KC-CLUB-PINNWAND-NIE-AUTO
   { const tp = tpLaufband(); if (tp) add(tp); } // 2.971.0 KC-CLUB-TIPPSPIEL
   for (const m of INIT?.mitfahrtenOffen || []) add(ilMitfahrt(m)); // KC-CLUB-MITFAHRT-LAUFBAND
@@ -20673,7 +20696,7 @@ function szeneZeigen(z, danach, vorschau = false) {
     const el = document.createElement("div"); el.id = "wbSchicht"; el.className = "wb wb-aus " + z.klasse; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", z.titel);
     el.innerHTML = `<button type="button" class="wb-weiter" disabled>Weiter in ${WBAUM.weiter} s</button>
       <div class="wb-mitte"><div class="wb-rahmen"><img src="${z.bild}" alt="${esc(z.alt)}">${z.ebenen}</div>
-      <div class="wb-text"><b>${esc(z.gruss)}${vn ? ", " + esc(vn) : ""}!</b><span>vom Köcheclub Werne</span></div></div><div class="wb-leiste" aria-hidden="true"><i style="animation-duration:${WBAUM.dauer}s"></i></div>`;
+      <div class="wb-text"><b>${esc(z.gruss)}${vn ? ", " + esc(vn) : ""}!</b><span>vom ${pjWort("Köcheclub Werne")}</span></div></div><div class="wb-leiste" aria-hidden="true"><i style="animation-duration:${WBAUM.dauer}s"></i></div>`;
     document.body.appendChild(el);
     const musikKnopf = document.createElement("button"); musikKnopf.type = "button"; musikKnopf.className = "wb-musik"; el.appendChild(musikKnopf);
     let lied = null;
@@ -20773,7 +20796,7 @@ function gsZeigen(danach, vorschau = false) {
   const glitzer = [[-7, -6], [5, -9], [9, 2], [-4, 6], [1, -2]].map(([dx, dy], i) => `<i style="left:${GS.klee[0] + dx}%;top:${GS.klee[1] + dy}%;animation-delay:${(i * .45).toFixed(2)}s"></i>`).join("");
   szeneZeigen({ bild: GS.bild, klasse: "gs", titel: "Frohes neues Jahr – das Glücksschwein", zeichen: "🐷", alt: "Ein kleines Glücksschwein mit grüner Schleife, daneben ein vierblättriges Kleeblatt und ein Hufeisen, im Hintergrund Feuerwerk",
     ebenen: `<div class="gs-raketen" aria-hidden="true">${raketen}</div><div class="gs-sterne" aria-hidden="true">${sterne}</div><div class="wb-funken gs-glitzer" aria-hidden="true">${glitzer}</div>
-        <div class="gs-spruch"><b>Hallo${vn ? " " + esc(vn) : ""}!</b><span>${esc(gsSpruch(jahr))}</span><em>Dein Köcheclub Werne</em></div>`,
+        <div class="gs-spruch"><b>Hallo${vn ? " " + esc(vn) : ""}!</b><span>${esc(gsSpruch(jahr))}</span><em>Dein ${pjWort("Köcheclub Werne")}</em></div>`,
     gruss: "Frohes neues Jahr", lied: GS_LIED, bass: GS_BASS, schlag: 0.2,
     merken: () => { try { localStorage.setItem(GS.key, gsHeute()); } catch (e) { stillFehler(e); } }, spur: "gluecksschwein",
     // Ablauf: ab 0,7 s steigt alle 0,75 s eine Rakete auf und platzt, das Bild wird mit jeder heller → nach der vierten strahlt es, Spruch und Musik (3,6 s)
@@ -20837,7 +20860,7 @@ const WG_TITEL_OSTERN = ["Frohe Ostern!", "Ein frohes Osterfest!", "Fröhliche O
 const WG_SPRUECHE = {
   herzlich: ["Ich wünsche dir und deinen Liebsten ein friedliches Weihnachtsfest und ein gesundes neues Jahr.", "Schön, dass es dich gibt – frohe Weihnachten und alles Gute für das neue Jahr!",
     "Ein besinnliches Fest im Kreise deiner Liebsten und einen guten Start ins neue Jahr.", "Möge dein Weihnachten warm, hell und voller Glück sein.",
-    "Danke für die schöne Zeit mit dir im Köcheclub – frohe Feiertage!", "Freundschaften sind die schönsten Geschenke – frohe Weihnachten!",
+    pjWort("Danke für die schöne Zeit mit dir im Köcheclub – frohe Feiertage!"), "Freundschaften sind die schönsten Geschenke – frohe Weihnachten!",
     "Ich freue mich auf ein Wiedersehen im neuen Jahr – genieß die Feiertage!", "Ruhige Tage, gutes Essen und viel Zeit für dich – frohe Weihnachten!"],
   lustig: ["Möge dein Braten saftig und dein Plätzchenteller nie leer sein!", "Frohe Weihnachten! Heute kochen die anderen – lehn dich zurück!",
     "Ich wünsche dir Feiertage ohne Kalorienzählen – frohe Weihnachten!", "Der Gänsebraten ist im Ofen, die Kochmütze hängt am Haken – frohe Weihnachten!",
@@ -20850,7 +20873,7 @@ const WG_SPRUECHE = {
 const WG_SPRUECHE_WIR = {
   herzlich: ["Wir wünschen euch und euren Liebsten ein friedliches Weihnachtsfest und ein gesundes neues Jahr.", "Schön, dass es euch gibt – wir wünschen euch frohe Weihnachten und alles Gute für das neue Jahr!",
     "Wir wünschen euch ein besinnliches Fest im Kreise eurer Liebsten und einen guten Start ins neue Jahr.", "Wir wünschen euch, dass euer Weihnachten warm, hell und voller Glück ist.",
-    "Wir danken euch für die schöne Zeit im Köcheclub – frohe Feiertage euch allen!", "Freundschaften sind die schönsten Geschenke – wir wünschen euch frohe Weihnachten!",
+    pjWort("Wir danken euch für die schöne Zeit im Köcheclub – frohe Feiertage euch allen!"), "Freundschaften sind die schönsten Geschenke – wir wünschen euch frohe Weihnachten!",
     "Wir freuen uns auf ein Wiedersehen mit euch im neuen Jahr – genießt die Feiertage!", "Wir wünschen euch ruhige Tage, gutes Essen und viel Zeit füreinander – frohe Weihnachten!"],
   lustig: ["Wir wünschen euch, dass euer Braten saftig und euer Plätzchenteller nie leer ist!", "Wir wünschen euch frohe Weihnachten! Heute kochen die anderen – lehnt euch zurück!",
     "Wir wünschen euch Feiertage ohne Kalorienzählen – frohe Weihnachten!", "Unser Gänsebraten ist im Ofen, unsere Kochmützen hängen am Haken – wir wünschen euch frohe Weihnachten!",
@@ -20862,14 +20885,14 @@ const WG_SPRUECHE_WIR = {
 // 4.172.0 KC-CLUB-WEIHNACHTSGRUSS-NEUJAHR: eigene Sprüche für die Kategorie „Neujahr“ – Einzahl und Plural in gleicher Reihenfolge
 const WG_SPRUECHE_NEUJAHR = {
   herzlich: ["Ich wünsche dir und deinen Liebsten ein gesundes und glückliches neues Jahr!", "Prosit Neujahr! Ich wünsche dir viel Glück und Freude in jedem Monat.", "Ich danke dir für das schöne alte Jahr und freue mich auf das neue mit dir!",
-    "Möge das neue Jahr dir Gesundheit, Frieden und viele schöne Stunden bringen.", "Danke für die schöne Zeit mit dir im Köcheclub – auf ein gutes neues Jahr!", "Ich wünsche dir für jeden Tag im neuen Jahr einen Grund zur Freude."],
+    "Möge das neue Jahr dir Gesundheit, Frieden und viele schöne Stunden bringen.", pjWort("Danke für die schöne Zeit mit dir im Köcheclub – auf ein gutes neues Jahr!"), "Ich wünsche dir für jeden Tag im neuen Jahr einen Grund zur Freude."],
   lustig: ["Prosit Neujahr! Möge dein Glas nie leer und dein Topf nie angebrannt sein.", "Ich wünsche dir ein Jahr nach deinem Geschmack – gut gewürzt und nie versalzen!", "Neues Jahr, neues Rezept: eine Prise Glück und ein großer Löffel Humor für dich!",
     "Deine guten Vorsätze? Halte wenigstens den einen: mehr mit mir kochen!", "Lass die Korken knallen – die Diät beginnst du dann morgen!", "Möge dein Jahr so prickeln wie der Sekt in deinem Glas!"],
   kurz: ["Prosit Neujahr! 🥂", "Ich wünsche dir viel Glück und Freude!", "Alles Gute für dein neues Jahr!", "Guten Rutsch – komm gut ins neue Jahr!", "Bleib gesund und fröhlich!", "Auf ein gutes Jahr mit dir!"],
 };
 const WG_SPRUECHE_NEUJAHR_WIR = {
   herzlich: ["Wir wünschen euch und euren Liebsten ein gesundes und glückliches neues Jahr!", "Prosit Neujahr! Wir wünschen euch viel Glück und Freude in jedem Monat.", "Wir danken euch für das schöne alte Jahr und freuen uns auf das neue mit euch!",
-    "Wir wünschen euch, dass das neue Jahr euch Gesundheit, Frieden und viele schöne Stunden bringt.", "Wir danken euch für die schöne Zeit im Köcheclub – auf ein gutes neues Jahr!", "Wir wünschen euch für jeden Tag im neuen Jahr einen Grund zur Freude."],
+    "Wir wünschen euch, dass das neue Jahr euch Gesundheit, Frieden und viele schöne Stunden bringt.", pjWort("Wir danken euch für die schöne Zeit im Köcheclub – auf ein gutes neues Jahr!"), "Wir wünschen euch für jeden Tag im neuen Jahr einen Grund zur Freude."],
   lustig: ["Prosit Neujahr! Wir wünschen euch, dass eure Gläser nie leer und eure Töpfe nie angebrannt sind.", "Wir wünschen euch ein Jahr nach eurem Geschmack – gut gewürzt und nie versalzen!", "Neues Jahr, neues Rezept: Wir wünschen euch eine Prise Glück und einen großen Löffel Humor!",
     "Eure guten Vorsätze? Haltet wenigstens den einen: mehr mit uns kochen!", "Wir lassen mit euch die Korken knallen – die Diät beginnt dann morgen!", "Wir wünschen euch, dass euer Jahr so prickelt wie der Sekt in euren Gläsern!"],
   kurz: ["Wir wünschen euch Prosit Neujahr! 🥂", "Wir wünschen euch viel Glück und Freude!", "Wir wünschen euch alles Gute für das neue Jahr!", "Wir wünschen euch einen guten Rutsch ins neue Jahr!", "Wir wünschen euch: Bleibt gesund und fröhlich!", "Wir freuen uns auf ein gutes Jahr mit euch!"],
@@ -20877,14 +20900,14 @@ const WG_SPRUECHE_NEUJAHR_WIR = {
 // 4.236.0 KC-CLUB-OSTERKARTEN: Ostersprüche – Einzahl und Plural in gleicher Reihenfolge
 const WG_SPRUECHE_OSTERN = {
   herzlich: ["Ich wünsche dir und deinen Liebsten ein frohes und gesegnetes Osterfest!", "Ich wünsche dir sonnige Ostertage und viel Zeit mit lieben Menschen.", "Möge der Frühling dir Freude, Wärme und neue Kraft bringen – frohe Ostern!",
-    "Danke für die schöne Zeit mit dir im Köcheclub – ich wünsche dir frohe Ostern!", "Schön, dass es dich gibt – ein frohes Osterfest für dich!", "Ich wünsche dir ein buntes Osterfest und ruhige, entspannte Feiertage."],
+    pjWort("Danke für die schöne Zeit mit dir im Köcheclub – ich wünsche dir frohe Ostern!"), "Schön, dass es dich gibt – ein frohes Osterfest für dich!", "Ich wünsche dir ein buntes Osterfest und ruhige, entspannte Feiertage."],
   lustig: ["Ich wünsche dir, dass du alle Eier findest – und zwar vor dem Sommer!", "Möge dein Osterlamm gelingen und dein Eierlikör nie leer werden!", "Der Osterhase hat bei mir nach deinem Rezept gefragt – frohe Ostern!",
     "Heute zählen Schokoeier für dich als Obst und Gemüse – frohe Ostern!", "Hart gekocht oder weich gekocht – Hauptsache, du hast ein schönes Osterfest!", "Lass dir kein faules Ei ins Nest legen – ich wünsche dir frohe Ostern!"],
   kurz: ["Ich wünsche dir frohe Ostern! 🐣", "Ich wünsche dir ein schönes Osterfest!", "Viel Glück bei deiner Eiersuche!", "Genieß deine Feiertage!", "Sonnige Ostertage für dich!", "Ich wünsche dir einen schönen Frühling!"],
 };
 const WG_SPRUECHE_OSTERN_WIR = {
   herzlich: ["Wir wünschen euch und euren Liebsten ein frohes und gesegnetes Osterfest!", "Wir wünschen euch sonnige Ostertage und viel Zeit mit lieben Menschen.", "Wir wünschen euch, dass der Frühling euch Freude, Wärme und neue Kraft bringt – frohe Ostern!",
-    "Wir danken euch für die schöne Zeit im Köcheclub und wünschen euch frohe Ostern!", "Schön, dass es euch gibt – wir wünschen euch ein frohes Osterfest!", "Wir wünschen euch ein buntes Osterfest und ruhige, entspannte Feiertage."],
+    pjWort("Wir danken euch für die schöne Zeit im Köcheclub und wünschen euch frohe Ostern!"), "Schön, dass es euch gibt – wir wünschen euch ein frohes Osterfest!", "Wir wünschen euch ein buntes Osterfest und ruhige, entspannte Feiertage."],
   lustig: ["Wir wünschen euch, dass ihr alle Eier findet – und zwar vor dem Sommer!", "Wir wünschen euch, dass euer Osterlamm gelingt und euer Eierlikör nie leer wird!", "Der Osterhase hat bei uns nach eurem Rezept gefragt – frohe Ostern!",
     "Wir haben beschlossen: Heute zählen Schokoeier für euch als Obst und Gemüse – frohe Ostern!", "Hart gekocht oder weich gekocht – wir wünschen euch ein schönes Osterfest!", "Lasst euch kein faules Ei ins Nest legen – wir wünschen euch frohe Ostern!"],
   kurz: ["Wir wünschen euch frohe Ostern! 🐣", "Wir wünschen euch ein schönes Osterfest!", "Wir wünschen euch viel Glück bei der Eiersuche!", "Genießt die Feiertage – das wünschen wir euch!", "Wir wünschen euch sonnige Ostertage!", "Wir wünschen euch einen schönen Frühling!"],
@@ -24796,7 +24819,7 @@ async function epBauen() {
     <table class="ep-tab"><colgroup><col style="width:17mm"><col style="width:19mm"><col style="width:22mm">${"<col>".repeat(n)}<col style="width:30mm"><col style="width:9mm"><col style="width:30mm"></colgroup>
       <thead><tr><th></th><th>Regelzeit</th><th></th>${uhren}<th style="padding-left:2mm">Dienst</th><th>Std.</th><th>Hinweis</th></tr></thead><tbody>${zeilen}</tbody></table>
     <div class="ep-leg">${leg}</div>
-    <div class="ep-fuss"><span><b>Summe: ${String(+(+d.stunden || 0).toFixed(1)).replace(".", ",")} Stunden</b> an ${tage} Tag${tage === 1 ? "" : "en"}${bers ? ` · ${bers} Bereitschaft${bers === 1 ? "" : "en"}` : ""}</span><span>Farben wie in Twinkey (Dienstwünsche)</span></div>
+    <div class="ep-fuss"><span><b>Summe: ${String(+(+d.stunden || 0).toFixed(1)).replace(".", ",")} Stunden</b> an ${tage} Tag${tage === 1 ? "" : "en"}${bers ? ` · ${bers} Bereitschaft${bers === 1 ? "" : "en"}` : ""}</span><span>Farben wie in ${pjWort("Twinkey")} (Dienstwünsche)</span></div>
     <div class="ep-tausch">🔁 <b>Dienst tauschen?</b> In der Club-App gibt es eine <b>Tauschbörse</b>: Dienst hineinstellen, ein anderes Mitglied übernimmt – du bekommst Bescheid, sobald jemand zusagt.
       <small>Zu finden unter <b>🗓️ Mein Dienst</b> (einfache Ansicht: „Mein Dienstplan“) → Kasten „Sollplan“ → <b>🔁 Tauschbörse</b> · Fragen: ${esc(adminName())}</small></div></div>`;
   return { titel: `Einzelplan ${d.name || ""}`.trim(), ohneRahmen: true, quer: true, html };
@@ -25712,7 +25735,7 @@ function heimZeilenC(d, an = () => true) { // d: { ungelesen, offenes: [Text], d
 }
 function heimSatzC(vorname, zeilen, status) { // der gesprochene Text
   const t = zeilen.map((x) => x.text.replace(/\s*\([^)]*\)/g, ""));
-  return `Willkommen zu Hause${vorname ? ", " + vorname : ""}. ${t.length ? t.join(". ") + "." : "Im Köcheclub gibt es gerade nichts Neues für dich."}${status ? " Dein Status steht wieder auf verfügbar." : ""}`;
+  return `Willkommen zu Hause${vorname ? ", " + vorname : ""}. ${t.length ? t.join(". ") + "." : pjWort("Im Köcheclub gibt es gerade nichts Neues für dich.")}${status ? " Dein Status steht wieder auf verfügbar." : ""}`;
 }
 function heimDaten() {
   const nd = INIT?.naechsterDienst, morgen = berlinIso(new Date(Date.now() + 86400000)), wann = nd?.datum === heuteIso() ? "heute" : nd?.datum === morgen ? "morgen" : "";
@@ -25734,7 +25757,7 @@ async function heimBegruessung(quelle) {
   if (quelle !== "probe" && einst("heim_status", false) && INIT.status?.status === "abwesend") try { await api("status_setzen", { status: "verfuegbar", bis: "", hinweis: "" }, { still: true }); INIT.status = { ...INIT.status, status: "verfuegbar", bis: null, hinweis: null }; MITGLIEDER = null; meinStatusZeigen(); status = true; } catch (e) { stillFehler(e); }
   const zeilen = heimZeilenC(heimDaten(), heimTeilAn), satz = heimSatzC(ICH?.vorname, zeilen, status);
   const f = blattAuf("heimBlatt", `<h3 style="margin:0 0 8px">🏠 Willkommen zu Hause${ICH?.vorname ? ", " + esc(ICH.vorname) : ""}!</h3>
-    ${zeilen.length ? `<div class="heim-liste">${zeilen.map((z, i) => `<button type="button" class="heim-zeile" data-heim="${i}"><span aria-hidden="true">${z.sym}</span><span>${esc(z.text)}</span><span aria-hidden="true">›</span></button>`).join("")}</div>` : '<p style="margin:0 0 6px">Im Köcheclub gibt es gerade nichts Neues für dich. 👍</p>'}
+    ${zeilen.length ? `<div class="heim-liste">${zeilen.map((z, i) => `<button type="button" class="heim-zeile" data-heim="${i}"><span aria-hidden="true">${z.sym}</span><span>${esc(z.text)}</span><span aria-hidden="true">›</span></button>`).join("")}</div>` : pjWort('<p style="margin:0 0 6px">Im Köcheclub gibt es gerade nichts Neues für dich. 👍</p>')}
     ${status ? '<p class="hinweis" style="margin:8px 0 0">🟢 Dein Status steht wieder auf „verfügbar“.</p>' : ""}
     <div class="knoepfe" style="margin-top:12px"><button type="button" class="knopf" data-heim="sag">🔊 Vorlesen</button><button type="button" class="knopf haupt" data-heim="zu">Schließen</button></div>
     <p class="hinweis" style="margin:10px 0 0">Einstellen: ⚙️ Einstellungen → 🔒 Privatsphäre → „🏠 Zuhause-Begrüßung“.</p>`);
@@ -26007,7 +26030,7 @@ function mdSonder(so) {
   return `<div class="karte"><h4 style="margin:0 0 4px">★ Sonderstunden <small class="hinweis">Einsätze außerhalb des Stands, Stundenkonto Weihnachtsmarkt</small></h4>
     <div><b>${mdHm(so.gutMin || 0)} Std.</b> gutgeschrieben${so.offenMin ? ` · <span class="ta-st-gv">${mdHm(so.offenMin)} Std. gemeldet, zählen erst nach Bestätigung</span>` : ""}</div>
     ${so.liste.map((d) => `<div>• ${esc(mdTag(d.datum))} ${esc(d.start)}–${esc(d.ende)} Uhr · ${esc(d.titel)} · ${mdHm(d.min)} Std. · <span class="${d.status === "bestaetigt" ? "ta-st-ja" : d.status === "abgelehnt" ? "ta-st-nein" : "ta-st-gv"}">${esc(MD_SONDER[d.status] || d.status)}</span>${d.grund ? ` <span class="hinweis">Grund: ${esc(d.grund)}</span>` : ""}</div>`).join("")}
-    <div class="hinweis">Melden: 🗓️ Dienstwunsch → Twinkey → „Sonderstunden melden“ – auch ohne angelegten Einsatz („➕ Ohne Einsatz“).</div></div>`;
+    <div class="hinweis">Melden: 🗓️ Dienstwunsch → ${pjWort("Twinkey")} → „Sonderstunden melden“ – auch ohne angelegten Einsatz („➕ Ohne Einsatz“).</div></div>`;
 }
 function dpWoche(n) { dpGanzSetzen(false); dpStart = n === 0 ? montag(heuteIso()) : tagPlus(dpStart, 7 * n); dienstLaden(); }
 // KC-CLUB-UEBERSICHT-ZEITRAUM (Wunsch Hansi 27.11.2026): neben der Woche „📅 Ganzer Zeitraum“ – alle Tage des Markts/Plans (z. B. 02.–14.12.) auf einmal.
@@ -27073,7 +27096,7 @@ const SPRUENGE = {
   darstellung: { sym: "🎨", t: "Einstellungen: Darstellung", fn: () => einstiegHin("darstellung") },
   benachrichtigung: { sym: "🔔", t: "Einstellungen: Benachrichtigungen", fn: () => einstiegHin("benachrichtigung") },
   hilfe: { sym: "❓", t: "Hilfe & Tipps", fn: () => hzStart() },
-  twinkey: { sym: "🧑‍🍳", t: "Frag Twinkey", fn: () => twFrageStart() },
+  twinkey: { sym: "🧑‍🍳", t: pjWort("Frag Twinkey"), fn: () => twFrageStart() },
   mikrofon: { sym: "🧭", t: "Mikrofon einrichten", fn: () => mikroAssistent() },
   update: { sym: "🔄", t: "Update holen", fn: () => updateKachel() },
   gebkarte: { sym: "💌", t: "Deine Geburtstagskarte öffnen", fn: () => gkMeineOeffnen() }, // 4.63.0 KC-CLUB-GK-AUTO: Knopf in der automatisch verschickten Nachricht
@@ -30621,7 +30644,7 @@ function geteiltWahl(text, dateien, titel) {
   const w = text ? waAufbereiten(text) : null, t = w?.wa ? w.text : text, bilder = dateien.filter((d) => /^image\//.test(d.type)).length;
   TEILEN = { text: t, dateien, titel: titel || "", wa: true }; // wa: beim Senden nicht wieder WhatsApp öffnen
   const was = bilder === dateien.length ? (bilder === 1 ? "1 Foto" : `${bilder} Fotos`) : (dateien.length === 1 ? "1 Datei" : `${dateien.length} Dateien`);
-  blattAuf("teilenBlatt", `<h3 style="margin-top:0">📥 Mit Köcheclub geteilt</h3>${einwHtml("b-teilen")}
+  blattAuf("teilenBlatt", `<h3 style="margin-top:0">📥 Mit ${pjWort("Köcheclub")} geteilt</h3>${einwHtml("b-teilen")}
     ${t ? `<div class="karte" style="margin:0 0 8px;white-space:pre-wrap;max-height:26vh;overflow:auto">${esc(t.slice(0, 1500))}${t.length > 1500 ? " …" : ""}</div>` : ""}
     <p class="hinweis" style="margin:0 0 8px">📎 <b>${was}</b>: ${dateien.slice(0, 6).map((d) => esc(d.name)).join(", ")}${dateien.length > 6 ? " …" : ""}</p>
     <div class="knoepfe" style="flex-direction:column;align-items:stretch">
@@ -35472,7 +35495,7 @@ function taKalender(id) { const t = TA.liste.find((x) => x.id === id); if (!t) r
 function erinKalender(t, minuten) {
   const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), e = (x) => String(x || "").replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
   const ende = t.ende || new Date(new Date(t.beginn).getTime() + 3600000).toISOString();
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Koecheclub Werne//Club-App//DE", "BEGIN:VEVENT", `UID:anfrage-${t.id}@koecheclub-werne`, `DTSTAMP:${z(new Date().toISOString())}`,
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", pjWort("PRODID:-//Koecheclub Werne//Club-App//DE"), "BEGIN:VEVENT", `UID:anfrage-${t.id}@koecheclub-werne`, `DTSTAMP:${z(new Date().toISOString())}`,
     `SEQUENCE:${Math.floor(Date.now() / 60000) % 100000000}`, `SUMMARY:${e((t.anlass || "Termin") + (t.vorbehalt ? " (unter Vorbehalt)" : ""))}`, `DTSTART:${z(t.beginn)}`, `DTEND:${z(ende)}`, ...(t.ort ? [`LOCATION:${e(t.ort)}`] : []),
     ...(t.vorbehalt ? ["STATUS:TENTATIVE"] : []),
     `DESCRIPTION:${e(location.origin + location.pathname + (t.spielId ? "#spiel=" + t.spielId : t.hash || "#termine"))}`,
@@ -36083,7 +36106,7 @@ function kalIcs(id) {
   const { t, ende } = terminKalDaten(id) || {}; if (!t) return;
   const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), e = (s) => String(s || "").replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
   const tag = (iso) => berlinIso(iso).replace(/-/g, ""), danach = (iso) => tagPlus(berlinIso(iso), 1).replace(/-/g, "");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Koecheclub Werne//Club-App//DE", "BEGIN:VEVENT", `UID:treffen-${t.id}@koecheclub-werne`, `DTSTAMP:${z(new Date().toISOString())}`,
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", pjWort("PRODID:-//Koecheclub Werne//Club-App//DE"), "BEGIN:VEVENT", `UID:treffen-${t.id}@koecheclub-werne`, `DTSTAMP:${z(new Date().toISOString())}`,
     `SUMMARY:${e(t.titel)}`, ...(t.ganztaegig ? [`DTSTART;VALUE=DATE:${tag(t.beginn)}`, `DTEND;VALUE=DATE:${danach(ende)}`] : [`DTSTART:${z(t.beginn)}`, `DTEND:${z(ende)}`]),
     ...(t.ort ? [`LOCATION:${e(t.ort)}`] : []), `DESCRIPTION:${e((t.beschreibung ? t.beschreibung + "\n\n" : "") + location.origin + location.pathname + "#termine")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = t.titel.replace(/[^\wäöüÄÖÜß ]/g, "") + ".ics";
@@ -36315,7 +36338,7 @@ function aeKopieren(id) {
   navigator.clipboard.writeText(text).then(() => melde("📋 Kopiert"), () => eingabe("Zum Kopieren:", text, { mehrzeilig: true }));
 }
 function aeGroessenKopieren() {
-  const text = "Größen Köcheclub (Kochjacke / Kochhose)\n" + AE.eingang.groessen.map((g) => `${g.name}: ${g.kochjacke || "–"} / ${g.kochhose || "–"}`).join("\n");
+  const text = pjWort("Größen Köcheclub (Kochjacke / Kochhose)\n") + AE.eingang.groessen.map((g) => `${g.name}: ${g.kochjacke || "–"} / ${g.kochhose || "–"}`).join("\n");
   navigator.clipboard.writeText(text).then(() => melde("📋 Liste kopiert"), () => eingabe("Zum Kopieren:", text, { mehrzeilig: true }));
 }
 // KC-CLUB-AENDERUNG-FREIGABE (2.22.19)
@@ -37103,7 +37126,7 @@ const DRUCK_INHALTE = [["treffen", "🍽️ Sitzungen & Veranstaltungen"], ["akt
 // Logo = Kochmütze, Schriftzug „Köcheclub Werne“, Farben Weinrot + Beige. Briefbögen, Protokolle, Listen usw. benutzen nur cdKopf/cdFuss
 // (Regel in AGENTS.md + Test: kein Ausdruck baut eigenen Kopf, eigene Farben oder ein anderes Logo).
 const KC_CD = Object.assign({ // KC-KERN-1: Werte aus dem Projekt-Profil (projekt.js) überschreiben diese Vorgaben
-  name: "Köcheclub Werne", zeile: "Gemeinsam kochen, gemeinsam helfen", // 2.149.0: Spruch festgelegt von Hansi (09.10.2026)
+  name: pjWort("Köcheclub Werne"), zeile: "Gemeinsam kochen, gemeinsam helfen", // 2.149.0: Spruch festgelegt von Hansi (09.10.2026)
   weinrot: "#741521", beige: "#f3e9dc", beigeRand: "#e0cfb9", text: "#1d1a17", grau: "#5b544d",
   gold: "#c9a227", // 2.766.0 KC-CLUB-SCHILDER-CD: Gold als dritte CD-Farbe (Wunsch Hansi „CD ist Weinrot, Beige und Gold“)
   logo: "kc-kochmuetze-weiss.webp", schrift: "Georgia,'Times New Roman',serif",
@@ -38930,7 +38953,7 @@ function kwVcard(m, k, felder) {
 function kwText(m, k, felder) {
   const a = k.adresse, adr = a && typeof a === "object" ? [a.strasse, [a.plz, a.ort].filter(Boolean).join(" ")].filter(Boolean).join(", ") : a;
   return [m.name, felder.includes("handy") && k.handy ? `Handy: ${k.handy}` : "", felder.includes("festnetz") && k.festnetz ? `Festnetz: ${k.festnetz}` : "",
-    felder.includes("mail") && k.mail ? `E-Mail: ${k.mail}` : "", felder.includes("adresse") && adr ? `Anschrift: ${adr}` : "", "(weitergegeben aus der Club-App des Köcheclub Werne)"].filter(Boolean).join("\n");
+    felder.includes("mail") && k.mail ? `E-Mail: ${k.mail}` : "", felder.includes("adresse") && adr ? `Anschrift: ${adr}` : "", pjWort("(weitergegeben aus der Club-App des Köcheclub Werne)")].filter(Boolean).join("\n");
 }
 function kwExtern() {
   const m = MD; if (!m) return;
@@ -39029,7 +39052,7 @@ function kkGeburtstag() {
   const m = MD; if (!m?.geburtstag) return; fensterZu($("kkBlatt"));
   const [mo, ta] = String(m.geburtstag).split("-"), jetzt = new Date(), j = jetzt.getFullYear(), d = `${j}${mo}${ta}`, e = (s) => String(s || "").replace(/[\;,]/g, (c) => "\\" + c);
   const ende = new Date(Date.UTC(j, +mo - 1, +ta + 1)).toISOString().slice(0, 10).replace(/-/g, "");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Koecheclub Werne//Club-App//DE", "BEGIN:VEVENT", `UID:geburtstag-${m.person_id}@koecheclub-werne`,
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", pjWort("PRODID:-//Koecheclub Werne//Club-App//DE"), "BEGIN:VEVENT", `UID:geburtstag-${m.person_id}@koecheclub-werne`,
     `DTSTAMP:${jetzt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`, `SUMMARY:${e("🎂 Geburtstag " + m.name)}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${ende}`,
     "RRULE:FREQ=YEARLY", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = `Geburtstag ${kkDatei(m).replace(/\.vcf$/, "")}.ics`;
@@ -39911,7 +39934,7 @@ const HA = { jahr: new Date().getFullYear(), von: 1, bis: 10, rabatt: "10", datu
 const HA_MM = 300 / 25.4, HA_K = { w: 85.6, h: 54, gx: 0, gy: 0, streifen: 1.5 }, HA_SCHRIFT = '"DejaVu Sans","Helvetica Neue",Arial,sans-serif';
 function haStart() {
   const f = dlgOeffnen(`<button type="button" class="dlg-x" data-a="zu" aria-label="Schließen">✕</button><h3 class="dlg-kopf">🪪 Händler-Ausweis Weihnachtsmarkt</h3>
-    <p class="dlg-text">Für Händler und Marktbeschicker: Rabatt am Köcheclub-Stand gegen Vorzeigen. Je A4-Blatt 10 Ausweise mit Schnittmarken – beidseitig drucken (lange Kante).</p>
+    <p class="dlg-text">Für Händler und Marktbeschicker: Rabatt am ${pjWort("Köcheclub-Stand")} gegen Vorzeigen. Je A4-Blatt 10 Ausweise mit Schnittmarken – beidseitig drucken (lange Kante).</p>
     <div class="zwei"><label class="feld">Jahr<input id="haJahr" type="number" min="2024" max="2100" value="${HA.jahr}"></label><label class="feld">Rabatt in % (leer = zum Eintragen)<input id="haRabatt" type="number" min="1" max="100" value="${esc(HA.rabatt)}" placeholder="z. B. 10"></label></div>
     <div class="zwei"><label class="feld">Nummer von<input id="haVon" type="number" min="1" max="999" value="${HA.von}"></label><label class="feld">bis<input id="haBis" type="number" min="1" max="999" value="${HA.bis}"></label></div>
     <label class="feld">Gültig (leer = „Gültig nur zum Weihnachtsmarkt Werne ${HA.jahr}“)<input id="haDatum" type="text" maxlength="60" value="${esc(HA.datum)}" placeholder="z. B. Gültig vom 04.12. bis 23.12.2026"></label>
@@ -39997,14 +40020,14 @@ function haVorne(g, x, jahr, logo) {
   const gr = g.createLinearGradient(0, 0, 0, H * M); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(1, "#fff4dc"); g.fillStyle = gr; g.fillRect(0, 0, W * M, H * M);
   g.fillStyle = "#741521"; g.fillRect(0, 0, W * M, 15.5 * M); // Kopf
   if (logo) g.drawImage(logo, 3 * M, 3 * M, 9.5 * M * (logo.width / logo.height || 1.4), 9.5 * M);
-  haText(g, "KÖCHECLUB WERNE", 17.5, 7.4, 3.3, { gew: 800, farbe: "#fff" });
+  haText(g, pjWort("KÖCHECLUB WERNE"), 17.5, 7.4, 3.3, { gew: 800, farbe: "#fff" });
   const sw = haText(g, "seit 1991", 17.5, 11.6, 2.3, { stil: "italic", farbe: "rgba(255,255,255,.85)" });
   g.font = `800 ${2.8 * M}px ${HA_SCHRIFT}`; const nt = `Nr. ${x.nr}`, nw = g.measureText(nt).width / M + 3.2; g.fillStyle = "#c9a46a"; haRund(g, 17.5 + sw + 1.5, 8.6, nw, 4, 1.5); g.fill();
   haText(g, nt, 17.5 + sw + 1.5 + nw / 2, 11.6, 2.8, { gew: 800, aus: "center" });
   // QR-Code oben rechts auf Weiß
   // 2.704.0: weißes QR-Feld 1 mm vom oberen und rechten Rand eingerückt – am Schnitt liegt dann Rot an Rot
   g.fillStyle = "#fff"; g.fillRect((W - 17.5) * M, 1 * M, 16.5 * M, 14.5 * M); g.fillStyle = "#c9a46a"; g.fillRect((W - 17.5) * M, 1 * M, .4 * M, 14.5 * M);
-  const q = qrcode(0, "M"); q.addData(`Koecheclub Werne Haendler-Ausweis ${jahr} Nr ${x.nr} Code ${x.code}`); q.make();
+  const q = qrcode(0, "M"); q.addData(`${pjWort("Koecheclub Werne")} Haendler-Ausweis ${jahr} Nr ${x.nr} Code ${x.code}`); q.make();
   const n = q.getModuleCount(), qs = 12.5, mod = qs / n, qx = W - 15, qy = 2; g.fillStyle = "#000"; // mit weißem Rand rundum (Ruhezone)
   for (let r = 0; r < n; r++) for (let s2 = 0; s2 < n; s2++) if (q.isDark(r, s2)) g.fillRect(Math.floor((qx + s2 * mod) * M), Math.floor((qy + r * mod) * M), Math.ceil(mod * M), Math.ceil(mod * M));
   // Titel, Markt, Felder
@@ -40017,7 +40040,7 @@ function haVorne(g, x, jahr, logo) {
   g.fillStyle = "rgba(255,255,255,.65)"; haRund(g, 0, -3.6, stw, 4.6, 1); g.fill(); g.strokeStyle = "#c1121f"; g.lineWidth = .5 * M; g.stroke(); haText(g, st, 1.6, -.4, 2.9, { gew: 900, farbe: "#c1121f" }); g.restore();
   haText(g, HA.datum || `Gültig nur zum Weihnachtsmarkt Werne ${jahr}`, 4, 50.6, 1.85, { farbe: "#6b4a3a", max: 62 });
   g.setLineDash([.9 * M, .6 * M]); g.strokeStyle = "#b08a6a"; g.lineWidth = .25 * M; g.beginPath(); g.arc((W - 10) * M, (H - 8.3) * M, 5.75 * M, 0, 7); g.stroke(); g.setLineDash([]);
-  haText(g, "Stempel", W - 10, H - 8.6, 1.7, { farbe: "#b08a6a", aus: "center" }); haText(g, "Köcheclub", W - 10, H - 6.5, 1.7, { farbe: "#b08a6a", aus: "center" });
+  haText(g, "Stempel", W - 10, H - 8.6, 1.7, { farbe: "#b08a6a", aus: "center" }); haText(g, pjWort("Köcheclub"), W - 10, H - 6.5, 1.7, { farbe: "#b08a6a", aus: "center" });
   g.restore(); // 2.704.0: kein Goldrand am Kartenrand (läge genau auf dem Schnitt)
   g.fillStyle = "#741521"; g.fillRect(0, (H - HA_K.streifen) * M, W * M + 1, HA_K.streifen * M + 2); // 2.704.0: Streifen unten – am Schnitt Rot an Rot (2 Bildpunkte über, die nächste Karte deckt sie)
 }
@@ -40025,14 +40048,14 @@ function haHinten(g, x, jahr) {
   const M = HA_MM, W = HA_K.w, H = HA_K.h;
   g.save(); g.beginPath(); g.rect(0, 0, W * M, H * M); g.clip(); g.fillStyle = "#fffaf0"; g.fillRect(0, 0, W * M, H * M); g.fillStyle = "#741521"; g.fillRect(0, 0, W * M, 3 * M);
 
-  haText(g, "Händlerrabatt am Köcheclub-Stand", W / 2, 9, 3.5, { gew: 900, farbe: "#741521", aus: "center", max: W - 6 });
+  haText(g, pjWort("Händlerrabatt am Köcheclub-Stand"), W / 2, 9, 3.5, { gew: 900, farbe: "#741521", aus: "center", max: W - 6 });
   const rb = HA.rabatt ? `${HA.rabatt} %` : "____ %"; g.font = `800 ${4.4 * M}px ${HA_SCHRIFT}`; const rw = g.measureText(rb).width / M; g.font = `400 ${2.8 * M}px ${HA_SCHRIFT}`; const tw = g.measureText(" auf Speisen & Getränke").width / M;
   const rx = W / 2 - (rw + tw) / 2; haText(g, rb, rx, 14.6, 4.4, { gew: 800, farbe: "#c1121f" }); haText(g, " auf Speisen & Getränke", rx + rw, 14.6, 2.8);
   const regeln = [["", "Nur für Händler, Marktbeschicker und ihr Standpersonal."], ["Nicht übertragbar", " – nicht an Kunden oder Dritte weitergeben."], ["", "Bei jeder Bestellung unaufgefordert vorzeigen."],
-    ["", "Gültig nur ausgefüllt und mit Stempel des Köcheclubs."], ["", "Bei Missbrauch wird der Ausweis eingezogen."], ["", "Nicht mit anderen Aktionen kombinierbar, keine Barauszahlung."]];
+    ["", pjWort("Gültig nur ausgefüllt und mit Stempel des Köcheclubs.")], ["", "Bei Missbrauch wird der Ausweis eingezogen."], ["", "Nicht mit anderen Aktionen kombinierbar, keine Barauszahlung."]];
   regeln.forEach(([fett, rest], i) => { const y = 20.6 + i * 3.6; g.fillStyle = "#741521"; g.beginPath(); g.arc(4.6 * M, (y - .8) * M, .5 * M, 0, 7); g.fill();
     let xx = 6.4; if (fett) xx += haText(g, fett, xx, y, 2.3, { gew: 800 }); haText(g, rest, xx, y, 2.3, { max: W - xx - 3 }); });
-  haText(g, `Köcheclub Werne · Weihnachtsmarkt ${jahr} · Nr. ${x.nr} · Prüfcode ${x.code}`, W / 2, H - 3.3, 1.9, { farbe: "#8a6a5a", aus: "center", max: W - 6 });
+  haText(g, `${pjWort("Köcheclub Werne")} · Weihnachtsmarkt ${jahr} · Nr. ${x.nr} · Prüfcode ${x.code}`, W / 2, H - 3.3, 1.9, { farbe: "#8a6a5a", aus: "center", max: W - 6 });
   g.restore(); // 2.704.0: kein Goldrand mehr am Kartenrand (läge genau auf dem Schnitt)
   g.fillStyle = "#741521"; g.fillRect(0, (H - HA_K.streifen) * M, W * M + 1, HA_K.streifen * M + 2); // 2.704.0: Streifen unten (wie vorne)
 }
@@ -43102,7 +43125,7 @@ const SPUR_WAS = { schlaf_ein: "💤 App eingeschlafen (Schlafmodus)", glueckske
 const FENSTER_NAMEN = {
   orgBlatt: "📍 Meine Filiale", orgVerwBlatt: "🏢 Organisation", // KC-KERN-5 (5.9.0)
   fbDienstBlatt: "📅 Dienstplan", fbKandBlatt: "📅 Wer kann?", vorfBlatt: "🎬 Vorführung", // KC-KERN-7 (5.12.0)
-  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
+  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
   fbRzBlatt: "📖 Rezepte", fbRzRezept: "📖 Rezept", fbRzForm: "📝 Rezept-Entwurf", fbRzFreigaben: "🔏 Freigaben", fbRzQuiz: "🎯 Rezept-Quiz", // KC-KERN-7 (5.14.0)
   dirAuswertung: "📊 Direkte Leitung – Auswertung", // 4.216.0 KC-CLUB-DIREKT-MESSUNG
   geraetBlatt: "📲 Weiteres Gerät freischalten", geraetCodeBlatt: "🔢 Code für ein weiteres Gerät", // KC-CLUB-ZUGANG-GERAET (3.77.0)
@@ -43172,7 +43195,7 @@ const FENSTER_NAMEN = {
   spEinlBlatt: "🎲 Spiel-Einladung", spHerausBlatt: "🎲 Herausfordern", spLiveBlatt: "🎲 Spiel-Herausforderung", spTerminBlatt: "📅 Termin für die Partie", sperreBlatt: "🔒 Personen sperren",
   sprForm: "💬 Eigener Spruch", sprungBlatt: "🔘 Knopf in die Nachricht", spurFrageBlatt: "🟢 Frage: Wege ansehen?", statusBlatt: "🙂 Mein Status", studioBlatt: "🎬 Studio",
   svBlatt: "⚙️ Sitzungs-Vorgaben", taAeBlatt: "✏️ Terminanfrage ändern", taPrBlatt: "📝 Besprechungs-Protokoll schreiben", taPrLesen: "📝 Besprechungs-Protokoll lesen", taGvBlatt: "🔄 Anderen Termin vorschlagen", taAzBlatt: "🕐 Ja, aber zu anderer Zeit",taHinweisBlatt: "📨 Hinweis: Terminanfragen", grBlatt: "🍲 Gemeinschaftsgericht: deine Zutat", pulsBlatt: "🎚️ Datenverkehr der Club-App",grAdminBlatt: "🍲 Gemeinschaftsgericht (Admin)",taVkBlatt: "🔄 Gegenvorschlag", tdtBlatt: "💡 Tipp des Tages",
-  teilenBlatt: pjWort("📥 Mit Köcheclub geteilt"), themaFrage: "✅ Zusage: Thema/Mitbringen", zusageLinkBlatt: "✉️ Zusage-Link mailen",mtBlatt: "💡 Ein Tipp für dich", twBlatt: "🧑‍🍳 Frag Twinkey", twOffenBlatt: "📥 Fragen an Twinkey",
+  teilenBlatt: pjWort("📥 Mit Köcheclub geteilt"), themaFrage: "✅ Zusage: Thema/Mitbringen", zusageLinkBlatt: "✉️ Zusage-Link mailen",mtBlatt: "💡 Ein Tipp für dich", twBlatt: pjWort("🧑‍🍳 Frag Twinkey"), twOffenBlatt: pjWort("📥 Fragen an Twinkey"),
   uaAdminBlatt: "🙋 Unterstützungs-Anfragen", ustBlatt: "🤝 Wie viel Unterstützung möchtest du?", verbindungBlatt: "📡 Verbindung", verlassenBlatt: "👋 Hinweis beim Verlassen", verpasstBlatt: "👋 Verpasstes Anklopfen",
   versandBlatt: "📤 Wie verschicken?", vfAuswahlBlatt: "👥 Auswahl: an wen", vfVorlageBlatt: "📄 Vorlage übernehmen", vorschlagBearb: "✏️ Vorschlag bearbeiten", vorschlagInfo: "💡 Vorschlag ansehen",
   vwMenueBlatt: "📤 Wie verschicken – nur diese Nachricht", vwSicherBlatt: "⚠️ Versand: Rückfrage", waEinfBlatt: "📋 Aus WhatsApp einfügen", wasNeuBlatt: "🆕 Was ist neu", heimBlatt: "🏠 Willkommen zu Hause", wbBerichtBlatt: "📊 Wochenbericht",
@@ -44254,7 +44277,7 @@ function hsZeigen(v, grund, K = { key: v, v }) {
     : vid ? "Möchtest du dir das Video ansehen oder lieber in der Hilfe nachlesen?" : "Möchtest du in der Hilfe nachlesen, wie es hier geht?";
   const zv = K.blatt ? "fenster" : v; if (/^[a-z_]{2,25}$/.test(zv)) nzZaehlen("hs_a_" + zv); // anonym: Bereich + Art, nie wer
   $("hsBlase")?.remove();
-  const b = document.createElement("div"); b.id = "hsBlase"; b.className = "hs-blase"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Twinkey bietet Hilfe an"); b.dataset.grund = grund;
+  const b = document.createElement("div"); b.id = "hsBlase"; b.className = "hs-blase"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", pjWort("Twinkey bietet Hilfe an")); b.dataset.grund = grund;
   b.innerHTML = `<span class="hs-kopf" aria-hidden="true">🧑‍🍳</span><div class="hs-text"><b>Hallo ${esc(name)}, sehr gerne gebe ich dir hier Hilfestellung.</b>
     <span>${angebot}</span>
     <div class="hs-knoepfe">${vid ? `<button type="button" class="knopf haupt klein" data-hs="video">🎬 Video ansehen</button>` : ""}<button type="button" class="knopf${vid ? "" : " haupt"} klein" data-hs="hilfe">📖 Hilfe lesen</button>
@@ -44273,8 +44296,8 @@ function hsWahl(w, v, vid, K = { key: v, v }) {
   if (w === "hilfe") return hzFrage(v);
   if (w === "nie") { hsSchreib(HS_NIE, [...new Set([...hsLies(HS_NIE, []), K.key])]); melde("👍 Hier biete ich keine Hilfe mehr von selbst an – zurückholen unter ⚙️ Einstellungen"); }
 }
-function hsSchalter(an) { try { localStorage.setItem(HS_AUS, an ? "0" : "1"); } catch (e) { stillFehler(e); } hsEinstZeigen(); melde(an ? "🧑‍🍳 Twinkey hilft wieder von selbst" : "🧑‍🍳 Twinkey bietet keine Hilfe mehr von selbst an"); }
-function hsNieZurueck() { hsSchreib(HS_NIE, []); hsEinstZeigen(); melde("🧑‍🍳 Twinkey darf wieder überall Hilfe anbieten"); }
+function hsSchalter(an) { try { localStorage.setItem(HS_AUS, an ? "0" : "1"); } catch (e) { stillFehler(e); } hsEinstZeigen(); melde(an ? pjWort("🧑‍🍳 Twinkey hilft wieder von selbst") : pjWort("🧑‍🍳 Twinkey bietet keine Hilfe mehr von selbst an")); }
+function hsNieZurueck() { hsSchreib(HS_NIE, []); hsEinstZeigen(); melde(pjWort("🧑‍🍳 Twinkey darf wieder überall Hilfe anbieten")); }
 function hsEinstZeigen() {
   for (const id of ["setHsE", "setHs"]) { const c = $(id); if (c) c.checked = hsAn(); }
   const n = hsLies(HS_NIE, []).length; document.querySelectorAll(".hs-nie-zahl").forEach((e) => { e.textContent = n ? `(${n} ${n === 1 ? "Bereich" : "Bereiche"} ausgenommen – zurücksetzen)` : ""; e.classList.toggle("versteckt", !n); });
@@ -44295,7 +44318,7 @@ function hsEinstZeigen() {
 function nzHsHtml(zeilen) {
   const m = new Map(); for (const z of zeilen || []) { const x = /^hs_([avlnx])_(.+)$/.exec(z.bereich); if (!x) continue; const e = m.get(x[2]) || { a: 0, v: 0, l: 0, n: 0, x: 0 }; e[x[1]] += z.anzahl; m.set(x[2], e); }
   const l = [...m.entries()].sort((a, b) => b[1].a - a[1].a);
-  return `<details class="karte" style="margin:8px 0"><summary><b>🧑‍🍳 Twinkey hat von selbst Hilfe angeboten</b> <small class="hinweis">(${l.reduce((s, [, e]) => s + e.a, 0)}×)</small></summary>
+  return `<details class="karte" style="margin:8px 0"><summary><b>🧑‍🍳 ${pjWort("Twinkey")} hat von selbst Hilfe angeboten</b> <small class="hinweis">(${l.reduce((s, [, e]) => s + e.a, 0)}×)</small></summary>
     <p class="hinweis" style="margin:4px 0">Bereiche, in denen Mitglieder nicht gut weiterkamen – ohne Namen. Viele Angebote = dort lohnt es sich, die Bedienung zu vereinfachen.</p>
     ${l.length ? `<table class="nz-hs"><thead><tr><th>Bereich</th><th title="angeboten">🧑‍🍳</th><th title="Video angesehen">🎬</th><th title="Hilfe gelesen">📖</th><th title="Nein danke">👋</th><th title="Hier nicht mehr anbieten">🚫</th></tr></thead>
       <tbody>${l.map(([v, e]) => `<tr><td>${esc(hzSichtName(v))}</td><td>${e.a}</td><td>${e.v}</td><td>${e.l}</td><td>${e.n}</td><td>${e.x}</td></tr>`).join("")}</tbody></table>` : '<p class="hinweis">Noch nichts – gut so.</p>'}</details>`;

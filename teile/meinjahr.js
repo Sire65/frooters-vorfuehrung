@@ -43,12 +43,12 @@ const mjVorname = (x) => x.vorname || String(x.name || "").split(" ")[0] || "";
 // ---------- Druck: ein Blatt je Mitglied, Übersicht aller ----------
 function mjBlattHtml(x, jahr) {
   const d = x.daten, mon = mjMonate(d, jahr), maxM = Math.max(1, ...mon.map((m) => m[1])), top = mjBereiche(d).filter(([b]) => b !== "start").slice(0, 5), maxB = Math.max(1, ...top.map((t) => t[1])), sonst = mjSonst(d);
-  return `<div class="mj-gruss"><b>Hallo ${esc(mjVorname(x))}!</b><br>So war dein Jahr ${jahr} mit der Köcheclub-App.</div>
+  return `<div class="mj-gruss"><b>Hallo ${esc(mjVorname(x))}!</b><br>So war dein Jahr ${jahr} mit der ${pjWort("Köcheclub-App")}.</div>
     <div class="mj-haupt">${mjHaupt(d).map((k) => `<div class="mj-k"><span>${esc(k.t)}</span><div class="mj-w"><b>${esc(k.w)}</b> ${esc(k.von)}${mjFn(k.fn, jahr)}</div><div class="mj-bal"><i style="width:${k.p.toFixed(1)}%"></i></div><small>${esc(k.x) || "&nbsp;"}</small></div>`).join("") || `<div class="mj-k">Schön, dass du dabei bist. Im neuen Jahr freuen wir uns auf dich in der App!</div>`}</div>
     <div class="mj-zwei">${d.geschrieben ? `<div><h3>Deine Nachrichten je Monat</h3><div class="mj-saeulen">${mon.map(([t, n], i) => `<div><b>${mjZ(n)}</b><i style="height:${(n / maxM * 24).toFixed(1)}mm"></i><span>${t}${jahr === 2026 && !i ? "²" : ""}</span></div>`).join("")}</div></div>` : ""}
       ${top.length ? `<div><h3>Deine Lieblingsplätze (mal geöffnet)${mjFn("zeit", jahr)}</h3>${top.map(([b, n]) => `<div class="mj-reihe"><span>${esc(mjName(b))}</span><div><i style="width:${(n / maxB * 100).toFixed(1)}%"></i></div><b>${mjZ(n)}</b></div>`).join("")}</div>` : ""}</div>
     ${sonst.length ? `<h3>Und sonst noch</h3><div class="mj-sonst">${sonst.map(([w, t, fn]) => `<div><b>${esc(w)}</b><span>${esc(t)}${mjFn(fn, jahr)}</span></div>`).join("")}</div>` : ""}
-    <div class="mj-dank">Danke, dass du dabei bist, ${esc(mjVorname(x))}. Auf ein gutes Jahr ${jahr + 1}!<br><b>Dein Köcheclub Werne</b></div><p class="mj-noten">${esc(mjNoten(jahr))}</p>`;
+    <div class="mj-dank">Danke, dass du dabei bist, ${esc(mjVorname(x))}. Auf ein gutes Jahr ${jahr + 1}!<br><b>Dein ${pjWort("Köcheclub Werne")}</b></div><p class="mj-noten">${esc(mjNoten(jahr))}</p>`;
 }
 const MJ_SPALTEN = [["sekunden", "Online¹", (d) => d.sekunden || 0, mjStd], ["geschrieben", "Geschrieben", (d) => d.geschrieben || 0, mjZ], ["bekommen", "Bekommen", (d) => d.bekommen || 0, mjZ], ["menue", "Menü¹", (d) => mjMenue(d).war, mjZ],
   ["tage", "Tage", (d) => d.tage || 0, mjZ], ["termine", "Termine", (d) => d.termine?.[0] || 0, mjZ], ["abstimmungen", "Abstimm.", (d) => d.abstimmungen?.[0] || 0, mjZ], ["fotos", "Fotos", (d) => d.fotos || 0, mjZ], ["anrufe", "Anrufe", (d) => d.anrufe?.[0] || 0, mjZ]];
@@ -63,7 +63,7 @@ function mjUebersichtHtml() {
     <tr class="mj-summe"><td>Zusammen</td>${MJ_SPALTEN.map(([k, , w, f]) => `<td>${MJ_SUMME.has(k) ? esc(f(l.reduce((a, x) => a + w(x.daten), 0))) : ""}</td>`).join("")}</tr></tbody></table>
     <p class="mj-noten">Balken: Vergleich mit dem höchsten Wert der Spalte. Termine und Abstimmungen: Anzahl beantwortet. ${esc(jahr === 2026 ? mjNoten(jahr).replace(/² [^.]*\. /, "Nachrichten seit Ende September 2026. ") : mjNoten(jahr))}</p>`;
 }
-const mjFuss = () => cdFuss(`Gedruckt am ${esc(wann(new Date().toISOString()))} · Köcheclub-App v${APP_VERSION}`);
+const mjFuss = () => cdFuss(`Gedruckt am ${esc(wann(new Date().toISOString()))} · ${pjWort("Köcheclub-App")} v${APP_VERSION}`);
 const mjSeite = (titel, unter, html, letzte) => `<section class="cd-blatt mj-seite"${letzte ? "" : ` style="break-after:page"`}>${cdKopf(titel, unter, "")}${html}${mjFuss()}</section>`;
 const mjVorl = (r) => (r.fertig ? "" : " · vorläufig");
 function mjDruck(x, r) {
@@ -97,7 +97,7 @@ async function mjStart(jahr) {
 function mjZeichnen(x, r, fremd) {
   const d = x.daten, mon = mjMonate(d, r.jahr), maxM = Math.max(1, ...mon.map((m) => m[1])), haupt = mjHaupt(d);
   $("mjInhalt").innerHTML = `${fremd ? `<div class="knoepfe" style="margin:0 0 6px"><button type="button" class="knopf klein" onclick="mjAlleZeichnen()">‹ Alle im Vergleich</button></div>` : ""}
-    <div class="mj-schirm vorlese-karte"><div class="mj-kopf"><h3>${fremd ? `Club-Jahr ${r.jahr}: ${esc(x.name)}` : `Dein Club-Jahr ${r.jahr}`}</h3><p>Hallo ${esc(mjVorname(x))}! So war dein Jahr ${r.jahr} mit der Köcheclub-App.</p></div>
+    <div class="mj-schirm vorlese-karte"><div class="mj-kopf"><h3>${fremd ? `Club-Jahr ${r.jahr}: ${esc(x.name)}` : `Dein Club-Jahr ${r.jahr}`}</h3><p>Hallo ${esc(mjVorname(x))}! So war dein Jahr ${r.jahr} mit der ${pjWort("Köcheclub-App")}.</p></div>
     ${r.fertig ? "" : '<p class="hinweis">Vorläufige Zahlen. Festgeschrieben wird am 2. Januar.</p>'}
     ${haupt.map((k) => `<div class="karte mj-feld"><span>${esc(k.t)}</span><div><b>${esc(k.w)}</b> ${esc(k.von)}${mjFn(k.fn, r.jahr)}</div><div class="mj-balken"><i style="width:${k.p.toFixed(1)}%"></i></div>${k.x ? `<small>${esc(k.x)}</small>` : ""}</div>`).join("") || '<div class="karte mj-feld">Schön, dass du dabei bist. Im neuen Jahr freuen wir uns auf dich in der App!</div>'}
     ${d.geschrieben ? `<div class="karte"><b>Nachrichten je Monat</b>${mon.map(([t, n], i) => `<div class="nu-zeile"><span>${t}${r.jahr === 2026 && !i ? "²" : ""}</span><div class="nz-balken"><i style="width:${Math.round(n / maxM * 100)}%"></i></div><b>${mjZ(n)}</b></div>`).join("")}</div>` : ""}

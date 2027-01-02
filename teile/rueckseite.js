@@ -275,7 +275,7 @@ function esSpiegelZeigen(f) {
   f.innerHTML = `<div class="es-spiegel"><div class="es-spiegel-rahmen"><canvas id="esSpiegelBild" aria-label="Spiegel"></canvas>
       <div class="es-spiegel-start" id="esSpiegelStart"><div class="es-spiegel-glanz"></div><b>🪞 Spieglein, Spieglein …</b><span>Tippe auf „Kamera an“ – dann siehst du dich hier wie in einem Spiegel. Das Bild bleibt nur auf deinem Gerät, nichts wird gespeichert oder verschickt.</span>
         <button type="button" class="es-k es-haupt" onclick="esSpiegelAn()">📷 Kamera an</button></div>
-      <div class="es-spiegel-blase versteckt" id="esSpiegelBlase">Na, wir sollten mal wieder mit Twinkey eine Bewegungseinheit machen! 😉</div></div>
+      <div class="es-spiegel-blase versteckt" id="esSpiegelBlase">Na, wir sollten mal wieder mit ${pjWort("Twinkey")} eine Bewegungseinheit machen! 😉</div></div>
     <div class="es-leiste"><button type="button" class="es-k" id="esSpiegelDick" onclick="esSpiegelDick()">${ES_SPIEGEL.dick ? "🐹 Pausbäckchen" : "🙂 Normal"}</button>
       <button type="button" class="es-k es-haupt" onclick="esTab('buehne')">🎭 Zur Bühne</button><button type="button" class="es-k" onclick="esSpiegelAus(true)">📷 Aus</button></div></div>`;
 }
@@ -768,7 +768,7 @@ function bwFigurSeite(a, b, ph, farbe) {
           <path d="M59.5 41 Q59 29 71 29 Q80 29.5 82 35 Q72 33 63 37 Q61 42 59.5 41Z" fill="#6b4226"/><rect x="59.6" y="33.6" width="23" height="5" rx="2.4" class="bw-band" transform="rotate(-6 71 36)"/><path d="M60 35 l-6 -3 l1 4 z M60 37 l-6 2 l3 2 z" class="bw-band"/></g>${arm(false)}`}</g></g></g>`;
   const schuh = (x, hinten) => `<g class="s-schuh${hinten ? " hinten" : ""}"><path d="M${x - 6} 150 Q${x - 6} 143.5 ${x} 143.5 L${x + 6} 144.5 Q${x + 13} 146 ${x + 13} 150.5 Z" fill="#e03131"/><rect x="${x - 6.5}" y="149.6" width="20" height="3" rx="1.4" fill="#fff"/><path d="M${x - 1} 145 l2 3.6 M${x + 2.4} 145 l2 3.6 M${x + 5.8} 145.4 l2 3.4" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></g>`;
   const stuhl = `<g class="bw-stuhl"><rect x="27" y="84" width="5" height="70" rx="2"/><rect x="27" y="128" width="35" height="6" rx="2"/><rect x="56" y="134" width="4.5" height="20"/><rect x="29" y="134" width="4.5" height="20"/></g>`;
-  return `<svg class="bw-figur bw-seite bw-s-${a}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="Twinkey von der Seite: aufstehen und hinsetzen">
+  return `<svg class="bw-figur bw-seite bw-s-${a}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="${pjWort("Twinkey")} von der Seite: aufstehen und hinsetzen">
     ${stuhl}${schuh(67, true)}${bein(true)}${bein(false)}${schuh(70, false)}</svg>`;
 }
 // 2.313.0 KC-CLUB-BUEHNE-KARTON: Pappkarton vor Twinkey auf dem Boden (Profil) – der Fuß landet genau oben drauf
@@ -786,7 +786,7 @@ function bwFigurProfil(a, b, ph, farbe) {
       <rect x="56.5" y="49" width="8" height="9" class="bw-haut"/><g class="bw-kopf" ${o(61, 50)}><circle cx="61" cy="41" r="11.5" class="bw-haut"/><circle cx="72.2" cy="42.5" r="2.6" class="bw-haut"/>
       <circle cx="66.5" cy="39" r="1.5" class="bw-auge"/><path d="M65 46.5 Q68.5 48.5 70.5 46" class="bw-mund"/><circle cx="65.5" cy="44" r="2" fill="#f4a3a3" opacity=".55"/>
       <path d="M49.5 41 Q49 29 61 29 Q70 29.5 72 35 Q62 33 53 37 Q51 42 49.5 41Z" fill="#6b4226"/><rect x="49.6" y="33.6" width="23" height="5" rx="2.4" class="bw-band" transform="rotate(-6 61 36)"/><path d="M50 35 l-6 -3 l1 4 z M50 37 l-6 2 l3 2 z" class="bw-band"/></g></g>`;
-  return `<svg class="bw-figur bw-profil bw-p-${a}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="Twinkey von der Seite: Schritte">
+  return `<svg class="bw-figur bw-profil bw-p-${a}" viewBox="0 0 120 170" style="--b:${b || .5}s;--ph:${ph || 0}s;--jacke:${fj};--stulpe:${fs};--band:${fb}" role="img" aria-label="${pjWort("Twinkey")} von der Seite: Schritte">
     ${a === "karton" ? BW_KARTON : ""}<g class="p-ganz" ${o(60, 150)}>${arm("hinten")}${bein("hinten")}${oben}${bein("vorn")}${arm("vorn")}</g>${a === "liegestuetz" ? BW_PLATTE : ""}</svg>`;
 }
 // 2.313.0 (Wunsch Hansi „jedes Mal andere Übungen“): zufällige Reihenfolge; was beim letzten Mal dran war, kommt zuletzt;
@@ -982,7 +982,7 @@ function bwStopp(zeigen) {
   BW.lauf = null; BW.hoeren = null; BW.vorher = null; BWM.stueck = null; BW.blase = ""; bwTrainingKnoepfe(false); if (zeigen && $("hrFlaeche")?.classList.contains("hr-buehne")) esBuehneZeigen($("hrFlaeche")); // 2.302.0: auch „Nur Musik“
 }
 // 2.313.0 (Wunsch Hansi): Twinkeys Schlusswort nach dem Sport
-const BW_SCHLUSS = "Nach dieser Plackerei habe ich mir einen Eierpunsch und eine Portion Grünkohl mit doppelt Mettwurst am Köcheclub-Stand verdient. Die kochen dort extra warm!";
+const BW_SCHLUSS = pjWort("Nach dieser Plackerei habe ich mir einen Eierpunsch und eine Portion Grünkohl mit doppelt Mettwurst am Köcheclub-Stand verdient. Die kochen dort extra warm!");
 function bwFertig() {
   const L = BW.lauf; if (!L) return; const sek = L.sek, n = L.plan.length, kette = !!L.plan[0]?.kette; bwStopp(false);
   if (bwWahl().ansage) { try { speechSynthesis.cancel(); } catch (e) { /* ohne Sprache */ } bwSprechen(`Geschafft! Das war super – Applaus für dich! ${BW_SCHLUSS}`); }

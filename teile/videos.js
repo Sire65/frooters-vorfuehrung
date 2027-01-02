@@ -8,7 +8,7 @@
 // Während des Rundgangs ist die App gesperrt (nichts wird versehentlich angetippt). Stationen = Registry RUNDGANG:
 // v = Ansicht (zeige), sel = Kandidaten (das erste sichtbare wird hervorgehoben; keins sichtbar → nur Text; mussSel → Station auslassen).
 const RUNDGANG = [
-  { v: "start", t: "👋 Willkommen", x: "Willkommen zum Rundgang durch die Köcheclub-App! Ich zeige dir, wie die App aussieht und was sie alles kann. Du musst nichts antippen – ich blättere selbst weiter. Mit Pause hältst du an." },
+  { v: "start", t: "👋 Willkommen", x: pjWort("Willkommen zum Rundgang durch die Köcheclub-App! Ich zeige dir, wie die App aussieht und was sie alles kann. Du musst nichts antippen – ich blättere selbst weiter. Mit Pause hältst du an.") },
   { v: "start", sel: [".hero .kopfzeile"], puls: ["#v-start .kopfzeile .logo", "#modusKnopf", "#aktualisierenKnopf"], video: "anpassen", t: "🧑‍🍳 Der Kopf", x: "Ganz oben der Kopf der App. Die Kochmütze führt zur Internetseite des Clubs, darunter steht die Version. Rechts schaltest du zwischen hellen und dunklen Farben um oder frischst die App auf." },
   { v: "start", sel: ["#statusChip"], t: "🟢 Dein Status", x: "Hier stellst du deinen Status ein – zum Beispiel verfügbar oder im Urlaub. Die anderen Mitglieder sehen ihn bei deinem Namen." },
   // 2.858.0 KC-CLUB-VIDEO-KOPFSEITE (Fund Hansi 04.11.: „redet von der ersten Seite, im Hintergrund war eine andere Seite vom Kopf“): Laufband und
@@ -29,8 +29,8 @@ const RUNDGANG = [
     : "Außerdem gibt es hier im Club das Fotoalbum, das Archiv mit der Clubchronik, die Protokolle, Helfen und Leihen, Spiele wie Schach, Bauernskat und Mensch ärgere dich nicht – und den SOS-Bereich für den Notfall. Die Erstattung von Auslagen findest du unter Meins." },
   { v: "start", vor: () => { if (!einfach() && reg !== "programme") { const alt = reg; register("programme"); RG.zurueck.push(() => register(alt)); } }, // KC-CLUB-ERKLAERVIDEOS (2.244.0)
     sel: ['#raster .kachel[data-id="erklaer"]', "#hzFrage"], t: "🎬 Weitere Erklär-Videos", x: () => "Zu fast jedem Bereich gibt es ein eigenes Erklär-Video – nach Themen sortiert. Du kannst mehrere anhaken, dann laufen sie nacheinander. " + (einfach() ? "Du findest sie in Hilfe und Tipps – über das Fragezeichen unten rechts – und unter Mehr." : "Du findest sie im Register Technik unter Erklär-Videos – und in Hilfe und Tipps.") },
-  { v: "start", sel: ["#hzFrage", "#suLupe"], video: "hilfe", t: "❓ Hilfe", x: "Und wenn du mal nicht weiterweißt: Das Fragezeichen unten rechts öffnet die Hilfe zum Bereich, die Lupe findet jede Funktion. Oder du fragst Twinkey – einfach tippen oder sprechen." },
-  { v: "start", t: "🎉 Fertig", x: "Das war der Rundgang. Probier einfach alles aus – kaputt machen kannst du nichts. Viel Spaß mit der Köcheclub-App!" },
+  { v: "start", sel: ["#hzFrage", "#suLupe"], video: "hilfe", t: "❓ Hilfe", x: pjWort("Und wenn du mal nicht weiterweißt: Das Fragezeichen unten rechts öffnet die Hilfe zum Bereich, die Lupe findet jede Funktion. Oder du fragst Twinkey – einfach tippen oder sprechen.") },
+  { v: "start", t: "🎉 Fertig", x: pjWort("Das war der Rundgang. Probier einfach alles aus – kaputt machen kannst du nichts. Viel Spaß mit der Köcheclub-App!") },
 ];
 // ---------- KC-CLUB-ERKLAERVIDEOS (2.244.0, Wunsch Hansi „Teil 2: einzelne Möglichkeiten genau erklären – zuerst alle Einstellungen,
 // dann Nachricht schreiben, Termin eintragen, Zettel anhängen, Vorschlag einreichen; Beispiele zeigen, z. B. ‚so sieht deine App jetzt aus‘“) ----------
@@ -247,7 +247,7 @@ const RG_ERSTATTUNG = [
   { v: "erstattung", t: "✅ Fertig", x: "So einfach bekommst du dein Geld zurück. Und für die Fahrten zum Stand geht es noch einfacher: Unter Meins, Fahrten und Abrechnung stellst du einmal deine Kilometer ein – nach der Veranstaltung reichst du alle Fahrten mit einem Antrag ein. Dort bestellst du auch den Parkausweis für den Weihnachtsmarkt." }, // 3.34.0 KC-CLUB-HILFE-3340
 ];
 const RG_HILFE = [
-  { v: "hilfezentrum", sel: ["#v-hilfezentrum .tw-chef-knopf"], t: "🧑‍🍳 Frag Twinkey", x: "In Hilfe und Tipps fragst du Twinkey: Tippe deine Frage in eigenen Worten oder sprich sie – zum Beispiel: Wie schicke ich eine Nachricht verschlüsselt? Twinkey zeigt die Antwort, auf Wunsch genau die Stelle – und bietet passende Erklär-Videos an." },
+  { v: "hilfezentrum", sel: ["#v-hilfezentrum .tw-chef-knopf"], t: pjWort("🧑‍🍳 Frag Twinkey"), x: pjWort("In Hilfe und Tipps fragst du Twinkey: Tippe deine Frage in eigenen Worten oder sprich sie – zum Beispiel: Wie schicke ich eine Nachricht verschlüsselt? Twinkey zeigt die Antwort, auf Wunsch genau die Stelle – und bietet passende Erklär-Videos an.") },
   { v: "hilfezentrum", sel: ["#v-hilfezentrum .hz-suchfeld"], puls: ["#hzSuche", "#v-hilfezentrum .hz-suchfeld .diktat-feld", "#v-hilfezentrum .such-knopf"], t: "🔍 Suchen", x: "Oder du suchst nach einem Wort, zum Beispiel Farbe oder Ton – tippen oder mit dem Mikrofon sagen, dann Suchen." },
   { v: "hilfezentrum", sel: ["#hzRegister"], puls: ["#hzRegister button"], t: "📖 Alle Themen", x: "Darunter alle Themen von Erste Schritte bis Notfall. Antippen springt hin. Bei vielen Tipps steht Zeig mir wo – dann führt dich die App direkt an die Stelle." },
   { v: "start", vor: () => sucheZu(true), sel: ["#hzFrage", "#suLupe"], puls: ["#hzFrage", "#suLupe"], t: "❓ Immer zur Hand", x: "Und überall unten rechts: Das Fragezeichen öffnet die Hilfe zu genau dem Bereich, in dem du bist. Die Lupe findet jede Funktion und jede Einstellung." },
@@ -256,7 +256,7 @@ const RG_HILFE = [
     x: "Die Lupe sucht in Nachrichten, Terminen, Archiv und Pinnwand – und in allen Funktionen der App. Hier steht zum Beispiel verschlüsselt im Feld: Ganz oben erscheinen gleich die passenden Funktionen, ein Tipp führt direkt hin. Schon ab zwei Buchstaben, und kleine Tippfehler verzeiht sie." },
   { v: "start", nur: () => DIKTAT_GEHT, vor: rgHilfeLupe, sel: ["#suFenster .su-kopf"], mussSel: true, puls: ["#suFenster .diktat-feld"], t: "🎤 Suchen mit der Stimme",
     x: "Lieber sprechen als tippen? Rechts im Suchfeld sitzt ein Mikrofon. Antippen, zum Beispiel Schlüsselbund sagen – nach dem ersten Satz sucht die Lupe von selbst. Ist die Sprachsteuerung an, geht es auch ohne Lupe: Sag einfach Suche Glühwein oder Diashow." },
-  { v: "start", vor: () => sucheZu(true), t: "✅ Fertig", x: "Du musst dir nichts merken – Hilfe ist immer nur einen Tipp entfernt: das Fragezeichen, die Lupe mit Mikrofon, Twinkey und Erklär-Videos wie dieses." },
+  { v: "start", vor: () => sucheZu(true), t: "✅ Fertig", x: pjWort("Du musst dir nichts merken – Hilfe ist immer nur einen Tipp entfernt: das Fragezeichen, die Lupe mit Mikrofon, Twinkey und Erklär-Videos wie dieses.") },
 ];
 function rgHilfeLupe() { // 2.533.0: Lupe mit Beispielwort öffnen – Tastatur bleibt zu, damit man die Treffer sieht
   // SU.offen vorher setzen: kein eigener Verlaufseintrag (sonst beendet „zurück“ beim Schließen das Video) und keine Nutzungs-Zählung
@@ -288,7 +288,7 @@ const RG_WARUM = [
   // Hilfestellung geben, aber auch Spaß machen und neugierig machen, was die App alles kann; sie erinnert an Termine u. v. m.“)
   { v: "start", vor: () => rgKopf("offen"), sel: ["#v-start .hero"], t: "🧑‍🍳 Unser Clubleben in einer App",
     x: "Die App hat ein Ziel: unser Clubleben zeigen und organisieren – alles in einer einzigen App. Was gerade im Club los ist, wer dabei ist, was als Nächstes ansteht: Du siehst es hier auf einen Blick." },
-  { v: "start", sel: ["#raster"], kacheln: ["termine", "kommunikation", "pinnwand", "mitglieder", "fotos"], t: "🏠 Alles an einem Ort", x: "Alles, was unseren Köcheclub betrifft, steckt jetzt in einem einzigen Programm – immer dabei auf deinem Handy. Kein Suchen mehr in Zetteln, E-Mails und vielen Gruppen. Jede Kachel ist ein Bereich des Clubs." },
+  { v: "start", sel: ["#raster"], kacheln: ["termine", "kommunikation", "pinnwand", "mitglieder", "fotos"], t: "🏠 Alles an einem Ort", x: pjWort("Alles, was unseren Köcheclub betrifft, steckt jetzt in einem einzigen Programm – immer dabei auf deinem Handy. Kein Suchen mehr in Zetteln, E-Mails und vielen Gruppen. Jede Kachel ist ein Bereich des Clubs.") },
   { v: "start", sel: ["#raster"], kacheln: ["termine", "fotos", "protokolle", "archiv"], t: "🧩 Einfacher und besser organisiert",
     x: "Die App soll vieles einfacher machen: Dienstwünsche statt Zettelwirtschaft, eine gemeinsame To-do-Liste, Erstattungen mit Foto vom Beleg, Fotos und Protokolle an einem Platz, das Archiv mit der Clubchronik. So weiß jeder Bescheid – und nichts geht verloren." },
   { v: "nachrichten", tippVor: `#fuss [onclick="zeige('nachrichten')"]`, sel: ["#v-nachrichten .kopf2"], t: "💬 Nachrichten", x: "Hier schreibst du den Mitgliedern – einzeln oder in Gruppen, mit Fotos und Sprachnachrichten. Fast wie bei WhatsApp – aber nur unter uns im Club." },
@@ -298,17 +298,17 @@ const RG_WARUM = [
   { v: "fotos", sel: ["#v-fotos .kopf2"], t: "📷 Fotos", x: "Die schönsten Momente aus dem Clubleben – im Fotoalbum für alle Mitglieder. Eigene Fotos lädst du mit einem Tipp dazu." },
   { v: "aktionen", sel: ["#aktionListe .aktkachel", "#v-aktionen .kopf2"], t: "🧳 Aktionen", x: "Unsere Ausflüge und Reisen: wann es losgeht, alle Einzelheiten – und ob du dabei bist." },
   { v: "start", nur: () => !einfach(), vor: () => rgRegister("mein"), sel: [rgKachel("mein_dienst")], mussSel: true, puls: [rgKachel("mein_dienst")], video: "dienst", t: "🗓️ Dienstplan",
-    x: "Deine Dienstwünsche gibst du direkt in der App ein – hier unter Mein Dienst. Auf Wunsch führt dich Twinkey, unser Assistent, Tag für Tag durch. Und du siehst hier auch deine nächsten Dienste." },
-  { v: "start", nur: () => einfach(), sel: [rgKachel("meindienst")], mussSel: true, video: "dienst", t: "🗓️ Dienstplan", x: "Unter Mein Dienstplan siehst du deine Dienste. Deine Dienstwünsche gibst du in der erweiterten Ansicht unter Mein Dienst ein – auf Wunsch führt dich Twinkey, unser Assistent, Tag für Tag durch." },
+    x: pjWort("Deine Dienstwünsche gibst du direkt in der App ein – hier unter Mein Dienst. Auf Wunsch führt dich Twinkey, unser Assistent, Tag für Tag durch. Und du siehst hier auch deine nächsten Dienste.") },
+  { v: "start", nur: () => einfach(), sel: [rgKachel("meindienst")], mussSel: true, video: "dienst", t: "🗓️ Dienstplan", x: pjWort("Unter Mein Dienstplan siehst du deine Dienste. Deine Dienstwünsche gibst du in der erweiterten Ansicht unter Mein Dienst ein – auf Wunsch führt dich Twinkey, unser Assistent, Tag für Tag durch.") },
   { v: "start", sel: [".ansichtname.ein", ".ansichtname.erw"], video: "anpassen", t: "👍 Ganz einfach", x: "Alles ist so gebaut, dass es leicht geht: große Knöpfe und klare Wege. Wer mag, nimmt die einfache Ansicht mit wenigen großen Kacheln – hier schaltest du um. Schrift und Farben stellst du dir in den Einstellungen so ein, wie es dir gefällt." },
-  { v: "start", sel: ["#hzFrage", "#suLupe"], puls: ["#hzFrage", "#suLupe"], video: "hilfe", t: "❓ Viel Hilfe", x: "Und du bist nie allein: Das Fragezeichen erklärt jeden Bereich, die Lupe findet jede Funktion, Twinkey beantwortet deine Fragen – und es gibt Erklär-Videos wie dieses." },
+  { v: "start", sel: ["#hzFrage", "#suLupe"], puls: ["#hzFrage", "#suLupe"], video: "hilfe", t: "❓ Viel Hilfe", x: pjWort("Und du bist nie allein: Das Fragezeichen erklärt jeden Bereich, die Lupe findet jede Funktion, Twinkey beantwortet deine Fragen – und es gibt Erklär-Videos wie dieses.") },
   { v: "start", nur: () => !einfach(), vor: () => rgRegister("programme"), sel: [rgKachel("sicherheit")], t: "🔒 Deine Daten sind sicher",
     x: () => "Deine Daten sind geschützt: Die Verbindung ist verschlüsselt, gespeichert wird verschlüsselt, und jeder sieht nur, was er sehen darf. Deinen eigenen Archiv-Ordner siehst nur du."
       + (rgSichtbar(document.querySelector(rgKachel("sicherheit"))) ? " Mit dem Sicherheits-Check hier im Register Technik prüfst du das jederzeit selbst." : "") },
   { v: "start", nur: () => einfach(), t: "🔒 Deine Daten sind sicher", x: "Deine Daten sind geschützt: Die Verbindung ist verschlüsselt, gespeichert wird verschlüsselt, und jeder sieht nur, was er sehen darf. Deinen eigenen Archiv-Ordner siehst nur du." },
   { v: "start", vor: () => { rgKopf("offen"); esEinsetzen(); }, sel: ["#v-start .eselsohr", "#v-start .hero"], puls: ["#v-start .eselsohr"], video: "rueckseite", t: "🎉 Spaß und Neugier",
-    x: "Und die App soll Spaß machen und neugierig machen, was sie alles kann! Oben im Kopf zeigt sich die Jahreszeit mit kleinen Besuchern. Hinter dem Eselsohr warten die Bühne mit Twinkey zum Mitturnen, unser Club-Song zum Mitsingen, das Werne-Rätsel mit Bestenliste und vieles mehr. Dazu Spiele gegen andere Mitglieder – und Themen, mit denen du die App ganz nach deinem Geschmack gestaltest." },
-  { v: "start", t: "🎉 Los geht's", x: "Probier einfach alles aus – kaputt machen kannst du nichts. Gleich danach kann ich dir im Rundgang zeigen, wie die App aufgebaut ist. Viel Freude mit unserer Köcheclub-App!" },
+    x: pjWort("Und die App soll Spaß machen und neugierig machen, was sie alles kann! Oben im Kopf zeigt sich die Jahreszeit mit kleinen Besuchern. Hinter dem Eselsohr warten die Bühne mit Twinkey zum Mitturnen, unser Club-Song zum Mitsingen, das Werne-Rätsel mit Bestenliste und vieles mehr. Dazu Spiele gegen andere Mitglieder – und Themen, mit denen du die App ganz nach deinem Geschmack gestaltest.") },
+  { v: "start", t: "🎉 Los geht's", x: pjWort("Probier einfach alles aus – kaputt machen kannst du nichts. Gleich danach kann ich dir im Rundgang zeigen, wie die App aufgebaut ist. Viel Freude mit unserer Köcheclub-App!") },
 ];
 // Spiele: Übersicht → Tic-Tac-Toe als Beispiel (gegen den Computer, ohne Zug) → gegen Mitglieder (ohne Herausforderung) → Stand zurück
 function rgSpielAuf(art, tab) {
@@ -321,7 +321,7 @@ function rgSpielAuf(art, tab) {
 function rgNeuZielen() { if (!RG.an || RG.frage) return; const s = RG.st[RG.i]; RG.ziel = rgZiel(s) || RG.ziel; rgHin(); rgLage(); rgPulsStart(s); }
 const rgSpielNamen = () => [...document.querySelectorAll("#spInhalt .sp-kachel b")].map((b) => b.textContent.trim());
 const RG_SPIELE = [
-  { v: "spiele", vor: () => rgSpielAuf(null), sel: ["#spInhalt .sp-kacheln"], puls: ["#spInhalt .sp-kachel"], t: "🎲 Spiele – Köcheclub Edition",
+  { v: "spiele", vor: () => rgSpielAuf(null), sel: ["#spInhalt .sp-kacheln"], puls: ["#spInhalt .sp-kachel"], t: pjWort("🎲 Spiele – Köcheclub Edition"),
     x: () => { const n = rgSpielNamen(); return `Hier suchst du dir ein Spiel aus${n.length > 1 ? ": " + n.slice(0, -1).join(", ") + " und " + n[n.length - 1] : ""}. Antippen öffnet das Spiel.`; } },
   { v: "spiele", vor: () => rgSpielAuf(null), sel: ['#spInhalt .sp-kachel[onclick="spArtWahl(\'ttt\')"]'], mussSel: true, t: "👆 Ein Spiel öffnen", x: "Als Beispiel öffne ich Tic-Tac-Toe." },
   { v: "spiele", tippVor: '#spInhalt .sp-kachel[onclick="spArtWahl(\'ttt\')"]', vor: () => rgSpielAuf("ttt", "pc"), sel: ["#spTabs"], puls: ["#spTabs button"], t: "🤖 Gegen wen?", x: "Oben wählst du: gegen den Computer – oder gegen Mitglieder aus dem Club." },
@@ -546,7 +546,7 @@ const RG_DIENST = [
   { v: "start", nur: () => !einfach(), vor: () => rgBlatt("mdBlatt", mdStart), sel: ["#mdBlatt .blatt-innen"], t: "1️⃣ 2️⃣ 3️⃣ In drei Schritten",
     x: "Hier steht alles auf einen Blick, in drei Schritten: Erst gibst du deine Wünsche ab. Dann plant der Planer den Dienstplan. Und am Ende zählt, was du wirklich gearbeitet hast." },
   { v: "start", nur: () => !einfach(), vor: () => rgBlatt("mdBlatt", mdStart), sel: ["#mdInhalt > .karte:nth-of-type(1)", "#mdBlatt"], t: "📝 Wünsche eintragen",
-    x: "Mit Wünsche eintragen öffnet sich Twinkey und fragt dich Tag für Tag: Wann kannst du, wann lieber nicht? Zum Schluss tippst du auf Fertig – dann bekommst du eine Bestätigung mit allen Eingaben per E-Mail. Das ist deine Wunschplanung, noch nicht der fertige Dienstplan. Hier trage ich nichts ein.",
+    x: pjWort("Mit Wünsche eintragen öffnet sich Twinkey und fragt dich Tag für Tag: Wann kannst du, wann lieber nicht? Zum Schluss tippst du auf Fertig – dann bekommst du eine Bestätigung mit allen Eingaben per E-Mail. Das ist deine Wunschplanung, noch nicht der fertige Dienstplan. Hier trage ich nichts ein."),
     live: async (L) => { await L.tipp("#mdInhalt > .karte:nth-of-type(1) .knopf.haupt"); } },
   { v: "start", nur: () => !einfach(), vor: () => rgBlatt("mdBlatt", mdStart), sel: ["#mdInhalt > .karte:nth-of-type(2)", "#mdBlatt"], t: "📅 Deine nächsten Dienste",
     x: "Darunter stehen deine nächsten Dienste, sobald der Planer sie veröffentlicht hat – mit dem Stand des Dienstplans, also von wann er ist. Mit Alle Dienste anzeigen klappst du alle kommenden auf; zwei Dienste an einem Tag stehen beide da. Sind die Pläne freigegeben, findest du hier auch Pläne Weihnachtsmarkt: Dienstplan und Wunschplan zum Ansehen und Drucken. Am Morgen deines Diensttags schickt dir die App deine Zeiten. Und ganz unten, was du gearbeitet hast – die Zeiten kommen von der Stempeluhr." },
@@ -565,7 +565,7 @@ const RG_DIENST = [
     x: "Am Abend vor deinem Dienst und am Morgen des Diensttags erinnert dich die App – mit deinen Zeiten und mit der Kochjacke: Samstag und Sonntag rot, sonst weiß. Schalte dafür die Benachrichtigungen ein." },
   { v: "dienste", nur: () => frei("dienst_tausch"), t: "🔁 Tauschbörse",
     x: "Kannst du einen Dienst nicht machen? Bei Mein Dienst gibt es die Tauschbörse. Dort bietest du deinen Dienst an. Wer kann, tippt auf Ich übernehme – oder übernimmt nur einen Teil der Zeit. Der Planer bestätigt den Tausch, erst dann ist der Dienst übergeben." },
-  { v: "dienste", t: "✅ Fertig", x: "Das war's: Wünsche abgeben, Dienstplan ansehen – mit Stand, ganzem Zeitraum und den Plänen zum Drucken –, Zeiten vergleichen, die Übersicht und die Erinnerung an deinen Dienst. Fragen zum Dienst? Frag einfach Twinkey." },
+  { v: "dienste", t: "✅ Fertig", x: pjWort("Das war's: Wünsche abgeben, Dienstplan ansehen – mit Stand, ganzem Zeitraum und den Plänen zum Drucken –, Zeiten vergleichen, die Übersicht und die Erinnerung an deinen Dienst. Fragen zum Dienst? Frag einfach Twinkey.") },
 ];
 const RG_STATUS = [
   { v: "start", vor: () => { rgKopf("offen"); rgStatusZu(); }, sel: ["#statusChip"], puls: ["#statusChip"], t: "🟢 Dein Status",
@@ -620,7 +620,7 @@ function rgFeedback(schritt) { // Feedback-Schritt nur anzeigen (Antworten bleib
 }
 const RG_REZEPTE = [
   { v: "start", nur: () => !einfach(), vor: () => { rgKopf("ganz"); rgReg("verein"); }, sel: ['#raster .kachel[data-id="rezepte"]'], mussSel: true, t: "📖 Das Club-Rezeptbuch",
-    x: "Im Register Club findest du das Rezeptbuch – die Rezepte aus dem Köcheclub, zum Nachkochen und Teilen.", live: async (L) => { await L.tipp('#raster .kachel[data-id="rezepte"]'); } },
+    x: pjWort("Im Register Club findest du das Rezeptbuch – die Rezepte aus dem Köcheclub, zum Nachkochen und Teilen."), live: async (L) => { await L.tipp('#raster .kachel[data-id="rezepte"]'); } },
   { v: "start", vor: () => rgRezept(false), sel: ["#rzInhalt .rz-liste", "#rzBlatt .blatt-innen"], t: "🔍 Suchen und stöbern",
     x: "Oben suchst du nach einem Rezept oder einer Zutat – zum Beispiel Kürbis. Mit den Knöpfen darunter wählst du eine Art, etwa Vorspeisen oder Desserts." },
   { v: "start", vor: () => rgRezept(true), sel: ["#rzInhalt .ps-schritt", "#rzBlatt .blatt-innen"], mussSel: true, t: "🍽️ Für wie viele?",
@@ -668,13 +668,13 @@ const RG_AKTIONEN = [
 ];
 const RG_FIT = [
   { v: "start", nur: () => !einfach(), vor: () => { rgKopf("ganz"); rgReg("mein"); }, sel: ['#raster .kachel[data-id="fitness"]'], mussSel: true, t: "🏋️ Fit bleiben",
-    x: "Ein paar Minuten Bewegung am Tag tun gut. Unter Meins, Fit bleiben, macht Twinkey dir die Übungen vor.", live: async (L) => { await L.tipp('#raster .kachel[data-id="fitness"]'); } },
+    x: pjWort("Ein paar Minuten Bewegung am Tag tun gut. Unter Meins, Fit bleiben, macht Twinkey dir die Übungen vor."), live: async (L) => { await L.tipp('#raster .kachel[data-id="fitness"]'); } },
   { v: "start", vor: () => rgBlatt("fiBlatt", () => fiStart("training")), sel: [".fi-hinweis", "#fiInhalt"], t: "🩺 Bitte kurz lesen",
     x: "Ganz wichtig: Mach nur so viel, wie es dir angenehm ist. Bei Schmerzen, Schwindel oder Atemnot sofort aufhören. Erst wenn du den Hinweis mit Verstanden bestätigt hast, geht es los." },
   { v: "start", vor: () => rgBlatt("fiBlatt", () => fiStart("training")), sel: ["#fiInhalt .ps-schritt", "#fiInhalt"], t: "⚙️ Stufe und Dauer",
-    x: "Wähle eine Stufe – Sanft, ganz im Sitzen, Mittel oder Fordernd – und wie lange du trainieren möchtest. Twinkey sagt die Übungen auf Wunsch an." },
+    x: pjWort("Wähle eine Stufe – Sanft, ganz im Sitzen, Mittel oder Fordernd – und wie lange du trainieren möchtest. Twinkey sagt die Übungen auf Wunsch an.") },
   { v: "start", vor: () => rgBlatt("fiBlatt", () => fiStart("training")), sel: [".fi-los", "#fiInhalt"], t: "▶️ Los geht's",
-    x: "Mit Los geht's turnt Twinkey dir jede Übung vor – schau hin und mach in deinem Tempo mit. Hier starte ich kein Training." },
+    x: pjWort("Mit Los geht's turnt Twinkey dir jede Übung vor – schau hin und mach in deinem Tempo mit. Hier starte ich kein Training.") },
   { v: "start", vor: () => rgBlatt("fiBlatt", () => fiStart("training")), sel: ["#fiTabs"], t: "📊 Auswertung",
     x: "Unter Auswertung siehst du, wie oft du schon trainiert hast. Das sieht nur du.", live: async (L) => { await L.tipp(() => [...document.querySelectorAll("#fiTabs .chip")].find((c) => /Auswertung/.test(c.textContent))); } },
 ];
@@ -699,7 +699,7 @@ const RG_TECHNIK = [
     x: "Mit Test an mich schickst du dir selbst eine Probe-Nachricht. So siehst du, ob Push und E-Mail bei dir ankommen. Hier schicke ich nichts." },
   { v: "programme", sel: ["#progRaster"], t: "💻 Freigegebene Programme",
     x: "Unter Freigegebene Programme stehen weitere Programme des Clubs – zum Beispiel die Kassen-Schulung. Antippen öffnet sie in einem neuen Fenster." },
-  { v: "programme", t: "✅ Fertig", x: "Das war die Technik. Läuft mal etwas nicht rund, hilft oft schon: App ganz schließen und neu öffnen – oder frag Twinkey." },
+  { v: "programme", t: "✅ Fertig", x: pjWort("Das war die Technik. Läuft mal etwas nicht rund, hilft oft schon: App ganz schließen und neu öffnen – oder frag Twinkey.") },
 ];
 // KC-CLUB-ERKLAERVIDEOS-8 (2.272.0, Wunsch Hansi): Spezial-Video „Versteckte Helfer“ (Sonderfunktionen, die man leicht übersieht),
 // „Kommunikationszentrale“ und „Sprachsteuerung komplett“. Nur vorgeführt: nichts gespeichert, gesendet, angerufen oder eingeschaltet;
@@ -724,7 +724,7 @@ const RG_SPEZIAL = [
   { v: "start", vor: () => { rgKopf("offen"); rgKlick(false); }, t: "🔎 Versteckte Helfer",
     x: "In der App stecken viele kleine Helfer, die man leicht übersieht. Ich zeige sie dir der Reihe nach. Alles ist nur ein Angebot – nichts davon musst du benutzen." },
   { v: "start", vor: () => rgKopf("offen"), sel: ["#v-start .kopflogo .logo"], puls: ["#v-start .kopflogo .logo"], t: "👨‍🍳 Die Kochmütze",
-    x: "Die Kochmütze oben links führt zur Internetseite des Köcheclubs. Die gibt es zurzeit noch nicht – sobald sie fertig ist, kommst du hier mit einem Tipp hin.", live: async (L) => { await L.tipp("#v-start .kopflogo .logo"); } },
+    x: pjWort("Die Kochmütze oben links führt zur Internetseite des Köcheclubs. Die gibt es zurzeit noch nicht – sobald sie fertig ist, kommst du hier mit einem Tipp hin."), live: async (L) => { await L.tipp("#v-start .kopflogo .logo"); } },
   { v: "start", nur: () => !einfach(), vor: () => rgKopf("offen"), sel: ["#modusKnopf"], puls: ["#modusKnopf"], video: "anpassen", t: "🌙 Tag und Nacht",
     x: "Rechts oben der Mond- und Sonnen-Knopf: Jeder Tipp schaltet reihum. A heißt Automatik – abends wird die App von selbst dunkel. T heißt immer Tag, N immer Nacht. Das kleine Schild am Knopf zeigt, was gerade gilt." },
   { v: "start", nur: () => !einfach(), vor: () => rgKopf("offen"), demo: { nacht: true }, sel: ["#v-start .hero"], t: "🌙 So sieht Nacht aus",
@@ -759,7 +759,7 @@ const RG_SPEZIAL = [
     live: async (L) => { await L.wischen("#eselsohr", 1); } },
   { v: "start", nur: () => esAn(), vor: () => { rgKopf("offen"); if (!RG.esZurueck) { RG.esZurueck = true; RG.zurueck.push(() => { RG.esZurueck = false; esDrehen(false, true); }); } esDrehen(true, true).then(() => esTab("uhr")); },
     sel: ["#heroRueck"], mussSel: true, t: "🕰️ Die Rückseite",
-    x: "Auf der Rückseite ist viel Platz: eine Diashow mit den Fotos aus dem Fotoalbum, eine Tafel und ein Flipchart zum Skizzieren – mit Umblättern, Speichern und Verschicken –, eine große Uhr in vier Stilen und die Bühne, auf der Twinkey mit Musik Bewegungsübungen vormacht, mit Reglern für Musik und Stimme. Alles genau zeigt das eigene Video „Die Rückseite“. Doppelt aufs Eselsohr tippen dreht den Kopf zurück.",
+    x: pjWort("Auf der Rückseite ist viel Platz: eine Diashow mit den Fotos aus dem Fotoalbum, eine Tafel und ein Flipchart zum Skizzieren – mit Umblättern, Speichern und Verschicken –, eine große Uhr in vier Stilen und die Bühne, auf der Twinkey mit Musik Bewegungsübungen vormacht, mit Reglern für Musik und Stimme. Alles genau zeigt das eigene Video „Die Rückseite“. Doppelt aufs Eselsohr tippen dreht den Kopf zurück."),
     live: async (L) => { await L.tipp('#heroRueck [data-tab="tafel"]'); esTab("tafel"); L.ziel(); await L.warte(2000); await L.tipp('#heroRueck [data-tab="dia"]'); esTab("dia"); L.ziel(); await L.warte(2000); await L.tipp("#heroRueck .eselsohr", "doppelt"); },
     nach: () => esDrehen(false, true) },
   rgOb("👆 Lange drücken"), rgOb("✋ Verschieben"), rgOb("✅ Fertig", 0), rgOb("🔄 Kachel umdrehen"), rgOb("🗂️ Register anordnen"), rgOb("👆 Wischen"),
@@ -832,15 +832,15 @@ const RG_RUECKSEITE = [
   { v: "start", vor: () => rgRueck("uhr"), sel: [".es-uhr-leiste", "#hrFlaeche"], mussSel: true, t: "🕰️ Große Uhr",
     x: "Die große Uhr gibt es in vier Stilen: digital in Grün, als Fallblatt-Uhr mit Datum, als Bahnhofsuhr und groß und klar. Unten wählst du den Stil – die App merkt ihn sich. Oben schaltest du auf Wecker, Stoppuhr oder Timer um – dazu gibt es ein eigenes Video.", live: (L) => rgUhrVorfuehren(L) },
   { v: "start", vor: () => rgRueck("buehne"), sel: [".bw-wahl", "#hrFlaeche"], mussSel: true, t: "🎭 Die Bühne",
-    x: "Auf der Bühne macht Twinkey Bewegungsübungen vor. Du wählst: im Sitzen, im Stehen oder mit Küchenhelfern wie Schneebesen, Kochlöffel oder Pfanne – dazu die Dauer und ob Musik und Ansage dabei sind. Mit Vorhang auf geht es los. Mach nur so viel, wie dir guttut." },
-  { v: "start", vor: () => rgBuehneVorfuehren(), sel: ["#bwLauf .bw-mitte", "#bwLauf"], mussSel: true, t: "🕺 Twinkey turnt vor",
-    x: "Twinkey turnt im Achtziger-Look mit Stirnband, Stulpen und roten Turnschuhen – bei jeder Übung in anderen Farben. Er zählt ein, feuert an, sagt noch drei, zwei, eins und macht auch mal einen frechen Spruch. Oben läuft die Zeit, unten steht, worauf du achten sollst." },
+    x: pjWort("Auf der Bühne macht Twinkey Bewegungsübungen vor. Du wählst: im Sitzen, im Stehen oder mit Küchenhelfern wie Schneebesen, Kochlöffel oder Pfanne – dazu die Dauer und ob Musik und Ansage dabei sind. Mit Vorhang auf geht es los. Mach nur so viel, wie dir guttut.") },
+  { v: "start", vor: () => rgBuehneVorfuehren(), sel: ["#bwLauf .bw-mitte", "#bwLauf"], mussSel: true, t: pjWort("🕺 Twinkey turnt vor"),
+    x: pjWort("Twinkey turnt im Achtziger-Look mit Stirnband, Stulpen und roten Turnschuhen – bei jeder Übung in anderen Farben. Er zählt ein, feuert an, sagt noch drei, zwei, eins und macht auch mal einen frechen Spruch. Oben läuft die Zeit, unten steht, worauf du achten sollst.") },
   { v: "start", vor: () => rgBuehneVorfuehren(), sel: ["#bwLaut_musik", "#bwLaut_stimme"], mussSel: true, puls: ["#bwLaut_musik", "#bwLaut_stimme"], t: "🎚️ Zwei Regler",
-    x: "Rechts regelst du die Musik, links Twinkeys Stimme: nach oben ziehen wird lauter, nach unten leiser. Tippst du unten auf das Symbol, ist es sofort stumm – nochmal tippen, und es ist wieder da. Die App merkt sich beides." },
+    x: pjWort("Rechts regelst du die Musik, links Twinkeys Stimme: nach oben ziehen wird lauter, nach unten leiser. Tippst du unten auf das Symbol, ist es sofort stumm – nochmal tippen, und es ist wieder da. Die App merkt sich beides.") },
   { v: "start", vor: () => rgBuehneVorfuehren(), sel: ["#bwLauf .es-leiste"], mussSel: true, t: "⏸ Pause & Ende",
     x: "Unten hältst du an, springst zur nächsten Übung, schaltest Musik oder Ansage ganz ab oder beendest das Training. Wechselst du die Ansicht, macht die Bühne von selbst Pause." },
   { v: "start", vor: () => rgRueck("spiegel"), sel: [".es-spiegel-rahmen", "#hrFlaeche"], mussSel: true, t: "🪞 Spiegel", // 2.314.0 – die Kamera wird im Video nicht eingeschaltet
-    x: "Der Spiegel zeigt dich selbst über die Kamera – auf Wunsch mit Pausbäckchen. Dann meint Twinkey: Wir sollten mal wieder eine Bewegungseinheit machen! Die Kamera läuft nur, wenn du sie antippst, und das Bild bleibt auf deinem Gerät." },
+    x: pjWort("Der Spiegel zeigt dich selbst über die Kamera – auf Wunsch mit Pausbäckchen. Dann meint Twinkey: Wir sollten mal wieder eine Bewegungseinheit machen! Die Kamera läuft nur, wenn du sie antippst, und das Bild bleibt auf deinem Gerät.") },
   { v: "start", vor: () => rgRueck("raetsel"), sel: [".qz-start", "#hrFlaeche"], mussSel: true, t: "🧩 Rätsel", // 2.344.0 – im Video wird nur die Auswahl gezeigt, kein Spiel gestartet
     x: "Im Rätsel wird ein Foto Pixel für Pixel schärfer. Wer es erkennt, drückt den roten Buzzer und wählt aus sechs Tipps – je früher, desto mehr Punkte. Beim Wochen-Rätsel bekommen alle dieselben fünf Bilder, und es gibt eine Club-Bestenliste. Üben geht mit Werne oder Küche." },
   { v: "start", vor: () => rgRueck(null), sel: ["#heroRueck .eselsohr"], mussSel: true, puls: ["#heroRueck .eselsohr"], t: "↩️ Zurückdrehen",
@@ -888,7 +888,7 @@ const RG_SPRACHE = [
   { v: "einstellungen", vor: () => { $("sbtBlatt") && fensterZu($("sbtBlatt")); rgAuf("ansagen"); }, sel: [() => $("setSprache")?.closest(".schalter") || null], t: "🧠 Die App lernt dazu",
     x: "Kennt die App einen Satz nicht, fragt sie, was du meinst – und merkt sich deine Antwort. In der Befehlsliste stehen diese Sätze unter Von dir beigebracht; mit Vergessen nimmst du einen wieder heraus." },
   { v: "start", vor: () => rgKopf("offen"), t: "🎤 Diktieren überall",
-    x: "Und unabhängig davon: Überall, wo im Eingabefeld ein Mikrofon steht, kannst du statt zu tippen einfach sprechen – im Chat, an der Pinnwand, bei der Suche oder bei Twinkey." },
+    x: pjWort("Und unabhängig davon: Überall, wo im Eingabefeld ein Mikrofon steht, kannst du statt zu tippen einfach sprechen – im Chat, an der Pinnwand, bei der Suche oder bei Twinkey.") },
   { v: "start", vor: () => rgKopf("offen"), t: "✅ Fertig",
     x: "Das war die Sprachsteuerung. Probier es aus: Mikrofon antippen und Startseite sagen. Gefällt sie dir nicht, schaltest du sie in den Einstellungen einfach wieder aus." },
 ];
@@ -932,15 +932,15 @@ const RG_EFFEKTE = [
   { v: "start", vor: () => rgKopf("offen"), t: "🎄 Weihnachten und Neujahr",
     x: "Zu Weihnachten und Neujahr zeigt dir die App kleine Bilder mit Musik: den Weihnachtsbaum, die Krippe, die Festtafel und das Glücksschwein. Steht oben im Kopf ein kleiner Weihnachtsbaum, tippst du ihn an – dann kommt das große Bild noch einmal." },
   { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("herbst", "igel", (J) => J.liegt.length >= 14); JZB.igelUhr = 1.5; }, sel: ["#v-start .hero"], t: "🍂 Herbst im Kopf",
-    x: "Oben im Kopf zeigt sich die Jahreszeit. Im Herbst fallen bunte Blätter und bleiben unten als Laubschicht liegen. Und ab und zu raschelt ein Igel durchs Laub. Ist genug Laub zusammen, kommt der Wind, Twinkey mit dem Besen – oder ein Mann mit Laubbläser pustet alles weg. Zwischen den Blättern liegen Eicheln und Haselnüsse: Ab und an flitzt ein Eichhörnchen herbei, stopft sich eine dicke Nuss in die Backe und saust wieder davon. Manchmal bringt es eine Nuss und legt daraus Buchstabe für Buchstabe deinen Vornamen – ist er fertig, sitzt es stolz daneben, und später holt es sich die Nüsse wieder. Unten wachsen Pilze – auch Fliegenpilze –, die der Laubbläser durch die Luft wirbelt." },
-  { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("herbst", "twinkey", (J) => J.phase === "besuch", 180); if (JZB.cv && JZB.phase === "fallen") jzbBesuchStart("fegen"); }, sel: ["#v-start .hero"], t: "🧹 Wind oder Twinkey",
-    x: "Liegt genug Laub, kommt ein Windstoß – mal von links, mal von rechts – und weht es weg. Oder Twinkey kommt mit dem Besen vorbei, fegt und sagt einen Spruch. Schau mal." },
+    x: pjWort("Oben im Kopf zeigt sich die Jahreszeit. Im Herbst fallen bunte Blätter und bleiben unten als Laubschicht liegen. Und ab und zu raschelt ein Igel durchs Laub. Ist genug Laub zusammen, kommt der Wind, Twinkey mit dem Besen – oder ein Mann mit Laubbläser pustet alles weg. Zwischen den Blättern liegen Eicheln und Haselnüsse: Ab und an flitzt ein Eichhörnchen herbei, stopft sich eine dicke Nuss in die Backe und saust wieder davon. Manchmal bringt es eine Nuss und legt daraus Buchstabe für Buchstabe deinen Vornamen – ist er fertig, sitzt es stolz daneben, und später holt es sich die Nüsse wieder. Unten wachsen Pilze – auch Fliegenpilze –, die der Laubbläser durch die Luft wirbelt.") },
+  { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("herbst", "twinkey", (J) => J.phase === "besuch", 180); if (JZB.cv && JZB.phase === "fallen") jzbBesuchStart("fegen"); }, sel: ["#v-start .hero"], t: pjWort("🧹 Wind oder Twinkey"),
+    x: pjWort("Liegt genug Laub, kommt ein Windstoß – mal von links, mal von rechts – und weht es weg. Oder Twinkey kommt mit dem Besen vorbei, fegt und sagt einen Spruch. Schau mal.") },
   { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("winter", "", (J) => J.phase === "stehen", 150); }, sel: ["#v-start .hero"], t: "⛄ Winter",
-    x: "Im Winter fällt Schnee und bleibt liegen. Jedes dritte Mal wird daraus ein lachender Schneemann – mit Kochmütze und weinrotem Schal, im Advent mit Weihnachtsmütze. Nach einer Weile geht links die Sonne auf und er schmilzt – Wassertropfen rinnen herunter, nur sein Schal bleibt liegen, bis ihn der Wind mit dem Schnee davonwirbelt. Abwechselnd mit dem Schneemann baut ein Eskimo Block für Block ein Iglu und geht hinein; dann kommt der Schlittenmann mit seinen Huskies heim – er wohnt dort. Kommt die Sonne, fahren beide mit dem Gespann davon, und das Iglu schmilzt. Sonst kommt gleich der Wind, oder Twinkey schippt den Schnee beiseite. Ab und zu fährt ein Hundeschlitten mit Huskies vorbei, oder es sausen zwei Kinder mit Bommelmützen auf dem Schlitten vorbei, oder ein paar Kinder machen eine Schneeballschlacht und werfen sich Schneebälle zu. Ab und an glättet eine rote Schneeraupe mit Blinklicht die Schneehügel, und ein paar Minuten später wedeln zwei Skifahrer in bunten Anzügen über die frische Piste. Im tiefen Winter hängen dazu Eiszapfen an der Leiste mit den Lämpchen – ab und an tropft es, und unten bildet sich langsam eine Pfütze." },
+    x: pjWort("Im Winter fällt Schnee und bleibt liegen. Jedes dritte Mal wird daraus ein lachender Schneemann – mit Kochmütze und weinrotem Schal, im Advent mit Weihnachtsmütze. Nach einer Weile geht links die Sonne auf und er schmilzt – Wassertropfen rinnen herunter, nur sein Schal bleibt liegen, bis ihn der Wind mit dem Schnee davonwirbelt. Abwechselnd mit dem Schneemann baut ein Eskimo Block für Block ein Iglu und geht hinein; dann kommt der Schlittenmann mit seinen Huskies heim – er wohnt dort. Kommt die Sonne, fahren beide mit dem Gespann davon, und das Iglu schmilzt. Sonst kommt gleich der Wind, oder Twinkey schippt den Schnee beiseite. Ab und zu fährt ein Hundeschlitten mit Huskies vorbei, oder es sausen zwei Kinder mit Bommelmützen auf dem Schlitten vorbei, oder ein paar Kinder machen eine Schneeballschlacht und werfen sich Schneebälle zu. Ab und an glättet eine rote Schneeraupe mit Blinklicht die Schneehügel, und ein paar Minuten später wedeln zwei Skifahrer in bunten Anzügen über die frische Piste. Im tiefen Winter hängen dazu Eiszapfen an der Leiste mit den Lämpchen – ab und an tropft es, und unten bildet sich langsam eine Pfütze.") },
   { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("fruehling", "", (J) => J.pt > 26); }, sel: ["#v-start .hero"], t: "🌱 Frühling",
     x: "Im Frühling wächst Gras mit den ersten Blumen, Blüten schweben herab und Schmetterlinge fliegen vorbei. Zu Ostern liegen bunte Eier im Gras – tippst du eins an, schlüpft ein Küken." },
   { v: "start", nur: rgJzAn, vor: () => { rgKopf("offen"); rgJz("sommer", "", (J) => !!J.besuch && J.besuch.x > 0 && J.besuch.x < J.w); }, sel: ["#v-start .hero"], t: "🌻 Sommer",
-    x: "Im Sommer wächst eine Sonnenblume, und Twinkey kommt mit der Gießkanne. Und übers Jahr gibt es Extras: am Nikolaustag einen Stiefel, am Treffen-Tag einen dampfenden Kochtopf – und regnet es wirklich, Pfützen." },
+    x: pjWort("Im Sommer wächst eine Sonnenblume, und Twinkey kommt mit der Gießkanne. Und übers Jahr gibt es Extras: am Nikolaustag einen Stiefel, am Treffen-Tag einen dampfenden Kochtopf – und regnet es wirklich, Pfützen.") },
   { v: "einstellungen", vor: () => rgAuf("effekte"), tippVor: () => { const d = document.querySelector(rgKlappe("effekte")); return d && !d.open ? d.querySelector(":scope > summary") : null; },
     sel: [rgKlappe("effekte")], mussSel: true, video: "anpassen", t: "⚙️ Wo stelle ich das ein?",
     x: "Eingestellt wird das alles in den Einstellungen, im Bereich Effekte. Ein Tipp auf die Überschrift klappt ihn auf." },
@@ -1000,7 +1000,7 @@ const RG_ANPASSEN = [
   { v: "einstellungen", vor: () => rgAuf("startseite"), sel: [rgSchalter("setEselsohr")], puls: ["#setEselsohr"], video: "rueckseite", t: "📄 Eselsohr und Startseite",
     x: "Unter Startseite und Ansicht blendest du das Eselsohr ein oder aus – das ist die Ecke unten rechts am Kopf mit Diashow, Uhr, Bühne, Spiegel und Rätsel auf der Rückseite. Hier stellst du auch ein, welche Kacheln du siehst und wie die Mitglieder angezeigt werden." },
   { v: "start", vor: () => rgKopf("offen"), t: "✅ Probier es aus",
-    x: "Das waren alle Möglichkeiten, deine App anzupassen. Probier ruhig aus, was dir gefällt – nichts geht kaputt. Und wenn du zurück willst: Thema auf Kein Thema, Farbe zurück auf das Köcheclub-Rot, und die Effekte wieder einschalten. Viel Spaß mit deiner ganz eigenen Club-App!" },
+    x: pjWort("Das waren alle Möglichkeiten, deine App anzupassen. Probier ruhig aus, was dir gefällt – nichts geht kaputt. Und wenn du zurück willst: Thema auf Kein Thema, Farbe zurück auf das Köcheclub-Rot, und die Effekte wieder einschalten. Viel Spaß mit deiner ganz eigenen Club-App!") },
 ];
 // KC-CLUB-ERKLAERVIDEOS-FIGUR (2.248.0, Wunsch Hansi „Erklär-Videos, wie man sich eine Figur zuordnet und bearbeitet“):
 // Koch-Figur aussuchen (Mein Bild) und eigene Figur im Baukasten zusammenstellen. Vorgeführt wird nur – nichts wird gespeichert;
@@ -1067,11 +1067,11 @@ function rgSim(html, art = "handy") {
 function rgSimWeg() { $("rgSim")?.remove(); }
 const simStatus = () => `<div class="sim-status"><span>9:41</span><span>📶 🔋</span></div>`;
 // Köcheclub-Seite, wie sie im Browser erscheint (Farben und Logo der App)
-const simApp = () => `<div class="sim-app"><div class="sim-hero"${typeof KC_CD !== "undefined" && KC_CD.weinrot && KC_CD.weinrot.toLowerCase() !== "#741521" ? ` style="background:${esc(KC_CD.weinrot)}"` : ""}><img src="${esc((typeof window !== "undefined" && window.KC_PROJEKT?.kopf?.logo) || "kc-kochmuetze-weiss.webp")}" alt=""><div><small>${esc((typeof window !== "undefined" && window.KC_PROJEKT?.kopf?.name_gross) || "KÖCHECLUB WERNE")}</small><b>Hallo!</b></div></div>
+const simApp = () => `<div class="sim-app"><div class="sim-hero"${typeof KC_CD !== "undefined" && KC_CD.weinrot && KC_CD.weinrot.toLowerCase() !== "#741521" ? ` style="background:${esc(KC_CD.weinrot)}"` : ""}><img src="${esc((typeof window !== "undefined" && window.KC_PROJEKT?.kopf?.logo) || "kc-kochmuetze-weiss.webp")}" alt=""><div><small>${esc((typeof window !== "undefined" && window.KC_PROJEKT?.kopf?.name_gross) || pjWort("KÖCHECLUB WERNE"))}</small><b>Hallo!</b></div></div>
   <div class="sim-kacheln"><div>📅<b>Termine</b></div><div>💬<b>Nachrichten</b></div><div>📌<b>Pinnwand</b></div><div>👥<b>Mitglieder</b></div></div></div>`;
 const simKn = (s, t, kl = "") => `<span class="sim-kn ${kl}" data-s="${s}">${t}</span>`;
 const simDialog = (titel, knoepfe, extra = "") => `<div class="sim-dialog-hg"><div class="sim-dialog"><b class="sim-dtitel">${titel}</b>
-  <div class="sim-appicon"><img src="icon-192.png" alt=""><div><b>Köcheclub</b><small>${esc(simAdr())}</small></div></div>${extra}<div class="sim-dkn">${knoepfe}</div></div></div>`;
+  <div class="sim-appicon"><img src="icon-192.png" alt=""><div><b>${pjWort("Köcheclub")}</b><small>${esc(simAdr())}</small></div></div>${extra}<div class="sim-dkn">${knoepfe}</div></div></div>`;
 const simMenue = (punkte, ziel, unten) => `<div class="sim-menue${unten ? " unten" : ""}">${punkte.map((p) => `<div${p === ziel ? ' data-s="ziel"' : ""}>${p}</div>`).join("")}</div>`;
 const simGitter = (punkte, ziel) => `<div class="sim-blatt"><div class="sim-griff"></div><div class="sim-gitter">${punkte.map(([i, t]) => `<div${t === ziel ? ' data-s="ziel"' : ""}><i>${i}</i>${t}</div>`).join("")}</div></div>`;
 // Browser-Bild: Leisten oben/unten wie im Original, darüber Menü, Blatt oder Rückfrage
@@ -1083,19 +1083,19 @@ function simBrowser(b, z = {}) {
     edge: { oben: adr, unten: `${simKn("home", "⌂")}${simKn("cop", "◎")}${simKn("neu", "＋")}${simKn("tabs", "1", "sim-tabs")}${simKn("menue", "≡")}` },
     samsung: { oben: adr, unten: `${simKn("zur", "‹")}${simKn("vor", "›")}${simKn("home", "⌂")}${simKn("lz", "☆")}${simKn("tabs", "1", "sim-tabs")}${simKn("menue", "≡")}` },
     safari: { unten: `${simKn("zur", "‹")}<span class="sim-adr mitte">${esc(simAdr().split("/")[0])}</span>${simKn("menue", "⋯")}` },
-    mini: { oben: `${simKn("zu", "✕")}<span class="sim-adr klein">Köcheclub<small>${esc(simAdr())}</small></span>${simKn("menue", "⋮")}` },
+    mini: { oben: `${simKn("zu", "✕")}<span class="sim-adr klein">${pjWort("Köcheclub")}<small>${esc(simAdr())}</small></span>${simKn("menue", "⋮")}` },
   }[b];
   return `${simStatus()}${L.oben ? `<div class="sim-leiste ${b}">${L.oben}</div>` : ""}<div class="sim-seite">${simApp()}${z.ueber || ""}</div>${L.unten ? `<div class="sim-leiste unten ${b}">${L.unten}</div>` : ""}`;
 }
 // Startbildschirm mit Apps – die Kochmütze kommt dazu
 const simHome = (mit = true, art = "handy") => `${art === "pc" ? "" : simStatus()}<div class="sim-home${art === "pc" ? " pc" : ""}">${[["📞", "Telefon"], ["💬", "Nachrichten"], ["📷", "Kamera"], ["🖼️", "Galerie"], ["🗺️", "Karten"], ["⏰", "Uhr"], ["✉️", "E-Mail"]]
-  .map(([i, t]) => `<div><i>${i}</i>${t}</div>`).join("")}${mit ? `<div data-s="icon" class="sim-neu"><img src="icon-192.png" alt="">Köcheclub</div>` : ""}</div>`;
-const simWhatsApp = () => `${simStatus()}<div class="sim-wa-kopf"><span>‹</span><span class="sim-wa-bild">🧑‍🍳</span><div><b>Köcheclub</b><small>online</small></div></div>
-  <div class="sim-wa"><div class="sim-blase" data-s="blase">Hallo! Hier ist dein persönlicher Link zur Köcheclub-App. Bitte nicht weitergeben 🙂<br>
+  .map(([i, t]) => `<div><i>${i}</i>${t}</div>`).join("")}${mit ? `<div data-s="icon" class="sim-neu"><img src="icon-192.png" alt="">${pjWort("Köcheclub")}</div>` : ""}</div>`;
+const simWhatsApp = () => `${simStatus()}<div class="sim-wa-kopf"><span>‹</span><span class="sim-wa-bild">🧑‍🍳</span><div><b>${pjWort("Köcheclub")}</b><small>online</small></div></div>
+  <div class="sim-wa"><div class="sim-blase" data-s="blase">Hallo! Hier ist dein persönlicher Link zur ${pjWort("Köcheclub-App")}. Bitte nicht weitergeben 🙂<br>
   <span class="sim-link" data-s="link">https://${esc(simAdr())}/?k=4f9c2e7a1b8d…</span><small>10:12</small></div></div>`;
-const simMail = () => `${simStatus()}<div class="sim-mail-kopf"><span>‹ Posteingang</span></div><div class="sim-mail"><b>Dein persönlicher Zugang zur Köcheclub-App</b>
-  <small>Von: Köcheclub Werne</small><p>Hallo,<br>mit diesem Link öffnest du die Köcheclub-App. Er ist nur für dich – bitte nicht weitergeben.</p>
-  <span class="sim-link knopfig" data-s="link">🔗 Köcheclub-App öffnen</span></div>`;
+const simMail = () => `${simStatus()}<div class="sim-mail-kopf"><span>‹ Posteingang</span></div><div class="sim-mail"><b>Dein persönlicher Zugang zur ${pjWort("Köcheclub-App")}</b>
+  <small>Von: ${pjWort("Köcheclub Werne")}</small><p>Hallo,<br>mit diesem Link öffnest du die ${pjWort("Köcheclub-App")}. Er ist nur für dich – bitte nicht weitergeben.</p>
+  <span class="sim-link knopfig" data-s="link">🔗 ${pjWort("Köcheclub-App")} öffnen</span></div>`;
 // Anmeldeseite: echte Karten aus #gesperrt (ohne IDs und Aktionen), je Karte data-s nach ihrer Überschrift
 function simGesperrt(mitUngueltig) {
   const o = $("gesperrt"); if (!o) return "";
@@ -1109,10 +1109,10 @@ function simGesperrt(mitUngueltig) {
 }
 const simAnmeldung = (rahmen, mitUngueltig) => `${rahmen === "handy" ? simStatus() : ""}<div class="sim-seite hell">${simGesperrt(mitUngueltig)}</div>`;
 const simCodeBlatt = () => `<div class="sim-dialog-hg"><div class="sim-dialog karte"><h3 style="margin-top:0">🔢 Code für ein anderes Gerät</h3>
-  <p style="margin:0 0 6px">Auf dem anderen Gerät die Köcheclub-App öffnen, bei <b>„🔢 Mit Code anmelden“</b> eintippen:</p><div class="kc-code-gross" data-s="code">${RG_INST_CODE}</div>
+  <p style="margin:0 0 6px">Auf dem anderen Gerät die ${pjWort("Köcheclub-App")} öffnen, bei <b>„🔢 Mit Code anmelden“</b> eintippen:</p><div class="kc-code-gross" data-s="code">${RG_INST_CODE}</div>
   <p class="hinweis" style="text-align:center">gilt 15 Minuten · nur einmal · nicht weitergeben</p><div class="knoepfe"><span class="knopf">↻ Neuer Code</span><span class="knopf haupt">Fertig</span></div></div></div>`;
 // PC: Fenster mit Adresszeile und Installieren-Zeichen ⊕ bzw. Schreibtisch mit Symbol
-const simPc = (z = {}) => `<div class="sim-pc"><div class="sim-fenster"><div class="sim-tabs-pc"><span>🧑‍🍳 Köcheclub</span><span class="sim-pc-x">— ▢ ✕</span></div>
+const simPc = (z = {}) => `<div class="sim-pc"><div class="sim-fenster"><div class="sim-tabs-pc"><span>🧑‍🍳 ${pjWort("Köcheclub")}</span><span class="sim-pc-x">— ▢ ✕</span></div>
   <div class="sim-leiste pc">${simKn("zur", "←")}${simKn("neu", "↻")}<span class="sim-adr">🔒 ${esc(simAdr())}${simKn("plus", "⊕", "sim-plus")}</span>${simKn("menue", "⋮")}</div>
   <div class="sim-seite">${z.seite || simApp()}${z.ueber || ""}</div></div></div>`;
 const simTablet = (inhalt) => `<div class="sim-tablet"><div class="sim-tablet-innen">${inhalt}</div></div>`;
@@ -1127,7 +1127,7 @@ const rgSimNeu = (html, art) => () => rgSim(typeof html === "function" ? html() 
 const rgSimTipp = (q, danach, art) => async (L) => { await L.tipp(`#rgSim ${q}`); await L.warte(250); rgSim(danach(), art); L.ziel(); };
 const RG_INST_ENDE = (b) => [
   { v: "start", vor: rgSimNeu(() => simHome()), sel: ['#rgSim [data-s="icon"]'], t: "🧑‍🍳 Die Kochmütze ist da",
-    x: `Fertig! Die Köcheclub-Kochmütze liegt jetzt auf deinem Startbildschirm${b === "safari" ? "" : " – meistens auch in der App-Liste"}. Ab jetzt öffnest du die App immer über die Kochmütze.`,
+    x: `Fertig! Die ${pjWort("Köcheclub-Kochmütze")} liegt jetzt auf deinem Startbildschirm${b === "safari" ? "" : " – meistens auch in der App-Liste"}. Ab jetzt öffnest du die App immer über die Kochmütze.`,
     live: b === "safari" ? null : rgSimTipp('[data-s="icon"]', () => `${simStatus()}<div class="sim-seite">${simApp()}</div>`) },
 ];
 const RG_INST_CHROME = [
@@ -1175,7 +1175,7 @@ const SAFARI_MENUE = `<div class="sim-menue unten rechts">${["☆ Zu Favoriten",
 const SAFARI_TEILEN = `<div class="sim-blatt hoch"><div class="sim-griff"></div><div class="sim-teilen-apps"><span><i>📡</i>AirDrop</span><span><i>💬</i>Nachrichten</span><span><i>✉️</i>Mail</span><span><i>🟢</i>WhatsApp</span></div>
   <div class="sim-liste"><div>📋 Kopieren</div><div>👓 Zur Leseliste hinzufügen</div><div>🔖 Lesezeichen hinzufügen</div><div>☆ Zu Favoriten hinzufügen</div><div data-s="ziel">⊞ Zum Home-Bildschirm</div><div>🔍 Auf der Seite suchen</div></div></div>`;
 const SAFARI_HINZU = () => `${simStatus()}<div class="sim-ios-kopf">${simKn("ab", "Abbrechen")}<b>Zum Home-Bildschirm</b>${simKn("ok", "Hinzufügen")}</div><div class="sim-seite hell sim-ios-hinzu">
-  <div class="sim-appicon gross"><img src="icon-192.png" alt=""><div><b>Köcheclub</b><small>${esc(simAdr())}</small></div></div>
+  <div class="sim-appicon gross"><img src="icon-192.png" alt=""><div><b>${pjWort("Köcheclub")}</b><small>${esc(simAdr())}</small></div></div>
   <div class="sim-schalter" data-s="webapp"><span>Als Web-App öffnen</span><i></i></div></div>`;
 const RG_INST_SAFARI = [
   { v: "start", vor: rgSimNeu(() => simBrowser("safari")), sel: ['#rgSim [data-s="menue"]'], puls: ['#rgSim [data-s="menue"]'], t: "🧭 Safari: die drei Punkte",
@@ -1204,7 +1204,7 @@ const RG_INST_FIREFOX = [
     x: "Im Menü tippst du auf Zum Startbildschirm hinzufügen. Bei manchen Versionen heißt es Installieren.",
     live: rgSimTipp('[data-s="ziel"]', () => simBrowser("firefox", { ueber: simDialog("Zum Startbildschirm hinzufügen", simKn("ab", "Abbrechen") + simKn("ok", "Hinzufügen")) })) },
   { v: "start", vor: rgSimNeu(() => simBrowser("firefox", { ueber: simDialog("Zum Startbildschirm hinzufügen", simKn("ab", "Abbrechen") + simKn("ok", "Hinzufügen")) })), sel: ['#rgSim [data-s="ok"]'], t: "✅ Hinzufügen",
-    x: "Der Name Köcheclub ist schon eingetragen. Tippe auf Hinzufügen. Fragt das Handy noch einmal, tippst du auf Hinzufügen oder Automatisch hinzufügen.",
+    x: pjWort("Der Name Köcheclub ist schon eingetragen. Tippe auf Hinzufügen. Fragt das Handy noch einmal, tippst du auf Hinzufügen oder Automatisch hinzufügen."),
     live: rgSimTipp('[data-s="ok"]', () => simHome()) },
   ...RG_INST_ENDE("firefox"),
   { v: "start", vor: rgSimNeu(() => simPc()), sel: ["#rgSim .sim-fenster"], t: "💻 Am PC",
@@ -1212,7 +1212,7 @@ const RG_INST_FIREFOX = [
 ];
 const RG_INST_START = [
   { v: "start", vor: rgSimNeu(simWhatsApp), sel: ['#rgSim [data-s="blase"]'], t: "📲 So kommst du zur App",
-    x: "Die Köcheclub-App holst du dir nicht aus dem App-Store. Du bekommst vom Club einen persönlichen Link – per WhatsApp oder per E-Mail." },
+    x: pjWort("Die Köcheclub-App holst du dir nicht aus dem App-Store. Du bekommst vom Club einen persönlichen Link – per WhatsApp oder per E-Mail.") },
   { v: "start", vor: rgSimNeu(simWhatsApp), sel: ['#rgSim [data-s="link"]'], t: "🔗 Den Link antippen",
     x: "So sieht der Link aus: eine lange Adresse mit vielen Buchstaben und Zahlen. Die tippst du einfach an.",
     live: rgSimTipp('[data-s="link"]', () => simBrowser("chrome")) },
@@ -1231,11 +1231,11 @@ const RG_INST_START = [
     x: () => { const e = RG_INST_BROWSER.find((b) => b.id === rgInstErkannt());
       return `Wie das Installieren geht, hängt vom Browser ab: Chrome, Edge, Samsung Internet, Safari oder Firefox. ${e ? `Dein Gerät nutzt gerade ${e.n}. ` : ""}Am Ende dieses Videos wählst du deinen Browser – dann siehst du genau die Schritte, die du brauchst.`; } },
   { v: "start", vor: rgSimNeu(() => simHome()), sel: ['#rgSim [data-s="icon"]'], t: "🧑‍🍳 Das Ziel: die Kochmütze",
-    x: "Am Ende liegt die Köcheclub-Kochmütze auf deinem Startbildschirm – wie jede andere App. Ab dann öffnest du die App immer über die Kochmütze." },
+    x: pjWort("Am Ende liegt die Köcheclub-Kochmütze auf deinem Startbildschirm – wie jede andere App. Ab dann öffnest du die App immer über die Kochmütze.") },
   { v: "start", vor: rgSimNeu(() => simPc()), sel: ["#rgSim .sim-fenster"], t: "💻 Tablet und PC",
     x: "Für weitere Geräte wie Tablet oder PC brauchst du keinen neuen Link – dafür gibt es einen 6-stelligen Code. Auch dazu gibt es ein eigenes Video. Jetzt wähle deinen Browser!" },
 ];
-const PC_DIALOG = `<div class="sim-pc-pop"><b>App installieren?</b><div class="sim-appicon"><img src="icon-192.png" alt=""><div><b>Köcheclub</b><small>${"{adr}"}</small></div></div><div class="sim-dkn">${simKn("ok", "Installieren", "voll")}${simKn("ab", "Abbrechen")}</div></div>`;
+const PC_DIALOG = `<div class="sim-pc-pop"><b>App installieren?</b><div class="sim-appicon"><img src="icon-192.png" alt=""><div><b>${pjWort("Köcheclub")}</b><small>${"{adr}"}</small></div></div><div class="sim-dkn">${simKn("ok", "Installieren", "voll")}${simKn("ab", "Abbrechen")}</div></div>`;
 const simPcDialog = () => PC_DIALOG.replace("{adr}", esc(simAdr()));
 const RG_INST_GERAET = [
   { v: "start", vor: rgSimNeu(() => simTablet(simAnmeldung("tablet")), "tablet"), sel: ["#rgSim .sim-tablet"], t: "💻 Noch ein Gerät",
@@ -1391,7 +1391,7 @@ const RG_PUSH = [
   { v: "einstellungen", tippVor: rgPushTipp("install"), vor: () => rgPushAuf("install"), sel: [rgKlappe("install")], mussSel: true, puls: [rgOn("einrichtenAssistent()")], video: "installieren", t: "📲 Ist die App installiert?",
     x: "Auf dem iPhone geht Push nur, wenn die App auf dem Home-Bildschirm liegt. Wie du die App richtig installierst, steht hier unter App-Installation – Schritt für Schritt." },
   { v: "einstellungen", t: "✅ Fertig",
-    x: () => (einfach() ? "Das war's: Aufs Handy wählen, Benachrichtigungen erlauben und bei Meine Geräte nachsehen." : "Das war's: Push auf diesem Handy einschalten, für jeden Bereich wählen, mit Test an mich ausprobieren und bei Meine Geräte nachsehen.") + ` Kommt trotzdem nichts an, frag Twinkey oder ${adminName()}.` },
+    x: () => (einfach() ? "Das war's: Aufs Handy wählen, Benachrichtigungen erlauben und bei Meine Geräte nachsehen." : "Das war's: Push auf diesem Handy einschalten, für jeden Bereich wählen, mit Test an mich ausprobieren und bei Meine Geräte nachsehen.") + ` Kommt trotzdem nichts an, frag ${pjWort("Twinkey")} oder ${adminName()}.` },
 ];
 
 // ---------- 2.348.0 KC-CLUB-VIDEO-PRIVAT (Wunsch Hansi „für alle Themen Videos – logisch aufgebaut, gut erklärt“) ----------
@@ -1480,7 +1480,7 @@ const rgProblemeZweiBild = () => `<div class="sim-dialog-hg"><div class="sim-dia
   <p style="margin:0 0 8px">Die Club-App ist in diesem Browser noch in einem <b>anderen Fenster oder Tab</b> offen. Zwei Fenster gleichzeitig machen die App langsamer und können bei Nachrichten durcheinanderbringen.</p>
   <div class="knoepfe"><span class="knopf haupt" data-s="hier">✅ Hier weitermachen</span><span class="knopf" data-s="zu">✖ Dieses Fenster schließen</span></div></div></div>`;
 const rgProblemeMikroBild = () => `<div class="sim-dialog-hg"><div class="sim-dialog karte" data-s="dlg"><h3 style="margin-top:0">🎙️ Mikrofon ist gesperrt</h3>
-  <p style="margin:0 0 8px">Die Köcheclub-App darf dein Mikrofon gerade nicht benutzen. Tippe auf <b>„🎙️ Jetzt freischalten“</b> und dann bei deinem Handy auf <b>„Zulassen“</b> bzw. <b>„Erlauben“</b> – danach geht es gleich weiter.</p>
+  <p style="margin:0 0 8px">Die ${pjWort("Köcheclub-App")} darf dein Mikrofon gerade nicht benutzen. Tippe auf <b>„🎙️ Jetzt freischalten“</b> und dann bei deinem Handy auf <b>„Zulassen“</b> bzw. <b>„Erlauben“</b> – danach geht es gleich weiter.</p>
   <div style="display:grid;gap:8px"><span class="knopf haupt" data-s="frei">🎙️ Jetzt freischalten</span><span class="knopf" data-s="assistent">🧭 Schritt für Schritt helfen</span><span class="knopf" data-s="tippen">⌨️ Weiter tippen</span></div></div></div>`;
 const RG_PROBLEME = [
   { v: "start", vor: () => rgKopf("offen"), t: "👋 Wenn etwas nicht klappt",
@@ -1500,7 +1500,7 @@ const RG_PROBLEME = [
   { v: "start", vor: () => { rgKopf("offen"); rgProblemeSchnecke(true); }, nach: () => rgProblemeSchnecke(false), sel: ["#schnecke"], mussSel: true, t: "🐌 Die Schnecke",
     x: "Erscheint oben eine kleine Schnecke, ist das Netz gerade langsam. Alles funktioniert weiter, dauert aber länger: bitte etwas Geduld und nicht mehrfach tippen. Ist das Netz wieder schnell, verschwindet sie von selbst." },
   { v: "start", vor: () => rgProblemeLade(true), nach: () => rgProblemeLade(false), sel: ["#ladeHilfe"], mussSel: true, puls: ["#ladeHilfe .lh-ja", "#ladeHilfe .lh-nein"], t: "⏳ Laden dauert zu lange",
-    x: "Dauert das Laden länger als 12 Sekunden, erscheint unten diese Leiste: Nochmal versuchen lädt neu, Abbrechen beendet das Warten. Beim Senden wird dagegen nie abgebrochen oder doppelt geschickt. Auch bei Twinkey kommt dann Nochmal versuchen." },
+    x: pjWort("Dauert das Laden länger als 12 Sekunden, erscheint unten diese Leiste: Nochmal versuchen lädt neu, Abbrechen beendet das Warten. Beim Senden wird dagegen nie abgebrochen oder doppelt geschickt. Auch bei Twinkey kommt dann Nochmal versuchen.") },
   { v: "start", vor: rgSimNeu(rgProblemeZweiBild, "ueber"), nach: rgSimWeg, sel: ['#rgSim [data-s="dlg"]'], mussSel: true, puls: ['#rgSim [data-s="hier"]', '#rgSim [data-s="zu"]'], t: "🪟 Die App ist zweimal offen",
     x: "Läuft die Club-App auf demselben Gerät zweimal, meldet sie das. Hier weitermachen legt das andere Fenster schlafen, Dieses Fenster schließen schließt dieses." },
   { v: "start", vor: rgSimNeu(rgProblemeMikroBild, "ueber"), nach: rgSimWeg, sel: ['#rgSim [data-s="dlg"]'], mussSel: true, puls: ['#rgSim [data-s="frei"]', '#rgSim [data-s="assistent"]'], t: "🎤 Mikrofon klappt nicht",
@@ -1512,7 +1512,7 @@ const RG_PROBLEME = [
   { v: "einstellungen", nur: () => einfach(), vor: () => rgProblemeAuf("einfach"), sel: [rgOn("zeige('feedback')", ".schalter")], mussSel: true, puls: [rgOn("zeige('feedback')")], t: "🙋 Feedback schreiben",
     x: () => `Bleibt das Problem, schreib ${adminName()} kurz, was passiert ist: unter Mehr bei Feedback auf Schreiben tippen.` },
   { v: "start", vor: () => rgKopf("offen"), t: "✅ Fertig",
-    x: () => `Kurz gesagt: App ganz schließen und neu öffnen, Update holen, aufs Lämpchen schauen – und bei der Schnecke etwas Geduld haben. Hilft das alles nicht, frag Twinkey oder ${adminName()}.` },
+    x: () => `Kurz gesagt: App ganz schließen und neu öffnen, Update holen, aufs Lämpchen schauen – und bei der Schnecke etwas Geduld haben. Hilft das alles nicht, frag ${pjWort("Twinkey")} oder ${adminName()}.` },
 ];
 
 // ---------- 2.348.0 KC-CLUB-VIDEO-CHATPROFI (Wunsch Hansi „für alle Themen Videos – logisch aufgebaut, gut erklärt“) ----------
@@ -1634,7 +1634,7 @@ const RG_CHATPROFI = [
     x: "Hast du in einem anderen Programm ein Foto oder einen Text kopiert, drückst du lange ins Schreibfeld und wählst Einfügen – ein Foto wird dann als Anlage angehängt. Geht das auf deinem Handy nicht, tippst du auf die Büroklammer und dann auf Kopiertes einfügen. Gesendet wird erst, wenn du auf Senden tippst." },
   // 4.190.0 KC-CLUB-HILFE-4890: Chat-Fotos groß (4.140.0), Teilen in einen Club-Chat (4.188.0)
   { v: "nachrichten", t: "🖼️ Fotos groß ansehen", x: "Tippst du im Chat auf ein Foto, öffnet es sich gleich groß. Mit zwei Fingern ziehst du es größer, mit Wischen kommst du zum nächsten. Darunter stehen Teilen und Auf dem Gerät speichern." },
-  { v: "nachrichten", t: "📲 Aus WhatsApp teilen", x: "Du möchtest etwas aus WhatsApp oder der Galerie in einen Club-Chat bringen? Auf einem Android-Handy mit installierter App tippst du dort auf Teilen und dann auf Köcheclub. Du wählst den Chat, und das Foto oder der Text hängt schon am Schreibfeld. Gesendet wird erst, wenn du auf Senden tippst." },
+  { v: "nachrichten", t: "📲 Aus WhatsApp teilen", x: pjWort("Du möchtest etwas aus WhatsApp oder der Galerie in einen Club-Chat bringen? Auf einem Android-Handy mit installierter App tippst du dort auf Teilen und dann auf Köcheclub. Du wählst den Chat, und das Foto oder der Text hängt schon am Schreibfeld. Gesendet wird erst, wenn du auf Senden tippst.") },
   { v: "nachrichten", t: "👀 Augen im Chat", x: "Schweben oben im Chat neben dem Namen zwei Augen, ist die andere Person gerade im selben Chat. Geht sie raus, verschwinden die Augen nach drei Sekunden. Abschalten kannst du das unter Privatsphäre – das gilt dann gegenseitig." },
   { v: "nachrichten", t: "↪️ Automatisch weiterleiten", x: "Und wenn du eine Zeit lang woanders liest: Unter Einstellungen, Benachrichtigungen, Automatisch weiterleiten gehen neue Nachrichten zusätzlich als Kopie an eine andere E-Mail-Adresse oder in einen anderen Chat. Wer dir schreibt, sieht im Chat einen kleinen Hinweis – aber nie, wohin." },
   { v: "nachrichten", t: "✅ Fertig", x: "Das war der Chat für Fortgeschrittene: antippen für Antworten, Anheften und Merken, der Pfeil für Weiterleiten und Wichtig, die Haken, Sprachtempo, Vorlesen, Abstimmung, Selbstlöschen, Entwurf, die drei Punkte für den ganzen Chat, der Hinweis, wenn dir jemand gerade schreibt, die Autoantwort, die klugen Helfer, Kopiertes einfügen, Fotos groß ansehen, das Teilen aus WhatsApp, die Augen und das automatische Weiterleiten. Wie du geheim schreibst, zeigt dir das Video Geheim schreiben. Probier es in Ruhe aus!" },
@@ -1732,7 +1732,7 @@ const rgGeheimBundBild = () => `<div class="sim-dialog-hg"><div class="sim-dialo
 // 2.543.0 KC-CLUB-VIDEO-GEHEIM-2 (Wunsch Hansi „Wie sieht z. B. Klaus die verschlüsselte, wenn sie ankommt – mit Schlüsselbund oder Einmal-Schlüssel?“):
 // Empfänger-Seite – Mitteilung aufs Handy, Ankunft des Agenten, Schlüssel eingeben (auch falsch), mit Schlüsselbund von selbst offen. Nur Beispielbilder.
 const rgGeheimPushBild = () => `<div class="sim-dialog-hg" style="align-items:flex-start;padding-top:70px"><div class="sim-dialog karte" data-s="push" style="border-radius:18px">
-  <div style="display:flex;gap:10px;align-items:center"><span style="font-size:1.6em">👨‍🍳</span><div><b>Köcheclub Werne · Anne Beispiel</b><div class="hinweis" style="font-size:.85em">jetzt</div></div></div>
+  <div style="display:flex;gap:10px;align-items:center"><span style="font-size:1.6em">👨‍🍳</span><div><b>${pjWort("Köcheclub Werne")} · Anne Beispiel</b><div class="hinweis" style="font-size:.85em">jetzt</div></div></div>
   <p style="margin:8px 0 0">🔒 Verschlüsselte Nachricht – in der Club-App mit dem Schlüssel öffnen</p></div></div>`;
 const rgGeheimEingebenBild = (falsch) => `<div class="sim-dialog-hg"><div class="sim-dialog karte" data-s="dlg"><h3 style="margin-top:0">🔒 Schlüssel eingeben</h3>
   <p style="margin:0 0 8px">Den Schlüssel hat dir der Absender persönlich, am Telefon oder per SMS gesagt. Nutzt ihr einen Schlüsselbund, fehlt er auf diesem Handy: oben ⋮ → „🔑 Schlüsselbund“ → „Datei einlesen“.</p>
@@ -1857,10 +1857,10 @@ const RG_NACHRICHTEN_2 = () => [
   { v: "chat", vor: rgSimNeu(() => `<div class="sim-dialog-hg"><div class="sim-dialog karte" data-s="dlg"><h3 style="margin:0 0 8px">📋 Aus WhatsApp einfügen</h3>
       <div class="hinweis" data-s="feld" style="padding:8px 10px;border-radius:10px;background:var(--karte2);white-space:pre-line">[05.11.26, 18:02] Anne: Wer bringt den Grill mit?\n[05.11.26, 18:05] Klaus: Ich!</div>
       <div class="knoepfe" style="margin-top:8px"><span class="knopf haupt" data-s="los">✅ Übernehmen</span></div>
-      <p class="hinweis" data-s="teilen" style="margin:10px 0 0">Oder in WhatsApp: Nachricht lange drücken → <b>Teilen</b> → <b>Köcheclub</b> → in einen Chat, ins Fotoalbum oder ins Archiv.</p></div></div>`, "ueber"),
+      <p class="hinweis" data-s="teilen" style="margin:10px 0 0">Oder in WhatsApp: Nachricht lange drücken → <b>Teilen</b> → <b>${pjWort("Köcheclub")}</b> → in einen Chat, ins Fotoalbum oder ins Archiv.</p></div></div>`, "ueber"),
     nach: rgSimWeg, sel: ['#rgSim [data-s="dlg"]'], mussSel: true, t: "📋 Einfügen und übernehmen",
     puls: ['#rgSim [data-s="feld"]', '#rgSim [data-s="los"]', '#rgSim [data-s="teilen"]'], pulsSaetze: [0, 2, 3],
-    x: "Es öffnet sich dieses Fenster mit dem kopierten Text. Die App räumt Datum und Namen ordentlich auf. Mit Übernehmen steht der Text in deinem Schreibfeld – senden tust du selbst. Noch ein Weg: In WhatsApp lange drücken, Teilen und Köcheclub wählen. Dann entscheidest du, ob es in einen Chat, ins Fotoalbum oder in dein Archiv geht." },
+    x: pjWort("Es öffnet sich dieses Fenster mit dem kopierten Text. Die App räumt Datum und Namen ordentlich auf. Mit Übernehmen steht der Text in deinem Schreibfeld – senden tust du selbst. Noch ein Weg: In WhatsApp lange drücken, Teilen und Köcheclub wählen. Dann entscheidest du, ob es in einen Chat, ins Fotoalbum oder in dein Archiv geht.") },
   { v: "chat", vor: rgNaChat(), sel: ["#bfChatKnopf"], mussSel: true, t: "📸 Bildschirmfoto", puls: ["#bfChatKnopf"], pulsSaetze: [1],
     x: "Willst du jemandem zeigen, wo ein Knopf ist oder wo etwas nicht klappt? Dann tippst du unten auf die Kamera. Es erscheint ein roter Auslöser. Du gehst in Ruhe an die Stelle und drückst ihn." },
   { v: "chat", vor: rgSimNeu(() => `<div class="sim-dialog-hg"><div class="sim-dialog karte" data-s="dlg"><h3 style="margin:0 0 8px">📸 Bildschirmfoto</h3>
@@ -2446,9 +2446,9 @@ const RG_RAETSEL = [
   { v: "start", vor: () => rgQzWahl(), sel: [rgOn("qzNachweise()")], mussSel: true, puls: [rgOn("qzNachweise()")], t: "📜 Bildnachweise",
     x: "Unter Bildnachweise steht, wer die Fotos gemacht hat. Es sind freie Fotos von Wikimedia Commons." },
   { v: "start", nur: () => !ICH?.admin && QZ.eigene.length > 0, vor: () => rgQzWahl(), sel: [rgOn("qzStart('club')"), "#qzWahl"], mussSel: true, puls: [rgOn("qzStart('club')")], t: "📸 Fotos aus unserem Club",
-    x: "Gibt es auch den Knopf Köcheclub, dann raten alle mit Fotos aus unserem eigenen Fotoalbum. Die stellt der Club für das Rätsel zusammen." },
+    x: pjWort("Gibt es auch den Knopf Köcheclub, dann raten alle mit Fotos aus unserem eigenen Fotoalbum. Die stellt der Club für das Rätsel zusammen.") },
   { v: "start", nur: () => !!ICH?.admin, vor: () => rgQzWahl(), sel: [rgOn("qzEigeneVerwalten()")], mussSel: true, puls: [rgOn("qzEigeneVerwalten()")], t: "📸 Eigene Club-Fotos",
-    x: "Nur du als Admin siehst Eigene Bilder: Dort tippst du ein Foto aus dem Club-Album an und schreibst die Lösung dazu, auf Wunsch auch einen Satz. Dann raten alle unter Köcheclub mit. Entfernen geht mit dem Mülleimer – das Foto im Album bleibt." },
+    x: pjWort("Nur du als Admin siehst Eigene Bilder: Dort tippst du ein Foto aus dem Club-Album an und schreibst die Lösung dazu, auf Wunsch auch einen Satz. Dann raten alle unter Köcheclub mit. Entfernen geht mit dem Mülleimer – das Foto im Album bleibt.") },
   { v: "start", vor: () => rgQzWahl(), t: "✅ Fertig",
     x: "Das war das Rätsel: Foto wird schärfer, roten Buzzer drücken, aus sechs Antworten wählen – je früher, desto mehr Punkte. Viel Spaß beim Raten – und viel Glück in der Bestenliste!" },
 ];
@@ -2493,26 +2493,26 @@ function rgBwRkZu(id) { // Einstellungen als Rollkartei: beim ersten Öffnen spr
 }
 const RG_BUEHNE = [
   { v: "start", vor: () => { rgKopf("offen"); esEinsetzen(); }, t: "👋 Bühne frei!",
-    x: "In diesem Video zeige ich dir die Bühne genauer: Twinkey turnt mit dir, du kannst nur Musik hören oder unseren Club-Song mitsingen. Keine Sorge – hier läuft keine Musik, und ich verstelle nichts." },
+    x: pjWort("In diesem Video zeige ich dir die Bühne genauer: Twinkey turnt mit dir, du kannst nur Musik hören oder unseren Club-Song mitsingen. Keine Sorge – hier läuft keine Musik, und ich verstelle nichts.") },
   { v: "start", vor: () => rgBwWahl(), sel: ['#heroRueck [data-tab="buehne"]'], mussSel: true, puls: ['#heroRueck [data-tab="buehne"]', "#heroRueck .eselsohr"], video: "rueckseite", t: "🎭 Der Reiter Bühne",
     x: "Die Bühne steht auf der Rückseite des grünen Kopfes: doppelt aufs Eselsohr tippen, dann oben auf den Reiter Bühne." },
   { v: "start", vor: () => rgBwWahl(), sel: ["#hrFlaeche .bw-wahl"], mussSel: true, puls: [() => [...document.querySelectorAll("#hrFlaeche .bw-wahl .bw-reihe")[0]?.children || []], () => $("hrFlaeche")?.querySelector(".bw-hinweis")], t: "🪑 Sitzen, Stehen oder Küchenhelfer",
     x: () => (document.querySelector("#hrFlaeche .bw-hinweis") ? "Beim ersten Mal steht oben ein Hinweis: Mach nur so viel, wie dir guttut – mit Verstanden geht es weiter. " : "")
       + "Dann wählst du: im Sitzen, im Stehen oder mit Küchenhelfern wie Schneebesen, Kochlöffel oder Pfanne." },
   { v: "start", vor: () => rgBwWahl(), sel: ["#hrFlaeche .bw-wahl"], mussSel: true, puls: [() => [...document.querySelectorAll("#hrFlaeche .bw-wahl .bw-reihe")[1]?.children || []]], t: "⏲️ Dauer, Musik und Ansage",
-    x: "Darunter die Dauer – fünf, zehn oder fünfzehn Minuten – und ob Musik und Twinkeys Ansage dabei sein sollen. Die App merkt sich deine Wahl." },
+    x: pjWort("Darunter die Dauer – fünf, zehn oder fünfzehn Minuten – und ob Musik und Twinkeys Ansage dabei sein sollen. Die App merkt sich deine Wahl.") },
   { v: "start", tippVor: "#hrFlaeche .bw-los", vor: () => rgBwBereit(), sel: ["#hrFlaeche .bw-bereit"], mussSel: true, puls: ["#hrFlaeche .bw-bereit-liste", "#hrFlaeche .bw-bereit .bw-los"], t: "🧺 Erst bereitlegen",
-    x: "Mit Vorhang auf sagt Twinkey zuerst, was du bereitlegen sollst – zum Beispiel einen Stuhl. Fehlt etwas, überspringst du die Übung später einfach mit Weiter. Dann tippst du auf Alles bereit – los." },
-  { v: "start", tippVor: "#hrFlaeche .bw-bereit .bw-los", vor: () => rgBwLauf(), sel: ["#bwLauf .bw-kopf", "#bwLauf"], mussSel: true, puls: ["#bwZahl", "#bwSprech"], t: "🕺 Twinkey turnt vor",
-    x: "Jetzt turnt Twinkey vor. Oben steht die Übung, die große Zahl zählt die Sekunden herunter. Zwischendurch feuert er dich an – das steht dann in der Sprechblase." },
+    x: pjWort("Mit Vorhang auf sagt Twinkey zuerst, was du bereitlegen sollst – zum Beispiel einen Stuhl. Fehlt etwas, überspringst du die Übung später einfach mit Weiter. Dann tippst du auf Alles bereit – los.") },
+  { v: "start", tippVor: "#hrFlaeche .bw-bereit .bw-los", vor: () => rgBwLauf(), sel: ["#bwLauf .bw-kopf", "#bwLauf"], mussSel: true, puls: ["#bwZahl", "#bwSprech"], t: pjWort("🕺 Twinkey turnt vor"),
+    x: pjWort("Jetzt turnt Twinkey vor. Oben steht die Übung, die große Zahl zählt die Sekunden herunter. Zwischendurch feuert er dich an – das steht dann in der Sprechblase.") },
   { v: "start", vor: () => rgBwLauf(), sel: ["#bwLauf .bw-uhr"], mussSel: true, puls: ["#bwUhrAb", "#bwUhrNoch"], t: "⏱️ Die Trainingsuhr",
-    x: "Neben Twinkey steht die Trainingsuhr: oben, wie lange du schon dabei bist, darunter, wie lange es noch geht. Lupe, Fragezeichen und Mikrofon sind während des Trainings ausgeblendet – damit nichts stört." },
+    x: pjWort("Neben Twinkey steht die Trainingsuhr: oben, wie lange du schon dabei bist, darunter, wie lange es noch geht. Lupe, Fragezeichen und Mikrofon sind während des Trainings ausgeblendet – damit nichts stört.") },
   { v: "start", vor: () => rgBwLauf(), sel: ["#bwLaut_musik", "#bwLaut_stimme"], mussSel: true, puls: ["#bwLaut_musik", "#bwLaut_stimme"], t: "🎚️ Lauter und leiser",
-    x: "Am Rand stehen zwei Regler: rechts die Musik, links Twinkeys Stimme. Nach oben ziehen wird lauter, der Keil wird dicker. Ein Tipp unten aufs Symbol macht sofort stumm, ein zweiter holt die Lautstärke zurück. Ist alles zu leise, prüf auch die Lautstärke am Handy." },
+    x: pjWort("Am Rand stehen zwei Regler: rechts die Musik, links Twinkeys Stimme. Nach oben ziehen wird lauter, der Keil wird dicker. Ein Tipp unten aufs Symbol macht sofort stumm, ein zweiter holt die Lautstärke zurück. Ist alles zu leise, prüf auch die Lautstärke am Handy.") },
   { v: "start", vor: () => rgBwLauf(), sel: ["#bwLauf .es-leiste"], mussSel: true, puls: ["#bwLauf .es-leiste button"], t: "⏸️ Pause, Weiter und Ende",
     x: "Unten: Pause hält an. Weiter überspringt die Übung – praktisch, wenn ein Küchenhelfer fehlt. Mit der Note schaltest du die Musik ab, mit dem Lautsprecher die Ansage. Ende beendet das Training. Mach nur so viel, wie dir guttut – bei Schmerzen, Schwindel oder Atemnot sofort aufhören." },
   { v: "start", vor: () => rgBwWahl(), sel: [rgOn("bwHoeren()")], mussSel: true, puls: [rgOn("bwHoeren()")], t: "🎶 Nur Musik hören",
-    x: "Lieber nur zuhören statt turnen? Dann tippst du auf Nur Musik hören. Twinkey tanzt dazu – ohne Übungen und ohne Ansage." },
+    x: pjWort("Lieber nur zuhören statt turnen? Dann tippst du auf Nur Musik hören. Twinkey tanzt dazu – ohne Übungen und ohne Ansage.") },
   { v: "start", tippVor: rgOn("bwHoeren()"), vor: () => rgBwHoeren("disco"), sel: ["#bwHoer .bw-liste"], mussSel: true, puls: ["#bwHoer .bw-richtung"], t: "🪩 Musikrichtung wählen",
     x: "Oben wählst du per Kachel die Musikrichtung: den Club-Song, Disco, Reggae, Funky, Rock, Ballade, Latin oder Schlager und Polka. Darunter stehen die Lieder dieser Richtung." },
   { v: "start", vor: () => rgBwHoeren("disco"), sel: ["#bwHoer .es-leiste"], mussSel: true, puls: ["#bwHoer .es-leiste button", "#bwLaut_musik"], t: "⏭️ Blättern und Lautstärke",
@@ -2520,13 +2520,13 @@ const RG_BUEHNE = [
   { v: "start", vor: () => rgBwWahl(), sel: [rgOn("bwClubSong()")], mussSel: true, puls: [rgOn("bwClubSong()")], t: "🎤 Unser Club-Song",
     x: "Und dann gibt es noch unseren eigenen Club-Song zum Mitsingen. Dafür tippst du auf Club-Song." },
   { v: "start", tippVor: rgOn("bwClubSong()"), vor: () => rgBwHoeren("clubsong"), sel: ["#bwKaraoke", "#bwHoer"], mussSel: true, puls: ["#bwKaraoke .jetzt", "#bwHoer .bw-kopf"], t: "✨ Mitsingen",
-    x: "Das Lied heißt Seit einundneunzig, Köcheclub Werne – ein Disco-Fox. Twinkey tanzt, der Text läuft mit, und die Silbe, die gerade gesungen wird, leuchtet golden. Darunter steht schon die nächste Zeile." },
-  { v: "start", vor: () => { rgBwWahl(); rgBwEinladung(); }, nach: () => $("bwEinBlatt") && fensterZu($("bwEinBlatt")), sel: ["#bwEinBlatt .bw-ein .knoepfe", "#bwEinBlatt"], mussSel: true, puls: ["#bwEinBlatt .knopf"], t: "💪 Twinkey lädt dich ein",
-    x: "Beim Öffnen der App fragt Twinkey höchstens einmal am Tag: Heute Lust auf eine Bewegungseinheit mit mir? Ja führt direkt zur Bühne. Später fragt in etwa zwei Stunden wieder, Heute nicht erst morgen – und Nicht mehr fragen schaltet es ab." },
+    x: pjWort("Das Lied heißt Seit einundneunzig, Köcheclub Werne – ein Disco-Fox. Twinkey tanzt, der Text läuft mit, und die Silbe, die gerade gesungen wird, leuchtet golden. Darunter steht schon die nächste Zeile.") },
+  { v: "start", vor: () => { rgBwWahl(); rgBwEinladung(); }, nach: () => $("bwEinBlatt") && fensterZu($("bwEinBlatt")), sel: ["#bwEinBlatt .bw-ein .knoepfe", "#bwEinBlatt"], mussSel: true, puls: ["#bwEinBlatt .knopf"], t: pjWort("💪 Twinkey lädt dich ein"),
+    x: pjWort("Beim Öffnen der App fragt Twinkey höchstens einmal am Tag: Heute Lust auf eine Bewegungseinheit mit mir? Ja führt direkt zur Bühne. Später fragt in etwa zwei Stunden wieder, Heute nicht erst morgen – und Nicht mehr fragen schaltet es ab.") },
   { v: "einstellungen", vor: () => { $("bwEinBlatt") && fensterZu($("bwEinBlatt")); rgAuf("startseite"); rgBwRkZu("setBwEinladung"); }, sel: [rgSchalter("setBwEinladung")], mussSel: true, puls: ["#setBwEinladung"], t: "⚙️ Einladung wieder einschalten",
-    x: "Wieder einschalten kannst du die Einladung unter Mehr, im Bereich Startseite und Ansicht: Twinkey lädt zur Bewegung ein. Das gilt für dieses Gerät." },
+    x: pjWort("Wieder einschalten kannst du die Einladung unter Mehr, im Bereich Startseite und Ansicht: Twinkey lädt zur Bewegung ein. Das gilt für dieses Gerät.") },
   { v: "start", vor: () => rgBwWahl(), t: "✅ Fertig",
-    x: "Das war die Bühne: bereitlegen, mit Twinkey turnen, Musik und Stimme regeln, nur Musik hören oder den Club-Song mitsingen. Viel Spaß – und mach nur so viel, wie dir guttut!" },
+    x: pjWort("Das war die Bühne: bereitlegen, mit Twinkey turnen, Musik und Stimme regeln, nur Musik hören oder den Club-Song mitsingen. Viel Spaß – und mach nur so viel, wie dir guttut!") },
 ];
 
 // ---------- 2.348.0 KC-CLUB-VIDEO-BUERO (Wunsch Hansi „für alle Themen Videos – logisch aufgebaut, gut erklärt“) ----------
@@ -2691,7 +2691,7 @@ const RG_DIENST_ERG = [
     x: "Lieber auf Papier? Oben mit Bogen bekommst du deinen persönlichen, leeren Wunschbogen – mit deinem Namen und oben rechts einem QR-Code mit deiner Mitglieds-ID." },
   // NACH: "📝 Wünsche eintragen" (direkt nach der vorigen Ergänzung)
   { v: "start", tippVor: '#dwFenster [data-k="bogen"]', vor: () => rgDienstErgBogen(), nach: () => rgDienstErgZu(), sel: ["#wbBlatt .wb-knoepfe", "#wbBlatt .blatt-innen"], puls: ["#wbDrucken", '#wbBlatt [onclick^="wbMailen"]'], t: "✉️ Drucken oder mailen",
-    x: "Mit Drucken druckst du ihn aus. Kein Drucker da? Dann tippst du auf Per E-Mail an mich – der Bogen kommt als PDF in dein Postfach. Danach von Hand ausfüllen und die Zeiten mit Twinkey eintragen. Ich schicke hier nichts." },
+    x: pjWort("Mit Drucken druckst du ihn aus. Kein Drucker da? Dann tippst du auf Per E-Mail an mich – der Bogen kommt als PDF in dein Postfach. Danach von Hand ausfüllen und die Zeiten mit Twinkey eintragen. Ich schicke hier nichts.") },
 ];
 
 // ---------- (b) RG_MITGLIEDER: Wer ist online, Anwesenheitstafel, Geburtstagsgrüße ----------
@@ -3107,7 +3107,7 @@ function rgsProbe(uri) {
   if (String(uri || rgsWahlWert()).startsWith("piper:")) return rgpProbe(String(uri || rgsWahlWert()).slice(6));
   const alt = (() => { try { return localStorage.getItem(RGS.KEY); } catch { return null; } })();
   try { if (uri) localStorage.setItem(RGS.KEY, uri); } catch (e) { stillFehler(e); }
-  try { speechSynthesis.speak(rgAusgabe(`Hallo ${ICH?.vorname || ""}! So klinge ich in den Erklär-Videos der Köcheclub-App.`)); } catch (e) { stillFehler(e); }
+  try { speechSynthesis.speak(rgAusgabe(`Hallo ${ICH?.vorname || ""}! So klinge ich in den Erklär-Videos der ${pjWort("Köcheclub-App")}.`)); } catch (e) { stillFehler(e); }
   try { if (uri) { if (alt) localStorage.setItem(RGS.KEY, alt); else localStorage.removeItem(RGS.KEY); } } catch (e) { stillFehler(e); }
 }
 const rgsWahlWert = () => { try { return localStorage.getItem(RGS.KEY) || ""; } catch { return ""; } };
@@ -3196,7 +3196,7 @@ function rgpStopp() {
 }
 function rgpProbe(id) {
   rgpStopp();
-  if (RGP.bereit === id) { rgpCtx(); rgpSprich(`Hallo ${ICH?.vorname || ""}! So klinge ich in den Erklär-Videos der Köcheclub-App.`).catch(stillFehler); return; }
+  if (RGP.bereit === id) { rgpCtx(); rgpSprich(`Hallo ${ICH?.vorname || ""}! So klinge ich in den Erklär-Videos der ${pjWort("Köcheclub-App")}.`).catch(stillFehler); return; }
   try { RGP.probe = new Audio(`stimmen/proben/${id}.mp3`); RGP.probe.play().catch(() => melde("🔇 Die Hörprobe ließ sich nicht abspielen – ist der Ton an?")); } catch (e) { stillFehler(e); }
 }
 function rgpZeilen() {
@@ -3489,7 +3489,7 @@ const CHROME_MENUE = ["Neuer Tab", "Neuer Inkognito-Tab", "Verlauf", "Downloads"
 const ibDialog = (titel, ok) => simDialog(titel, simKn("ab", "Abbrechen") + simKn("ok", ok));
 const ibIpad = (ueber = "") => simTablet(`<div class="sim-leiste safari">${simKn("zur", "‹")}${simKn("vor", "›")}<span class="sim-adr mitte">${esc(simAdr().split("/")[0])}</span>${simKn("menue", "□↑")}${simKn("neu", "＋")}</div><div class="sim-seite">${simApp()}${ueber}</div>`);
 const IB_ANDROID_FERTIG = { t: "Fertig – über die Kochmütze öffnen", x: "Ab jetzt die App nur noch über die <b>Kochmütze</b> auf dem Startbildschirm öffnen. Steht sie auch in der App-Liste des Handys, ist alles richtig.", bild: () => simHome(), ziel: "icon" };
-const IB_IOS_CODE = (art) => ({ t: "Kochmütze öffnen und Code eingeben", x: "Die neue <b>Köcheclub-Kochmütze</b> auf dem Home-Bildschirm antippen. Die App fragt einmal nach einem <b>6-stelligen Code</b> – den zeigt dir die App vorher in Safari: ⚙️ → <b>📲 App-Installation</b> → <b>„🧭 Schritt für Schritt einrichten“</b>. Code eintippen – fertig.",
+const IB_IOS_CODE = (art) => ({ t: "Kochmütze öffnen und Code eingeben", x: pjWort("Die neue <b>Köcheclub-Kochmütze</b> auf dem Home-Bildschirm antippen. Die App fragt einmal nach einem <b>6-stelligen Code</b> – den zeigt dir die App vorher in Safari: ⚙️ → <b>📲 App-Installation</b> → <b>„🧭 Schritt für Schritt einrichten“</b>. Code eintippen – fertig."),
   bild: () => (art === "tablet" ? simTablet(simAnmeldung("tablet")) : simAnmeldung("handy")), ziel: "code" });
 const INST_BILDER = [
   { id: "chrome", sym: "🔵", n: "Chrome", wo: "Android", blatt: "installieren-chrome", video: "inst_chrome", schritte: () => [
@@ -3511,7 +3511,7 @@ const INST_BILDER = [
   { id: "firefox", sym: "🦊", n: "Firefox", wo: "Android", blatt: "installieren-firefox", video: "inst_firefox", schritte: () => [
     { t: "Menü öffnen", x: "Auf <b>⋮</b> (drei Punkte) tippen – je nach Einstellung oben rechts oder unten rechts.", bild: () => simBrowser("firefox"), ziel: "menue" },
     { t: "„Zum Startbildschirm hinzufügen“", x: "<b>„Zum Startbildschirm hinzufügen“</b> antippen (bei manchen Versionen: <b>„Installieren“</b>).", bild: () => simBrowser("firefox", { ueber: simMenue(FIREFOX_MENUE, "📲 Zum Startbildschirm hinzufügen") }), ziel: "ziel" },
-    { t: "„Hinzufügen“ bestätigen", x: "Der Name <b>Köcheclub</b> ist schon eingetragen. Auf <b>„Hinzufügen“</b> tippen. Fragt das Handy noch einmal: <b>„Hinzufügen“</b> oder <b>„Automatisch hinzufügen“</b>.", bild: () => simBrowser("firefox", { ueber: ibDialog("Zum Startbildschirm hinzufügen", "Hinzufügen") }), ziel: "ok" },
+    { t: "„Hinzufügen“ bestätigen", x: pjWort("Der Name <b>Köcheclub</b> ist schon eingetragen. Auf <b>„Hinzufügen“</b> tippen. Fragt das Handy noch einmal: <b>„Hinzufügen“</b> oder <b>„Automatisch hinzufügen“</b>."), bild: () => simBrowser("firefox", { ueber: ibDialog("Zum Startbildschirm hinzufügen", "Hinzufügen") }), ziel: "ok" },
     IB_ANDROID_FERTIG] },
   { id: "safari", sym: "🧭", n: "iPhone", wo: "Safari", blatt: "installieren-iphone", video: "inst_safari", schritte: () => [
     { t: "Menü öffnen", x: "Den Link in <b>Safari</b> öffnen. Unten rechts auf <b>⋯</b> (drei Punkte) tippen. Steht unten gleich <b>□↑ Teilen</b>, das antippen und den nächsten Schritt überspringen.", bild: () => simBrowser("safari"), ziel: "menue" },

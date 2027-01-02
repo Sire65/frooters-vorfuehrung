@@ -127,6 +127,14 @@
     },
     "ersetzen": [
       [
+        "Twinkeys",
+        "Frooties"
+      ],
+      [
+        "Twinkey",
+        "Frootie"
+      ],
+      [
         "Köcheclubs Werne",
         "frooters Teams"
       ],

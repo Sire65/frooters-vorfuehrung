@@ -163,7 +163,7 @@ const TW_FAQ = [
   { id: "leihen", sym: "📦", t: "Wie leihe ich etwas vom Club aus?", x: "Unter <b>🤝 Helfen &amp; Leihen</b> → <b>📦 Ausleihen</b> reservierst du Club-Sachen wie den Pavillon für deinen Tag.", los: () => zeige("helfen") },
   { id: "boerse", sym: "🛍️", t: "Wie biete ich privat etwas an oder suche etwas?", x: "Unter <b>🤝 Helfen &amp; Leihen</b> → <b>🛍️ Börse</b> mit <b>„＋ Neu“</b>: Biete oder Suche wählen, gern mit Foto. Ein Angebot bleibt 30 Tage stehen.", los: () => hlStart("boerse") },
   { id: "vorschlag", sym: "🗳️", t: "Wie mache ich einen Vorschlag für den Club?", x: "Bei <b>🗳️ Vorschläge</b> auf <b>„＋ Neu“</b> tippen und deine Idee beschreiben – die anderen können abstimmen.", los: () => zeige("vorschlaege") },
-  { id: "dienstwunsch", sym: "📝", t: "Wie trage ich meine Dienstwünsche ein?", x: "Tippe auf <b>🗓️ Mein Dienst</b> → <b>„📝 Wünsche eintragen“</b> (in der einfachen und der erweiterten Ansicht gleich). Twinkey führt dich Tag für Tag durch: wann du kannst, wann lieber nicht. Gespeichert wird es für die Dienstplanung.", los: () => dwOeffnen() },
+  { id: "dienstwunsch", sym: "📝", t: "Wie trage ich meine Dienstwünsche ein?", x: pjWort("Tippe auf <b>🗓️ Mein Dienst</b> → <b>„📝 Wünsche eintragen“</b> (in der einfachen und der erweiterten Ansicht gleich). Twinkey führt dich Tag für Tag durch: wann du kannst, wann lieber nicht. Gespeichert wird es für die Dienstplanung."), los: () => dwOeffnen() },
   { id: "dienstplan", sym: "🗓️", t: "Wo sehe ich den Dienstplan?", x: "Unter <b>🗓️ Dienstpläne</b> – Woche für Woche. Mit <b>‹ Woche</b> / <b>Woche ›</b> blätterst du, <b>„Heute“</b> springt zurück.", los: () => zeige("dienste") },
   { id: "protokoll", sym: "📄", t: "Wo finde ich die Protokolle?", x: "Unter <b>📄 Protokolle</b>. Neue sind markiert, bis du sie geöffnet hast. Ältere stehen auch im <b>🗄️ Archiv</b> nach Jahren.", los: () => zeige("protokolle") },
   { id: "archiv", sym: "🗄️", t: "Wo finde ich alte Sachen und meinen Ordner?", x: "Im <b>🗄️ Archiv</b>: je Thema ein Ordner, dazu Termine, Protokolle und Fotos nach Jahren, <b>Chronik &amp; Presse</b> zum Blättern – und dein <b>eigener Ordner</b>, den nur du siehst.", los: () => zeige("archiv") },
@@ -181,7 +181,7 @@ const TW_FAQ = [
   { id: "update", sym: "🔄", t: "Wie bekomme ich die neueste Version?", x: "Die App holt Neuerungen von selbst. Steht oben ein Hinweis auf eine neue Version, einfach antippen. Hängt etwas, die App einmal ganz schließen und neu öffnen." },
   { id: "ruhe", sym: "🌙", t: "Wie stelle ich ein, dass mich nachts nichts stört?", x: "Unter <b>⚙️ Einstellungen</b> bei <b>„Nicht stören“</b> die Ruhezeit einschalten (z. B. 22–7 Uhr). In der Zeit kommt kein Push – was du verpasst, bekommst du danach gesammelt. Auch die Uhr zur vollen Stunde (Kuckuck, Big Ben …) bleibt dann still.", los: () => zeige("einstellungen") },
   { id: "feedback", sym: "💭", t: "Wie melde ich einen Fehler oder einen Wunsch?", x: "Unter <b>💭 Feedback</b> aufschreiben, was stört oder fehlt – es geht direkt an Hansi.", los: () => zeige("feedback") },
-  { id: "mitglied-fragen", sym: "👥", t: "Kann ich auch andere Mitglieder etwas fragen?", x: "Ja – bei <b>🧑‍🍳 Frag Twinkey</b> auf <b>„👥 Lieber ein Mitglied fragen“</b> tippen. Frage schreiben (oder 🎤 sprechen), <b>alle</b> oder einzelne Mitglieder anhaken und wählen, wie die Frage ankommt: 📱 Club-App, 🔔 Push oder ✉️ E-Mail. Die Antworten siehst du bei Twinkey unter <b>„👥 Deine Fragen an Mitglieder“</b>. Wirst du selbst gefragt, antwortest du dort unter <b>„❓ Fragen an dich“</b> – oder tippst „🤷 Ich weiß es nicht“, „🔎 Ich recherchiere“ oder „🚫 Bitte nicht mehr fragen“.", los: () => mfFormular() },
+  { id: "mitglied-fragen", sym: "👥", t: "Kann ich auch andere Mitglieder etwas fragen?", x: pjWort("Ja – bei <b>🧑‍🍳 Frag Twinkey</b> auf <b>„👥 Lieber ein Mitglied fragen“</b> tippen. Frage schreiben (oder 🎤 sprechen), <b>alle</b> oder einzelne Mitglieder anhaken und wählen, wie die Frage ankommt: 📱 Club-App, 🔔 Push oder ✉️ E-Mail. Die Antworten siehst du bei Twinkey unter <b>„👥 Deine Fragen an Mitglieder“</b>. Wirst du selbst gefragt, antwortest du dort unter <b>„❓ Fragen an dich“</b> – oder tippst „🤷 Ich weiß es nicht“, „🔎 Ich recherchiere“ oder „🚫 Bitte nicht mehr fragen“."), los: () => mfFormular() },
   // 2.252.0 KC-CLUB-TWINKEY-BILD (Fund Hansi: Wilfried fragte „Kochbild“ – Twinkey kannte es nicht): eigenes Bild / Koch-Figur
   { id: "mein-bild", sym: "🧑‍🍳", t: "Wie bekomme ich ein Kochbild (Koch-Figur) statt meiner Buchstaben?", nur: () => frei("avatar"),
     x: "Im Register <b>Meins</b> auf <b>„🧑‍🍳 Mein Bild“</b> tippen. Unter <b>„🙂 Einfache Figuren“</b> (oder, sobald freigeschaltet, <b>„👑 Hochwertige Figuren“</b>) eine Koch-Figur antippen – oben siehst du sie groß – und <b>„✅ Übernehmen“</b>. Dein Bild erscheint bei den Mitgliedern, im Chat und bei „Wer ist online“. Mit <b>„Kein Bild“</b> hast du wieder deine Buchstaben.", los: () => avWahl() },
@@ -195,20 +195,20 @@ const TW_FAQ = [
   { id: "figur-bauen", sym: "🧩", t: "Wie stelle ich meine Koch-Figur selbst zusammen oder ändere sie?", nur: () => frei("avatar") && frei("avatar_baukasten"),
     x: "In <b>„🧑‍🍳 Mein Bild“</b> auf <b>„🧩 Selbst zusammenstellen“</b> tippen – oder erst eine Figur antippen und dann <b>„✏️ Bearbeiten“</b>. Oben bringen dich die Kacheln direkt zur richtigen Stelle. Teil für Teil wählen: Koch oder Köchin, Haare, Kopfbedeckung (auch Nikolausmütze, Cowboyhut, Krone …), Bart, Gesicht, Brille, Schmuck, Kochjacke, Schürze, Hintergrund – und, sobald freigeschaltet, den Stil: klassisch oder hochwertig. Oben siehst du alles sofort. Zum Schluss <b>„💾 Speichern“</b>.", los: () => avBauen() },
   // 18.10.2026 KC-CLUB-HILFE-AKTUELL: Fragen zu den neuen Funktionen
-  { id: "sonderstunden-melden", sym: "★", t: "Wie melde ich Sonderstunden von einem Einsatz?", x: "Unter <b>📝 Dienstwunsch</b> hilft dir Twinkey: <b>„Sonderstunden melden“</b> wählen, dann Einsatz, Tag, Zeit von zuhause bis zuhause, Tätigkeit und wer noch dabei war. Den Stand siehst du in <b>🗓️ Mein Dienst</b> → „★ Sonderstunden“.", los: () => mdStart() },
+  { id: "sonderstunden-melden", sym: "★", t: "Wie melde ich Sonderstunden von einem Einsatz?", x: pjWort("Unter <b>📝 Dienstwunsch</b> hilft dir Twinkey: <b>„Sonderstunden melden“</b> wählen, dann Einsatz, Tag, Zeit von zuhause bis zuhause, Tätigkeit und wer noch dabei war. Den Stand siehst du in <b>🗓️ Mein Dienst</b> → „★ Sonderstunden“."), los: () => mdStart() },
   { id: "wer-gelesen", sym: "✔️", t: "Wer hat meine Nachricht schon gelesen?", x: "Tipp im Chat auf die <b>Haken</b> an deiner Nachricht: Du siehst „Gelesen von“ (blaue ✓✓) und „Zugestellt an“ (graue ✓✓) mit Uhrzeit sowie „Noch nicht zugestellt“.", los: () => zeige("nachrichten") },
   { id: "kuckuck-still", sym: "🔊", t: "Warum höre ich den Kuckuck nicht?", x: "Das Handy gibt den Ton erst frei, wenn du in der App einmal getippt hast. Tipp zur vollen Stunde auf <b>„🔊 Antippen – der Kuckuck ruft …“</b>, dann ruft er hörbar. Während deiner Ruhezeit bei „Nicht stören“ (⚙️ Einstellungen) bleibt er absichtlich still – ohne Ruhezeit ruft er auch nachts. Ein- und ausschalten: ⚙️ → ✨ Effekte → „🕰️ Uhr zur vollen Stunde“.", los: () => einstiegHin("effekte", "setKuckuck") },
   // 2.300.0 KC-CLUB-RUECKSEITE-HILFE: Fragen zur Rückseite (Eselsohr)
   { id: "eselsohr", sym: "📄", t: "Was ist das Eselsohr am Kopf?", nur: () => esAn(), x: "Die umgeknickte Ecke unten rechts am grünen Kopf. <b>Doppelt tippen</b> – der Kopf dreht sich um: 🖼️ Diashow, 🖍️ Tafel, 📋 Flipchart, 🕰️ Uhr, 🎭 Bühne und 🪞 Spiegel. Nochmal doppelt tippen dreht zurück.", los: () => esOeffnen(null) },
   { id: "skizze", sym: "📋", t: "Wo kann ich etwas skizzieren oder aufmalen?", x: "Auf der Rückseite des Kopfes: <b>🖍️ Tafel</b> oder <b>📋 Flipchart</b> (umblättern, kariert oder liniert). Mit <b>„📤 Sichern“</b> ins Archiv oder als Nachricht.", los: () => esOeffnen("flip") },
-  { id: "buehne", sym: "🎭", t: "Wie mache ich mit Twinkey Bewegung zu Musik?", x: "Kopf umdrehen (doppelt aufs Eselsohr) → <b>🎭 Bühne</b>: im Sitzen, im Stehen oder mit Küchenhelfern wählen, Dauer einstellen, <b>„▶️ Vorhang auf!“</b>. Twinkey turnt vor und feuert dich an.", los: () => esOeffnen("buehne") },
-  { id: "buehne-laut", sym: "🎚️", t: "Die Musik oder Twinkeys Stimme ist zu laut oder zu leise", x: "Auf der Bühne: <b>rechts</b> der Regler für die Musik, <b>links</b> für die Stimme – hochziehen = lauter, runter = leiser. Unten aufs Symbol tippen = stumm, nochmal = wieder an.", los: () => esOeffnen("buehne") },
+  { id: "buehne", sym: "🎭", t: pjWort("Wie mache ich mit Twinkey Bewegung zu Musik?"), x: pjWort("Kopf umdrehen (doppelt aufs Eselsohr) → <b>🎭 Bühne</b>: im Sitzen, im Stehen oder mit Küchenhelfern wählen, Dauer einstellen, <b>„▶️ Vorhang auf!“</b>. Twinkey turnt vor und feuert dich an."), los: () => esOeffnen("buehne") },
+  { id: "buehne-laut", sym: "🎚️", t: pjWort("Die Musik oder Twinkeys Stimme ist zu laut oder zu leise"), x: "Auf der Bühne: <b>rechts</b> der Regler für die Musik, <b>links</b> für die Stimme – hochziehen = lauter, runter = leiser. Unten aufs Symbol tippen = stumm, nochmal = wieder an.", los: () => esOeffnen("buehne") },
   { id: "grosse-uhr", sym: "🕰️", t: "Gibt es eine große Uhr?", x: "Ja – auf der Rückseite des Kopfes unter <b>🕰️ Uhr</b>: digital grün, Fallblatt mit Datum, Bahnhofsuhr oder groß &amp; klar.", los: () => esOeffnen("uhr") },
   { id: "diashow", sym: "🖼️", t: "Kann ich die Fotos als Diashow ansehen?", x: "Ja – am einfachsten im <b>📷 Fotoalbum</b> oben auf <b>„▶️ Diashow“</b>: 🎵 Musik an oder aus, Album antippen, los geht's. Oder Kopf umdrehen (doppelt aufs Eselsohr) → <b>🖼️ Diashow</b>. Aufs Foto tippen blendet alles andere aus; mit <b>🔇/🎵</b> läuft unser Club-Song dazu.", los: () => esOeffnen("dia") },
   { id: "spiegel", sym: "🪞", t: "Gibt es einen Spiegel mit Kamera?", x: "Ja – Kopf umdrehen (doppelt aufs Eselsohr) → <b>🪞 Spiegel</b> → <b>„📷 Kamera an“</b>. Mit „🐹 Pausbäckchen“ wird’s lustig. Nichts wird gespeichert oder verschickt.", los: () => esOeffnen("spiegel") }, // 2.314.0
   { id: "kachel_vorschlag_aus", sym: "💡", t: "Wie schalte ich die Vorschläge zur Startseite ab?", x: "Im Vorschlags-Fenster <b>„🔕 Keine Vorschläge mehr“</b> tippen – oder unter ⚙️ → „🧩 Startseite &amp; Ansicht“ den Schalter <b>„💡 Vorschläge zur Startseite“</b> ausschalten. Dort löscht <b>„🧹 Gemerktes löschen“</b> auch alles, was die App sich gemerkt hat.", los: () => suEinstellung("setKachelVorschlag") },
-  { id: "einladung", sym: "🎭", t: "Wie schalte ich die Frage nach der Bewegungseinheit ab?", x: "Im Fenster <b>„🔕 Nicht mehr fragen“</b> tippen – oder unter ⚙️ → „🧩 Startseite &amp; Ansicht“ den Schalter <b>„🎭 Twinkey lädt zur Bewegung ein“</b> ausschalten.", los: () => suEinstellung("setBwEinladung") },
-  { id: "ueber-twinkey", sym: "🧑‍🍳", t: "Wer ist Twinkey?", x: pjWort("Ich bin Twinkey, der Helfer der Köcheclub-App – früher waren auch viele von uns Küchenchefs. Frag mich in deinen Worten. Weiß ich etwas nicht, recherchiere ich und du bekommst die Antwort später.") },
+  { id: "einladung", sym: "🎭", t: "Wie schalte ich die Frage nach der Bewegungseinheit ab?", x: pjWort("Im Fenster <b>„🔕 Nicht mehr fragen“</b> tippen – oder unter ⚙️ → „🧩 Startseite &amp; Ansicht“ den Schalter <b>„🎭 Twinkey lädt zur Bewegung ein“</b> ausschalten."), los: () => suEinstellung("setBwEinladung") },
+  { id: "ueber-twinkey", sym: "🧑‍🍳", t: pjWort("Wer ist Twinkey?"), x: pjWort("Ich bin Twinkey, der Helfer der Köcheclub-App – früher waren auch viele von uns Küchenchefs. Frag mich in deinen Worten. Weiß ich etwas nicht, recherchiere ich und du bekommst die Antwort später.") },
   // 3.33.0 KC-CLUB-HILFE-3330 (Wunsch Hansi 26.11.2026): Fragen zu den Neuheiten 2.955.0–3.32.0
   { id: "karte-schicken", sym: "💌", t: "Wie schicke ich jemandem eine Karte – Gute Besserung, Geburtstag oder Danke?", x: "Beim Mitglied auf <b>„💌 Karte schicken“</b> tippen: Anlass, Motiv und Spruch wählen (oder eigener Text), dann <b>„💬 In …s Chat legen“</b> und ➤ – oder <b>🖨️ Drucken</b>.", los: () => hzZuEintrag("h:karten_baukasten") },
   { id: "karte-unterschreiben", sym: "👥", t: "Wie unterschreibe ich die gemeinsame Karte vom Club?", x: "Auf die Frage beim Öffnen <b>„Ja, zur Karte“</b> tippen (oder die goldene Zeile im Info-Laufband), dann <b>„👆 Hier tippen – mit Name und Gesicht unterschreiben“</b>.", los: () => hzZuEintrag("h:karte_gemeinsam") },
@@ -256,8 +256,8 @@ const TW_FAQ = [
   { id: "morgen-check", sym: "🧰", t: "Was ist der Morgen-Check am Stand?", x: "Wer am Markttag den ersten Dienst hat, bekommt eine Push und hakt im <b>🧰 Stand-Check</b> kurz ab: Router, Mini-PC, Tablets, Scanner, Fernseher, Wechselgeld.", los: () => hzZuEintrag("h:morgen_check") },
   { id: "adventskalender", sym: "🎄", t: "Gibt es einen Adventskalender?", nur: () => akSichtbar(), x: "Ja – vom 1. bis 24. Dezember öffnest du jeden Tag ein Türchen. Was drin ist, wird nicht verraten. Frühere Türchen kannst du nachholen.", los: () => hzZuEintrag("h:adventskalender") }, // Wunsch Hansi 29.11.: keine Inhalte verraten
   { id: "advent-gruss", sym: "🕯️", t: "Warum wünscht mir die App einen schönen Advent?", x: "An den Adventssonntagen – und einmal in der Woche danach – grüßt dich der Club beim Öffnen. Oben rechts brennen die Kerzen im Adventsgesteck (abschaltbar unter ⚙️ → ✨ Effekte).", los: () => hzZuEintrag("h:advents_gruss") },
-  { id: "sonderstunden-ohne-einsatz", sym: "➕", t: "Ich habe ohne angelegten Einsatz gearbeitet (z. B. Hütte gestrichen) – wie melde ich die Stunden?", x: "Unter <b>📝 Dienstwunsch</b> → Twinkey → <b>„Sonderstunden melden“</b> ganz unten <b>„➕ Ohne Einsatz: …“</b> wählen – Hütte / Stand, Zu Hause, Einkauf / Transport oder Sonstiges. Dann wie gewohnt Tag (nicht in der Zukunft), Zeit von–bis, Tätigkeit und wer dabei war; was genau ihr gemacht habt, gehört in die Bemerkung. Der Planer bestätigt die Stunden, erst dann zählen sie im Stundenkonto. Mit Fahrt oder Auslagen geht es auch gleich in der <b>💶 Erstattung</b>: „⏱️ Zeit fürs Stundenkonto mitmelden?“ → „Wofür?“ → <b>„➕ Ohne Einsatz: …“</b>.", los: () => mdStart() },
-  { id: "danke-einsatz", sym: "💚", t: "Die App bedankt sich für meinen Einsatz und fragt nach Stunden – was mache ich?", x: "<b>„⏱️ Ja, Stunden und km eintragen“</b> bringt dich direkt zu Twinkey bei „Sonderstunden melden“, danach geht es weiter zu Fahrtkosten. „⏰ Später“ fragt beim nächsten Öffnen wieder.", los: () => hzZuEintrag("h:start_danke") },
+  { id: "sonderstunden-ohne-einsatz", sym: "➕", t: "Ich habe ohne angelegten Einsatz gearbeitet (z. B. Hütte gestrichen) – wie melde ich die Stunden?", x: pjWort("Unter <b>📝 Dienstwunsch</b> → Twinkey → <b>„Sonderstunden melden“</b> ganz unten <b>„➕ Ohne Einsatz: …“</b> wählen – Hütte / Stand, Zu Hause, Einkauf / Transport oder Sonstiges. Dann wie gewohnt Tag (nicht in der Zukunft), Zeit von–bis, Tätigkeit und wer dabei war; was genau ihr gemacht habt, gehört in die Bemerkung. Der Planer bestätigt die Stunden, erst dann zählen sie im Stundenkonto. Mit Fahrt oder Auslagen geht es auch gleich in der <b>💶 Erstattung</b>: „⏱️ Zeit fürs Stundenkonto mitmelden?“ → „Wofür?“ → <b>„➕ Ohne Einsatz: …“</b>."), los: () => mdStart() },
+  { id: "danke-einsatz", sym: "💚", t: "Die App bedankt sich für meinen Einsatz und fragt nach Stunden – was mache ich?", x: pjWort("<b>„⏱️ Ja, Stunden und km eintragen“</b> bringt dich direkt zu Twinkey bei „Sonderstunden melden“, danach geht es weiter zu Fahrtkosten. „⏰ Später“ fragt beim nächsten Öffnen wieder."), los: () => hzZuEintrag("h:start_danke") },
   { id: "terminfindung-aendern", sym: "✏️", t: "Wie ändere ich eine Terminfindung?", nur: () => !!(ICH?.vorstand || ICH?.admin), x: "Bei der offenen Terminfindung auf <b>„✏️ Ändern“</b>: Titel, Ort, Frist und die Vorschläge verschieben, streichen (✕) oder dazunehmen (＋). Kreuze an verschobenen Vorschlägen bleiben.", los: () => hzZuEintrag("h:tu_aendern") },
   { id: "druckordner", sym: "🗂️", t: "Wie drucke ich alles für den Weihnachtsmarkt auf einmal?", nur: () => !!(ICH?.vorstand || ICH?.admin), x: "Büro → <b>🖨️ Drucker → 🗂️ Druckordner</b>: Preislisten, Allergene, Etiketten und Kassen-Codes anhaken, Anzahl wählen, alles auf einmal drucken.", los: () => hzZuEintrag("h:druckordner") },
   { id: "abrechnung", sym: "🧾", nur: () => frei("abrechnung"), t: "Wo trage ich Stunden, km und Auslagen ein?", x: "Alles an einer Stelle: <b>Meins → 🧾 Stunden, km &amp; Auslagen</b>. Fünf Schritte untereinander – Fahrt einmal wählen, Budendienst bestätigen, Sondereinsätze schnell eintragen, Auslagen mit Bon sammeln, am Ende <b>eine</b> Abrechnung einreichen.", los: () => awStart() },
@@ -366,7 +366,7 @@ function twFinden(fr) {
 let TW_TAKT = null;
 const TW_MF_KNOPF = `<p class="hinweis" style="margin:8px 0 4px">Vielleicht weiß es jemand aus dem Club?</p><button type="button" class="knopf klein" onclick="mfFormular(($('twFrage')?.value || '').trim())">👥 Ein Mitglied fragen</button>`;
 async function twFrageStart(vorgabe = "") {
-  const f = blattAuf("twBlatt", `<h3 style="margin:0">🧑‍🍳 Frag Twinkey</h3>
+  const f = blattAuf("twBlatt", `<h3 style="margin:0">🧑‍🍳 Frag ${pjWort("Twinkey")}</h3>
     <p class="hinweis" style="margin:0">Stell deine Frage in eigenen Worten – tippen oder 🎤 sprechen. Zum Beispiel: <i>„Wie ändere ich die Farben?“</i> oder <i>„Wie stelle ich eine Terminanfrage?“</i></p>
     <div class="tw-zeile"><input id="twFrage" data-diktat="einmal" class="hz-suche" type="search" enterkeyhint="send" autocomplete="off" placeholder="Deine Frage …" value="${esc(vorgabe)}" oninput="clearTimeout(TW_TAKT);TW_TAKT=setTimeout(twAntworten,450)" onkeydown="if(event.key==='Enter'){event.preventDefault();twAntworten(null,true)}"><button type="button" class="knopf haupt tw-fragen" onclick="twAntworten(null,true)">➤ Fragen</button></div>
     <button type="button" class="tw-nicht" onclick="mfFormular(($('twFrage')?.value || '').trim())">👥 Lieber ein Mitglied fragen</button>
@@ -426,7 +426,7 @@ function twMeineZeigen() { // „📬 Deine Fragen“ – offen oder mit Antwort
   const m = TW.meine || []; if (!m.length) { z.innerHTML = ""; return; }
   z.innerHTML = `<details class="tw-meine"${m.some((x) => x.status === "beantwortet" && !x.gelesen) ? " open" : ""}><summary>📬 Deine Fragen (${m.length})</summary>
     ${m.map((x) => `<div class="tw-frage-zeile"><b>${x.status === "beantwortet" ? (x.gelesen ? "✅" : "🆕") : "⏳"} ${esc(x.frage)}</b>
-      ${x.status === "beantwortet" ? `<p style="margin:2px 0 0">${twTextHtml(x.antwort)}</p>` : `<small class="hinweis">Twinkey recherchiert noch …</small>`}</div>`).join("")}</details>`;
+      ${x.status === "beantwortet" ? `<p style="margin:2px 0 0">${twTextHtml(x.antwort)}</p>` : `<small class="hinweis">${pjWort("Twinkey")} recherchiert noch …</small>`}</div>`).join("")}</details>`;
   if (m.some((x) => x.status === "beantwortet" && !x.gelesen)) api("twinkey_gelesen").catch(stillFehler);
 }
 
@@ -505,7 +505,7 @@ async function mfAntwort(id, art) {
     const r = await eingabe(`Deine Antwort an ${x.von.vorname}:\n„${x.frage}“`, "", { mehrzeilig: true }); if (r === null) return;
     antwort = r.trim(); if (!antwort) return melde("✍️ Bitte eine Antwort schreiben.");
   }
-  if (art === "nicht_fragen" && !(await frage("Keine Fragen mehr bekommen?\nDu bekommst dann keine Fragen von Mitgliedern mehr. Unter „Frag Twinkey“ kannst du das jederzeit wieder einschalten.", { ja: "🚫 Nicht mehr fragen", gefahr: false }))) return;
+  if (art === "nicht_fragen" && !(await frage(pjWort("Keine Fragen mehr bekommen?\nDu bekommst dann keine Fragen von Mitgliedern mehr. Unter „Frag Twinkey“ kannst du das jederzeit wieder einschalten."), { ja: "🚫 Nicht mehr fragen", gefahr: false }))) return;
   try {
     await api("mf_antwort", { id, art, antwort });
     melde({ antwort: `💡 Antwort an ${x.von.vorname} geschickt`, recherchiere: `🔎 ${x.von.vorname} weiß Bescheid, dass du recherchierst`, weiss_nicht: `🤷 ${x.von.vorname} weiß Bescheid`, nicht_fragen: "🚫 Du wirst nicht mehr gefragt" }[art]);
@@ -519,21 +519,21 @@ async function mfErledigt(id) { try { await api("mf_erledigt", { id }); await tw
 function twAdminKnopf() {
   const z = $("twAdmin"); if (!z) return;
   const n = (TW.offen || []).length;
-  z.innerHTML = ICH?.admin && TW.offen ? `<button type="button" class="knopf tw-admin-knopf" onclick="twOffenStart()">📥 Fragen an Twinkey beantworten${n ? ` (${n})` : " (keine offen)"}</button>` : "";
+  z.innerHTML = ICH?.admin && TW.offen ? `<button type="button" class="knopf tw-admin-knopf" onclick="twOffenStart()">📥 Fragen an ${pjWort("Twinkey")} beantworten${n ? ` (${n})` : " (keine offen)"}</button>` : "";
 }
 const TW_WEGE = [["app", "📱 In der Club-App"], ["push", "🔔 Push"], ["email", "✉️ E-Mail"]];
 async function twOffenStart() {
   if (!ICH?.admin) return;
   $("twBlatt")?.remove(); await twLaden();
   const o = TW.offen || [];
-  blattAuf("twOffenBlatt", `<h3 style="margin:0">📥 Fragen an Twinkey</h3>
-    <p class="hinweis" style="margin:0">Diese Fragen konnte Twinkey nicht beantworten. Antwort schreiben (oder 🎤 sprechen), Weg wählen, senden. Verschickt wird erst mit <b>📤 Antwort senden</b>.</p>
+  blattAuf("twOffenBlatt", `<h3 style="margin:0">📥 Fragen an ${pjWort("Twinkey")}</h3>
+    <p class="hinweis" style="margin:0">Diese Fragen konnte ${pjWort("Twinkey")} nicht beantworten. Antwort schreiben (oder 🎤 sprechen), Weg wählen, senden. Verschickt wird erst mit <b>📤 Antwort senden</b>.</p>
     ${o.length ? o.map((x) => `<div class="karte tw-offen" data-id="${esc(x.id)}">
       <div><b>${esc(x.name)}</b> <small class="hinweis">${esc(zeitKurz(x.erstellt_am))}</small></div>
-      <label class="hinweis">Frage <small>(für Twinkeys Wissen gern allgemein formulieren)</small><input class="tw-f" maxlength="300" value="${esc(x.frage)}"></label>
+      <label class="hinweis">Frage <small>(für ${pjWort("Twinkeys")} Wissen gern allgemein formulieren)</small><input class="tw-f" maxlength="300" value="${esc(x.frage)}"></label>
       <label class="hinweis">Antwort<textarea class="tw-a" data-diktat rows="4" maxlength="2000" placeholder="Deine Antwort …"></textarea></label>
       <div class="hl-chips">${TW_WEGE.map(([k, t]) => `<button type="button" class="chip${k !== "email" ? " an" : ""}" data-weg="${k}" aria-pressed="${k !== "email"}">${k !== "email" ? "☑️" : "⬜"} ${t}</button>`).join("")}</div>
-      <button type="button" class="chip tw-wissen" aria-pressed="false">⬜ 🧠 Twinkey merkt sich das (für alle)</button><small class="hinweis" style="display:block;margin:2px 0 6px">Nur anhaken, wenn die Antwort für alle passt – nicht bei persönlichen Antworten wie „Hallo Wilfried …“.</small><!-- 2.257.0 KC-CLUB-TWINKEY-MERKEN-AUS (Wunsch Hansi): Standard aus -->
+      <button type="button" class="chip tw-wissen" aria-pressed="false">⬜ 🧠 ${pjWort("Twinkey")} merkt sich das (für alle)</button><small class="hinweis" style="display:block;margin:2px 0 6px">Nur anhaken, wenn die Antwort für alle passt – nicht bei persönlichen Antworten wie „Hallo Wilfried …“.</small><!-- 2.257.0 KC-CLUB-TWINKEY-MERKEN-AUS (Wunsch Hansi): Standard aus -->
       <div class="knoepfe"><button type="button" class="knopf haupt" data-tw="senden">📤 Antwort senden</button><button type="button" class="knopf" data-tw="weg">🗑️ Verwerfen</button></div></div>`).join("")
       : `<p>🎉 Keine offenen Fragen.</p>`}
     <div id="twBeantwortet"></div><div id="twGelernt"></div>
@@ -563,20 +563,20 @@ function twBeantwortetZeigen() {
 function twGelerntZeigen() {
   const z = $("twGelernt"); if (!z || !ICH?.admin) return;
   const w = TW.wissen || [];
-  z.innerHTML = `<details class="karte tw-gelernt"${w.length && w.length <= 5 ? " open" : ""}><summary><b>🧠 Was Twinkey gelernt hat (${w.length})</b></summary>
-    <p class="hinweis" style="margin:4px 0 8px">Diese Antworten zeigt Twinkey allen – vor seinen eigenen. Doppelt, veraltet oder an eine Person gerichtet? Dann <b>🗑️ Vergessen</b>. Die fragende Person behält ihre Antwort.</p>
+  z.innerHTML = `<details class="karte tw-gelernt"${w.length && w.length <= 5 ? " open" : ""}><summary><b>🧠 Was ${pjWort("Twinkey")} gelernt hat (${w.length})</b></summary>
+    <p class="hinweis" style="margin:4px 0 8px">Diese Antworten zeigt ${pjWort("Twinkey")} allen – vor seinen eigenen. Doppelt, veraltet oder an eine Person gerichtet? Dann <b>🗑️ Vergessen</b>. Die fragende Person behält ihre Antwort.</p>
     ${w.length ? w.map((x) => `<div class="tw-gelernt-eintrag"><b>${esc(x.frage)}</b><div class="hinweis">${twTextHtml(String(x.antwort || "").slice(0, 220))}${String(x.antwort || "").length > 220 ? " …" : ""}</div>
-      <button type="button" class="knopf klein" onclick="twVergessen('${esc(x.id)}', this)">🗑️ Vergessen</button></div>`).join("") : '<p class="hinweis" style="margin:0">Twinkey hat noch nichts gelernt.</p>'}</details>`;
+      <button type="button" class="knopf klein" onclick="twVergessen('${esc(x.id)}', this)">🗑️ Vergessen</button></div>`).join("") : pjWort('<p class="hinweis" style="margin:0">Twinkey hat noch nichts gelernt.</p>')}</details>`;
 }
 async function twVergessen(id, knopf) {
   const x = (TW.wissen || []).find((w) => w.id === id); if (!x) return;
-  if (!(await frage(`Twinkey soll das vergessen?
+  if (!(await frage(`${pjWort("Twinkey")} soll das vergessen?
 
 „${x.frage}“
 
-Twinkey zeigt diese Antwort dann niemandem mehr. Die fragende Person behält ihre Antwort.`, { ja: "🗑️ Vergessen" }))) return;
+${pjWort("Twinkey")} zeigt diese Antwort dann niemandem mehr. Die fragende Person behält ihre Antwort.`, { ja: "🗑️ Vergessen" }))) return;
   knopf.disabled = true;
-  try { await api("twinkey_vergessen", { id }); TW.wissen = TW.wissen.filter((w) => w.id !== id); TW_INDEX = null; lsSetzen(TW_DATEN_KEY, JSON.stringify(TW.wissen)); twGelerntZeigen(); melde("🧠 Twinkey hat das vergessen."); }
+  try { await api("twinkey_vergessen", { id }); TW.wissen = TW.wissen.filter((w) => w.id !== id); TW_INDEX = null; lsSetzen(TW_DATEN_KEY, JSON.stringify(TW.wissen)); twGelerntZeigen(); melde(pjWort("🧠 Twinkey hat das vergessen.")); }
   catch (e) { knopf.disabled = false; meldeFehler(e); } // Regel 11: nicht still als erledigt melden
 }
 async function twOffenAktion(k, was, knopf) {
@@ -675,7 +675,7 @@ function suAppListe() {
     ["🧹", "Film: Deine App – so, wie du sie willst (aufräumen)", "film app zu voll aufräumen kacheln ausblenden verschieben einfach erweitert kachelgröße kopf einrollen startmeldungen", () => filmZeigen("ansichtfilm")],
     ["🕰️", "Stunden-Uhr schließen oder ausschalten (rotes ✕)", "stundenuhr uhr schließen ausschalten rotes x big ben gong", () => hzZuEintrag("h:stundenuhren")],
     // 2.671.0 KC-CLUB-HILFE-NACHTRAG-5: Neuheiten 2.534.0–2.668.0 (nur Mitglieder-Funktionen) – auch per 🎤 Sprachsuche
-    ["🧑‍🍳", "Twinkey hilft von selbst (Hilfe-Angebot an/aus)", "hilfe von selbst twinkey meldet sich hilfestellung angebot nervt abschalten video hilfe lesen nicht mehr anbieten", () => einstiegHin("ansagen", "setHs")], // 2.710.0
+    ["🧑‍🍳", pjWort("Twinkey hilft von selbst (Hilfe-Angebot an/aus)"), "hilfe von selbst twinkey meldet sich hilfestellung angebot nervt abschalten video hilfe lesen nicht mehr anbieten", () => einstiegHin("ansagen", "setHs")], // 2.710.0
     ["🕰️", "Fallblatt-Uhr in der Termin-Kachel (Countdown wie am Bahnhof)", "fallblatt falluhr fallblattuhr blätteruhr klappuhr klappkarten bahnhof bahnhofsuhr countdown termin terminkachel kachel info feld rechts tage zähler darstellung normal", () => einstiegHin("startseite", "cdWahl")], // 2.701.0 (Hansi: Suche fand sie nicht)
     ["⏰", "Wecker, Stoppuhr, Timer (große Uhr)", "wecker wecken stoppuhr timer eieruhr kurzzeitwecker countdown alarm klingeln uhr runden", () => esOeffnen("uhr")],
     ["🔊", "Wecker/Timer ohne Ton („Antippen für Ton“)", "wecker timer stumm kein ton leise hört nichts antippen für ton klingelt nicht", () => hzZuEintrag("h:wecker_ton")],
@@ -744,7 +744,7 @@ function suAppListe() {
     ["🖍️", "Tafel zum Skizzieren", "tafel kreide skizze zeichnen malen schwamm", () => esOeffnen("tafel")],
     ["📋", "Flipchart (umblättern, kariert, liniert)", "flipchart flip skizze zeichnen malen marker umblättern kariert liniert blanko papier", () => esOeffnen("flip")],
     ["🕰️", "Große Uhr", "uhr uhrzeit große uhr bahnhofsuhr fallblatt digital datum", () => esOeffnen("uhr")],
-    ["🎭", "Bühne: Bewegung mit Twinkey", "bühne buehne bewegung turnen gymnastik sport übungen musik twinkey küche sitzen stehen", () => esOeffnen("buehne")],
+    ["🎭", pjWort("Bühne: Bewegung mit Twinkey"), "bühne buehne bewegung turnen gymnastik sport übungen musik twinkey küche sitzen stehen", () => esOeffnen("buehne")],
     ["🎤", "Club-Song „Seit einundneunzig“ (Karaoke)", "club song lied hymne singen karaoke seit einundneunzig 1991 köcheclub werne schlager", () => { esOeffnen("buehne"); setTimeout(() => { if (ES.offen) bwClubSong(); }, 900); }], // 2.316.0
     ["🧩", "Rätsel: Wie gut kennst du Werne? (Bilderrätsel, Bestenliste)", "rätsel raetsel spiel quiz bilderrätsel pixel buzzer werne rathaus küche gewürze bestenliste wochen-rätsel", () => esOeffnen("raetsel")], // 2.339.0
     ["🪞", "Spiegel (Kamera, Pausbäckchen)", "spiegel kamera selfie pausbäckchen pausbacken dick gesicht", () => esOeffnen("spiegel")], // 2.314.0
