@@ -46,7 +46,7 @@ function psFormular() {
     <label class="hinweis" style="display:block;margin:6px 0">Filiale<select data-psf="filiale" style="width:100%">${opt(PS.d.filialen.map((f) => [f.id, f.name]), PS.d.filialen.length > 1 ? "– bitte wählen –" : "")}</select></label>
     <label class="hinweis" style="display:block;margin:6px 0">Art<select data-psf="art" style="width:100%">${opt(PS.d.arten)}</select></label>
     <label class="hinweis" style="display:block;margin:6px 0">Rolle<select data-psf="rolle" style="width:100%">${opt(PS.d.rollen, "keine besondere Rolle")}</select></label>
-    ${feld("personalnummer", "Personalnummer (falls vorhanden)", "text", 'maxlength="30"')}${feld("eintritt", "Eintritt", "date")}
+    ${feld("personalnummer", "Personalnummer (falls vorhanden)", "text", 'maxlength="30"')}${feld("eintritt", "Eintritt", "date")}${feld("ifsg", "Belehrung Gesundheitsamt (§ 43 IfSG) am", "date")}
     ${feld("email", "E-Mail", "email", 'maxlength="120"')}${feld("telefon", "Handy", "tel", 'maxlength="40"')}
     ${feld("wochenstunden", "Stunden pro Woche", "number", 'min="0" max="60" step="0.5"')}${feld("urlaub", "Urlaubstage im Jahr", "number", 'min="0" max="40" step="1"')}
     <div id="psFormFehler"></div><div class="knoepfe"><button type="button" class="knopf haupt" data-ps="anlegen">💾 Speichern</button></div>`;

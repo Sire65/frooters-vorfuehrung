@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.27.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.28.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -152,12 +152,12 @@ const TEILE_LISTE = {
   stechuhr: { einstieg: ["fbStechuhrStart"], sri: "sha384-f78j/7niEVczFsferwR8W2Qx9tpuAb2OjXFu6XqHVUbCCIJduJzobv6HukdrhhSV" }, // KC-KERN-7 (5.13.0): „⏱️ Stechuhr“ – stempeln, Stundenkonto, Woche prüfen, Monatsliste (nur beim Öffnen)
   abwesenheit: { einstieg: ["fbAbwesenheitStart"], sri: "sha384-KJ9D77erduhKUWMtXEtO5lcO5rs2C0is7xaPcK2tKms0rOFcacC1IzrQRt6ij6o3" }, // KC-KERN-7 (5.13.0): „🏖️ Abwesenheit“ – Urlaub, krank, Urlaubskonto, Anträge (nur beim Öffnen)
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-/oFrabDGWY2e7nKk7Un6gg/wDnRFdoxPAnXVwu6UKGxZDW2vf3DaN4qvMRHR9gqq" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
-  personal: { einstieg: ["fbPersonalStart"], sri: "sha384-ETiqcAfLNvktD14Cav6/Ne8YRN8uUZI5fBSgyXGIrCHsBCH0HAIP8f8ucSxq+ddv" }, // KC-KERN-13 (5.25.0): „👥 Personal“ – anlegen, Excel/CSV einlesen, Zugang senden
+  personal: { einstieg: ["fbPersonalStart"], sri: "sha384-DmNgZycjVA88MdTAofe5Yp/jtreVyFiJgZrRg1keN1W9PyCRvGrLzPceU9XdLLF2" }, // KC-KERN-13 (5.25.0): „👥 Personal“ – anlegen, Excel/CSV einlesen, Zugang senden
   fbueberblick: { einstieg: ["fbUeberblickStart"], sri: "sha384-hwbqoL2XqOLWx3tsnjlCwJ4/BX6DkE74kChBryfG1VZyQ4HpGraEwtuTApd1nKWN" }, // KC-KERN-11 (5.24.0): „🚦 Filialen im Blick“ – Ampel je Filiale, Filiale wählen
-  schulung: { einstieg: ["fbSchulungStart", "schulPflichtPruefen"], sri: "sha384-dGQY2uz8Q72MTWyu3/5mzybQSRwjWvausl9NH5YwlkAP2uvsUJw9y0e/dYeyAkNZ" }, // KC-KERN-15 (5.27.0): „🎬 Hygiene-Schulung“ – Pflicht-Film (nicht vorspulbar) + Fragen, neu und jährlich, 5× später
+  schulung: { einstieg: ["fbSchulungStart", "schulPflichtPruefen"], sri: "sha384-PTs7aoNb4cyolQ3UDYkHBbCddSTOFb6VKABdKP4GMy6XcxRmGToB4/CY/aSSkOnC" }, // KC-KERN-15 (5.27.0): „🎬 Hygiene-Schulung“ – Pflicht-Film (nicht vorspulbar) + Fragen, neu und jährlich, 5× später
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-2peahXVUW/5H8l8ujOCVUEFCaWEB+0c5YDpBhNow5NYOMDtVIdaq6RcyRWkfa8/m" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-R2cjxpLoPULE34ufAKuLi0isXQHKOUej+tWH7LE3lut8m7nF5BuMpg7AbrJ7CAYg" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};
@@ -11143,7 +11143,7 @@ const ZUGANG_AKTIONEN = {
     "ort_lage", // KC-CLUB-ORT: Aushilfen nur Markt-Stand, keine Clubtreffen
     "fb_start", "fb_ueberblick", "fb_dienst_woche", "fb_dienst_wunsch", "fb_dienst_meine", "fb_dienst_vorschlag", "fb_dienst_setzen", "fb_dienst_loeschen", "fb_dienst_kandidaten", "fb_dienst_freigeben", "fb_tausch_liste", "fb_tausch_anbieten", "fb_tausch_uebernehmen", "fb_tausch_entscheiden", "fb_tausch_zurueck",
     "fb_stempel_stand", "fb_stempel_setzen", "fb_stempel_woche", "fb_stempel_bestaetigen", "fb_stempel_aendern", "fb_stunden_konto", "fb_stunden_monatsliste", "fb_abw_liste", "fb_abw_beantragen", "fb_abw_entscheiden", "fb_abw_zurueck", "fb_hyg_tag", "fb_hyg_abhaken", "fb_hyg_umverteilen", "fb_hyg_bericht", "fb_hyg_regel_schalten", "fb_hyg_regeln",
-    "fb_hyg_schul_stand", "fb_hyg_schul_spaeter", "fb_hyg_schul_start", "fb_hyg_schul_gesehen", "fb_hyg_schul_quiz", "fb_hyg_schul_antworten", "fb_hyg_schul_liste", "fb_hyg_schul_katalog", // KC-KERN-15
+    "fb_hyg_schul_stand", "fb_hyg_schul_spaeter", "fb_hyg_schul_start", "fb_hyg_schul_gesehen", "fb_hyg_schul_quiz", "fb_hyg_schul_antworten", "fb_hyg_schul_liste", "fb_hyg_schul_katalog", "fb_hyg_schul_unterschrift", "fb_hyg_schul_papier", "fb_hyg_schul_bescheinigung", // KC-KERN-15 · KC-KERN-16
     "fb_rz_liste", "fb_rz_rezept", "fb_rz_quiz", "fb_rz_entwurf", "fb_rz_freigaben", "fb_rz_freigeben", // KC-KERN-7 (5.12.0–5.14.0): Paket Filialbetrieb – Rechte je Filiale prüft fb-aktionen.js
     "org_meine", "sondereinsatz_zusage", "stunden_melden", "mein_ausweis", "dienst_stand", "dienst_buchen", "dienst_korrigieren", "dienst_tausch_liste", "dienst_tausch_anbieten", "dienst_tausch_aktion", "dp_einzelplan", "ist_offen", "ist_antworten", "ist_feedback"], // 2.590.0 KC-CLUB-DIENST-STEMPEL; 2.606.0 KC-CLUB-DIENST-TAUSCH
 };
@@ -37974,6 +37974,8 @@ const DRUCKARTEN = {
   bestaetigung: { bauen: async () => { try { await qrLaden(); } catch (e) { stillFehler(e); } return druckBestaetigung(); } }, // 2.286.0: QR-Baustein vorher laden
   verbindung: { bauen: () => druckVerbindung() }, // KC-CLUB-VERBINDUNG-MELDEN (2.23.76)
   chat: { bauen: () => druckChat() }, // 2.23.80: ganzer Chat
+  schulnachweis: { bauen: () => (typeof schNachweisDruck === "function" ? schNachweisDruck() : null) }, // KC-KERN-16 (5.28.0): Nachweis Belehrung § 43 IfSG + Hygiene-Schulung je Filiale
+  schulpapier: { bauen: () => (typeof schPapierDruck === "function" ? schPapierDruck() : null) }, // KC-KERN-16: Unterschriftenliste zum Ausdrucken
   meinedaten: { bauen: () => druckMeineDaten() }, // KC-CLUB-MEINE-DATEN (2.23.82)
   advent_preise: { bauen: () => AK_GEMELDET.druck && { titel: `Adventskalender ${AK_GEMELDET.druck.jahr} – wer bekommt was`, unter: "Austeilen beim Weihnachtsessen im Januar", html: AK_GEMELDET.druck.html } }, // 2.947.0 KC-CLUB-ADVENT-PREISE
   rezept: { bauen: (o, id) => druckRezept(id) },
@@ -43139,7 +43141,7 @@ const SPUR_WAS = { schlaf_ein: "💤 App eingeschlafen (Schlafmodus)", glueckske
 const FENSTER_NAMEN = {
   orgBlatt: "📍 Meine Filiale", orgVerwBlatt: "🏢 Organisation", // KC-KERN-5 (5.9.0)
   fbDienstBlatt: "📅 Dienstplan", fbKandBlatt: "📅 Wer kann?", vorfBlatt: "🎬 Vorführung", // KC-KERN-7 (5.12.0)
-  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbSchulBlatt: "🎬 Hygiene-Schulung", /* KC-KERN-15 */ fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
+  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbSchulBlatt: "🎬 Hygiene-Schulung", /* KC-KERN-15 */ schPapierBlatt: "📝 Belehrung eintragen", /* KC-KERN-16 */ fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
   fbRzBlatt: "📖 Rezepte", fbRzRezept: "📖 Rezept", fbRzForm: "📝 Rezept-Entwurf", fbRzFreigaben: "🔏 Freigaben", fbRzQuiz: "🎯 Rezept-Quiz", // KC-KERN-7 (5.14.0)
   dirAuswertung: "📊 Direkte Leitung – Auswertung", // 4.216.0 KC-CLUB-DIREKT-MESSUNG
   geraetBlatt: "📲 Weiteres Gerät freischalten", geraetCodeBlatt: "🔢 Code für ein weiteres Gerät", // KC-CLUB-ZUGANG-GERAET (3.77.0)

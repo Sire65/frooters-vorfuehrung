@@ -2117,6 +2117,7 @@ const M_fb_aktionen = (() => {
 // „Später“ höchstens <spaeter_max>-mal (je Tag zählt einmal). Angesehen zählt erst, wenn die App mindestens 95 % der Laufzeit abgespielt meldet
 // UND seit dem Start auf dem Server mindestens so viel Zeit vergangen ist (vorspulen geht nicht). Danach Fragen – alle richtig = bestanden.
   const SCHUL_ANTEIL = 0.95;
+  const SCHUL_RANG = ["ueberfaellig", "faellig", "fragen", "unterschrift", "ok"];
   const sekundenZwischen = (a, b) => (Date.parse(b + "Z") - Date.parse(a + "Z")) / 1000;
   const plusMonate = (d, n) => { const j = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)) - 1 + n, t = Number(d.slice(8, 10));
   const z = new Date(Date.UTC(j, m, 1)), letzter = new Date(Date.UTC(z.getUTCFullYear(), z.getUTCMonth() + 1, 0)).getUTCDate();
@@ -2131,6 +2132,7 @@ const M_fb_aktionen = (() => {
     const anzahl = Math.max(1, Math.min(10, Number(s.fragen_anzahl) || 3));
     if (fragen.length < anzahl) throw new FbFehler(`${id}: zu wenige Fragen.`);
     return { id, titel: txt(s.titel, 80) || id, film: txt(s.film, 200), bild: txt(s.bild, 200), dauer, fassung: Math.max(1, Number(s.fassung) || 1),
+      belehrung: s.belehrung === "ifsg43" ? "ifsg43" : null, bestaetigung: txt(s.bestaetigung, 500), themen: (Array.isArray(s.themen) ? s.themen : []).slice(0, 30).map((x) => txt(x, 80)).filter(Boolean), // KC-KERN-16
       wiederholung_monate: Math.max(1, Math.min(60, Number(s.wiederholung_monate) || 12)), spaeter_max: Math.max(0, Math.min(20, Number(s.spaeter_max ?? 5))), fragen_anzahl: anzahl, fragen };
   });
 }
@@ -2138,9 +2140,11 @@ const M_fb_aktionen = (() => {
   const schulId = (s, pid) => `schul|${s}|${pid}`;
   function schulLage(s, d, heute) {
   const bestanden = d.bestanden || null, naechste = bestanden ? plusMonate(bestanden, s.wiederholung_monate) : null;
-  const faellig = !bestanden || naechste <= heute, spaeter = faellig ? (d.spaeter || []).length : 0;
-  return { id: s.id, titel: s.titel, film: s.film, bild: s.bild, dauer: s.dauer, faellig, grund: faellig ? (bestanden ? "jaehrlich" : "neu") : null, bestanden, naechste,
-    spaeterRest: Math.max(0, s.spaeter_max - spaeter), spaeterHeute: faellig && (d.spaeter || []).includes(heute), gesehen: faellig && !!d.gesehen, fragen: s.fragen_anzahl };
+  const veraltet = !!bestanden && (d.fassung || 1) < s.fassung; // KC-KERN-15 (5.28.0, Hansi „Sofort für alle“): neue Fassung von Film/Fragen → gleich wieder fällig
+  const faellig = !bestanden || naechste <= heute || veraltet, spaeter = faellig ? (d.spaeter || []).length : 0;
+  return { id: s.id, titel: s.titel, film: s.film, bild: s.bild, dauer: s.dauer, faellig, grund: faellig ? (!bestanden ? "neu" : veraltet ? "neue_fassung" : "jaehrlich") : null, bestanden, naechste,
+    spaeterRest: Math.max(0, s.spaeter_max - spaeter), spaeterHeute: faellig && (d.spaeter || []).includes(heute), gesehen: faellig && !!d.gesehen, fragen: s.fragen_anzahl,
+    unterschreiben: faellig && !!d.quizOk, belehrung: s.belehrung, bestaetigung: s.bestaetigung }; // KC-KERN-16: Fragen bestanden, Unterschrift fehlt noch
 }
   async function schulIch(ctx, sid) {
   const o = await orgLage(ctx), pid = ctx.ich.person_id, kat = await schulKatalog(ctx), s = kat.find((x) => x.id === (sid || "hygiene")) || kat[0];
@@ -2195,24 +2199,89 @@ const M_fb_aktionen = (() => {
   const a = Array.isArray(p.antworten) ? p.antworten.map(Number) : [];
   const ergebnis = d.gefragt.map((i, k) => ({ frage: s.fragen[i].f, richtig: a[k] === s.fragen[i].r, loesung: s.fragen[i].a[s.fragen[i].r] }));
   const bestanden = ergebnis.every((e) => e.richtig);
+  if (bestanden && s.bestaetigung) { // KC-KERN-16: erst mit Unterschrift abgeschlossen (Dokumentation § 43 Abs. 4 IfSG)
+    await schulSchreiben(ctx, s, pid, { ...d, gefragt: null, quizOk: ctx.heute, versuche: (d.versuche || 0) + 1 });
+    return { ok: true, bestanden, ergebnis, unterschreiben: true, bestaetigung: s.bestaetigung };
+  }
   const neu = bestanden ? { schulung: s.id, bestanden: ctx.heute, fassung: s.fassung, versuche: (d.versuche || 0) + 1, verlauf: [...(d.verlauf || []).slice(-9), { am: ctx.heute, versuche: (d.versuche || 0) + 1 }] }
     : { ...d, gefragt: null, versuche: (d.versuche || 0) + 1 };
   await schulSchreiben(ctx, s, pid, neu);
   if (bestanden) await ctx.protokoll("fb_schulung_bestanden", { schulung: s.id, fassung: s.fassung });
   return { ok: true, bestanden, ergebnis, naechste: bestanden ? plusMonate(ctx.heute, s.wiederholung_monate) : null };
 }
+
+// ---------- KC-KERN-16 (5.28.0, Hansi „§ 43 Infektionsschutzgesetz … muss belehrt und unterschrieben werden … Belehrung und Schulung kombinieren“ ·
+// „liste wer wann welche Belehrung und welche Schulung gemacht hat für die Shopleitung … am Bildschirm und als Ausdruck … teilen per Mail, WhatsApp“):
+// Die jährliche Hygiene-Schulung ist zugleich die Belehrung des Arbeitgebers nach § 43 Abs. 4 IfSG (gesetzlich alle 2 Jahre). Abgeschlossen erst mit
+// Unterschrift (Finger auf dem Handy) – oder die Leitung trägt „auf Papier unterschrieben“ ein. Die Erstbelehrung durch das Gesundheitsamt
+// (§ 43 Abs. 1) kann die App nicht ersetzen: festgehalten wird nur ihr Datum (Personal „ifsg“); Bescheinigung höchstens 3 Monate vor Arbeitsbeginn.
+  const SCHUL_BILD_MAX = 120000; // Unterschrift als PNG (Daten-URL), klein
+  function schulAbschluss(s, d, am, unterschrift) {
+  const versuche = d.versuche || 0;
+  return { schulung: s.id, bestanden: am, fassung: s.fassung, versuche, unterschrift,
+    verlauf: [...(d.verlauf || []).slice(-19), { am, fassung: s.fassung, belehrung: s.belehrung, art: unterschrift.papier ? "papier" : "app", versuche }] };
+}
+  async function schulUnterschrift(ctx, p) {
+  const { s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  if (!d.quizOk) throw new FbFehler("Zuerst Film und Fragen abschließen.", 409);
+  const bild = String(p.bild || "");
+  if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(bild) || bild.length < 400 || bild.length > SCHUL_BILD_MAX) throw new FbFehler("Bitte mit dem Finger unterschreiben.");
+  const neu = schulAbschluss(s, d, ctx.heute, { bild, am: ctx.jetzt, text: s.bestaetigung, art: "app" });
+  await schulSchreiben(ctx, s, pid, neu);
+  await ctx.protokoll("fb_schulung_bestanden", { schulung: s.id, fassung: s.fassung, belehrung: s.belehrung, unterschrift: "app" });
+  return { ok: true, naechste: plusMonate(ctx.heute, s.wiederholung_monate) };
+}
+  const schulTeam = (o, sid, tag) => [...new Set((o.zuordnungen || []).map((z) => z.person_id))].filter((pid) => orgMeineStandorte(o.baum, o.zuordnungen, pid, tag).some((x) => x.einheit_id === sid && x.wie !== "ueber"));
+// Leitung/Hygienebeauftragte: Belehrung auf Papier durchgeführt und unterschrieben (für Leute ohne App oder ohne Handy)
+  async function schulPapier(ctx, p) {
+  const sid = txt(p.standort, 41), { o, hygiene } = await zugang(ctx, sid);
+  if (!hygiene) throw new FbFehler("Das trägt die Leitung oder die Hygienebeauftragte der Filiale ein.", 403);
+  const pid = txt(p.person, 64), datum = tagPruefen(p.datum || ctx.heute);
+  if (!schulTeam(o, sid, ctx.heute).includes(pid)) throw new FbFehler("Diese Person gehört nicht zur Filiale.", 404);
+  if (datum > ctx.heute || datum < L.plusTage(ctx.heute, -60)) throw new FbFehler("Das Datum muss in den letzten 60 Tagen liegen.");
+  if (p.bestaetigt !== true) throw new FbFehler("Bitte bestätigen, dass die Person belehrt wurde und auf Papier unterschrieben hat.");
+  const kat = await schulKatalog(ctx), s = kat.find((x) => x.id === (txt(p.schulung, 30) || "hygiene")) || kat[0];
+  if (!s) throw new FbFehler("Noch keine Schulung eingerichtet.", 404);
+  const d = ((await ctx.sp.lesen("schulung", { ids: [schulId(s.id, pid)] }))[0] || {}).daten || {};
+  await schulSchreiben(ctx, s, pid, schulAbschluss(s, d, datum, { papier: true, am: ctx.jetzt, von: ctx.ich.person_id, text: s.bestaetigung, art: "papier" }));
+  await ctx.protokoll("fb_schulung_bestanden", { schulung: s.id, fassung: s.fassung, belehrung: s.belehrung, unterschrift: "papier", person: pid });
+  return { ok: true };
+}
+// Leitung/Hygiene: Datum der Bescheinigung vom Gesundheitsamt nachtragen (dasselbe Feld wie im Personal)
+  async function schulBescheinigung(ctx, p) {
+  const sid = txt(p.standort, 41), { o, hygiene } = await zugang(ctx, sid);
+  if (!hygiene) throw new FbFehler("Das trägt die Leitung oder die Hygienebeauftragte der Filiale ein.", 403);
+  const pid = txt(p.person, 64), datum = tagPruefen(p.datum, "Datum der Bescheinigung");
+  if (!schulTeam(o, sid, ctx.heute).includes(pid)) throw new FbFehler("Diese Person gehört nicht zur Filiale.", 404);
+  if (datum > ctx.heute) throw new FbFehler("Das Datum liegt in der Zukunft.");
+  const alt = (await ctx.sp.lesen("personal", { person: pid }))[0];
+  await ctx.sp.schreiben([{ id: "personal|" + pid, art: "personal", standort_id: null, person_id: pid, datum: null, daten: { ...((alt || {}).daten || {}), ifsg: datum } }]);
+  await ctx.protokoll("fb_ifsg_bescheinigung", { person: pid, datum });
+  return { ok: true };
+}
+// Bescheinigung Gesundheitsamt: fehlt · zu alt (mehr als 3 Monate vor Arbeitsbeginn) · ok
+  function ifsgLage(ifsg, eintritt) {
+  if (!ifsg) return "fehlt";
+  if (eintritt && plusMonate(ifsg, 3) < eintritt) return "zu_alt";
+  return "ok";
+}
 // Leitung und Hygienebeauftragte: wer im Team hat die Schulung (Name und Stand – keine weiteren Personaldaten)
   async function schulListe(ctx, p) {
-  const sid = txt(p.standort, 41), { o, rolle, hygiene } = await zugang(ctx, sid);
+  const sid = txt(p.standort, 41), { o, e, rolle, hygiene } = await zugang(ctx, sid);
   if (!hygiene && rolle !== "qualitaet") throw new FbFehler("Den Schulungsstand sehen die Leitung, die Hygienebeauftragte und die Qualität.", 403);
   const kat = await schulKatalog(ctx), s = kat.find((x) => x.id === (txt(p.schulung, 30) || "hygiene")) || kat[0];
   if (!s) return { ok: true, leer: true, personen: [] };
-  const ids = [...new Set((o.zuordnungen || []).map((z) => z.person_id))].filter((pid) => orgMeineStandorte(o.baum, o.zuordnungen, pid, ctx.heute).some((x) => x.einheit_id === sid && x.wie !== "ueber"));
+  const ids = schulTeam(o, sid, ctx.heute), leitung = hygiene; // Unterschriften und Bescheinigung nur Leitung/Hygiene – Qualität sieht Name und Stand
   const stand = new Map((await ctx.sp.lesen("schulung", {})).filter((z) => z.daten?.schulung === s.id).map((z) => [z.person_id, z.daten || {}]));
-  const personen = ids.map((pid) => { const l = schulLage(s, stand.get(pid) || {}, ctx.heute);
-    return { name: (o.namen || {})[pid] || pid, status: !l.faellig ? "ok" : l.spaeterRest <= 0 ? "ueberfaellig" : l.gesehen ? "fragen" : "faellig", grund: l.grund, bestanden: l.bestanden, naechste: l.naechste, spaeter: s.spaeter_max - l.spaeterRest }; })
-    .sort((a, b) => ["ueberfaellig", "faellig", "fragen", "ok"].indexOf(a.status) - ["ueberfaellig", "faellig", "fragen", "ok"].indexOf(b.status) || a.name.localeCompare(b.name, "de"));
-  return { ok: true, titel: s.titel, spaeterMax: s.spaeter_max, personen };
+  const pers = leitung ? new Map((await ctx.sp.lesen("personal", {})).map((z) => [z.person_id, z.daten || {}])) : new Map();
+  const personen = ids.map((pid) => { const d = stand.get(pid) || {}, l = schulLage(s, d, ctx.heute), pd = pers.get(pid) || {};
+    const r = { name: (o.namen || {})[pid] || pid, status: !l.faellig ? "ok" : l.unterschreiben ? "unterschrift" : l.spaeterRest <= 0 ? "ueberfaellig" : l.gesehen ? "fragen" : "faellig", grund: l.grund, bestanden: l.bestanden, naechste: l.naechste, spaeter: s.spaeter_max - l.spaeterRest };
+    if (leitung) Object.assign(r, { person: pid, ifsg: pd.ifsg || "", ifsgLage: ifsgLage(pd.ifsg, pd.eintritt), eintritt: pd.eintritt || "",
+      verlauf: (d.verlauf || []).slice().reverse(), unterschrift: d.unterschrift ? { art: d.unterschrift.art || (d.unterschrift.papier ? "papier" : "app"), am: d.unterschrift.am, bild: p.mitBild ? d.unterschrift.bild || null : undefined } : null });
+    return r; })
+    .sort((a, b) => SCHUL_RANG.indexOf(a.status) - SCHUL_RANG.indexOf(b.status) || a.name.localeCompare(b.name, "de"));
+  return { ok: true, titel: s.titel, spaeterMax: s.spaeter_max, leitung, belehrung: s.belehrung, bestaetigung: s.bestaetigung, themen: s.themen, fassung: s.fassung, filiale: e.name, personen };
 }
 // Inhalt aus dem Projekt-Profil übernehmen (nur Zentrale; geprüft und protokolliert)
   async function schulKatalogSetzen(ctx, p) {
@@ -2265,6 +2334,7 @@ const M_fb_aktionen = (() => {
   fb_hyg_tag: hygTag, fb_hyg_abhaken: hygAbhaken, fb_hyg_umverteilen: hygUmverteilen, fb_hyg_bericht: hygBericht, fb_hyg_regel_schalten: hygRegelSchalten, fb_hyg_regeln: hygRegeln,
   fb_hyg_schul_stand: schulStand, fb_hyg_schul_spaeter: schulSpaeter, fb_hyg_schul_start: schulStart, fb_hyg_schul_gesehen: schulGesehen, fb_hyg_schul_quiz: schulQuiz,
   fb_hyg_schul_antworten: schulAntworten, fb_hyg_schul_liste: schulListe, fb_hyg_schul_katalog: schulKatalogSetzen, // KC-KERN-15 (5.27.0)
+  fb_hyg_schul_unterschrift: schulUnterschrift, fb_hyg_schul_papier: schulPapier, fb_hyg_schul_bescheinigung: schulBescheinigung, // KC-KERN-16
   fb_rz_liste: rzListe, fb_rz_rezept: rzRezept, fb_rz_quiz: rzQuiz, fb_rz_entwurf: rzEntwurf, fb_rz_freigaben: rzFreigaben, fb_rz_freigeben: rzFreigeben,
 };
   async function fbAktion(a, p, ctx) {
@@ -2272,7 +2342,7 @@ const M_fb_aktionen = (() => {
   if (!f) throw new FbFehler("Unbekannte Aktion.", 400);
   return await f(ctx, p || {});
 }
-return { FbFehler, FB_ARTEN, FB_LEITUNG, FB_ROLLEN_NAME, ALLERGENE_14, berlinJetzt, zuObj, zuZeile, fbRolle, zustand, schulKatalogPruefen, FB_AKTIONEN, fbAktion };
+return { FbFehler, FB_ARTEN, FB_LEITUNG, FB_ROLLEN_NAME, ALLERGENE_14, berlinJetzt, zuObj, zuZeile, fbRolle, zustand, schulKatalogPruefen, ifsgLage, FB_AKTIONEN, fbAktion };
 })();
 
 // ===== supabase/functions/kc-club/personal.js =====
@@ -2303,6 +2373,8 @@ const M_personal = (() => {
   ["geburtstag", "Geburtstag", ["geburtstag", "geburtsdatum", "geboren"]],
   ["wochenstunden", "Stunden pro Woche", ["wochenstunden", "sollstunden", "stundenprowoche", "arbeitszeit", "stunden", "std"]],
   ["urlaub", "Urlaubstage im Jahr", ["urlaubstage", "urlaubsanspruch", "jahresurlaub", "urlaub"]],
+  // KC-KERN-16 (5.29.0): Datum der Erstbelehrung durch das Gesundheitsamt (§ 43 Abs. 1 IfSG) – nur das Datum, kein Foto der Bescheinigung
+  ["ifsg", "Belehrung Gesundheitsamt § 43 IfSG (Datum)", ["belehrungifsg", "ifsgbelehrung", "ifsg", "infektionsschutz", "belehrungsdatum", "belehrung", "gesundheitszeugnis", "gesundheitsbescheinigung", "rotekarte"]],
 ];
   const PERSONAL_KEYS = PERSONAL_FELDER.map((f) => f[0]);
   const norm = (x) => String(x ?? "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
@@ -2358,7 +2430,7 @@ const M_personal = (() => {
   const text = (w, n) => String(w ?? "").trim().replace(/\s+/g, " ").slice(0, n);
 
 // Lage: Organisation + vorhandene Personen (Server und Vorführung liefern dieselbe Form)
-//   { einheiten, zuordnungen, rollen, personen: [{ person_id, personalnummer, vorname, nachname, filiale, art, email, telefon, geburtstag, eintritt, austritt, wochenstunden, urlaub }] }
+//   { einheiten, zuordnungen, rollen, personen: [{ person_id, personalnummer, vorname, nachname, filiale, art, email, telefon, geburtstag, eintritt, austritt, wochenstunden, urlaub, ifsg }] }
   function standortFinden(baum, w) {
   const n = norm(w); if (!n) return null;
   const st = [...baum.einheiten.values()].filter((e) => e.art === "standort" && e.aktiv !== false);
@@ -2382,7 +2454,7 @@ const M_personal = (() => {
   if (!f) fehler.push(z.filiale ? `Filiale „${text(z.filiale, 40)}“ unbekannt` : "Filiale fehlt");
   const art = artFinden(z.art); p.art = art || ""; if (art === null) fehler.push(`Art „${text(z.art, 30)}“ unbekannt`);
   const rolle = rolleFinden(z.rolle); p.rolle = rolle || ""; if (rolle === null) fehler.push(`Rolle „${text(z.rolle, 30)}“ unbekannt`);
-  for (const k of ["eintritt", "austritt", "geburtstag"]) { const d = datumLesen(z[k]); p[k] = d || ""; if (d === null) fehler.push(`${k === "geburtstag" ? "Geburtstag" : k === "eintritt" ? "Eintritt" : "Austritt"} „${text(z[k], 20)}“ ist kein Datum`); }
+  for (const k of ["eintritt", "austritt", "geburtstag", "ifsg"]) { const d = datumLesen(z[k]); p[k] = d || ""; if (d === null) fehler.push(`${{ geburtstag: "Geburtstag", eintritt: "Eintritt", austritt: "Austritt", ifsg: "Belehrung Gesundheitsamt" }[k]} „${text(z[k], 20)}“ ist kein Datum`); }
   if (p.eintritt && p.austritt && p.austritt < p.eintritt) fehler.push("Austritt liegt vor dem Eintritt");
   p.email = text(z.email, 120).toLowerCase(); if (p.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(p.email)) fehler.push("E-Mail ungültig");
   p.telefon = text(z.telefon, 40).replace(/[^\d+ /()-]/g, ""); if (z.telefon && p.telefon.replace(/\D/g, "").length < 6) fehler.push("Handynummer zu kurz");
@@ -2390,7 +2462,7 @@ const M_personal = (() => {
   const url = zahl(z.urlaub); p.urlaub = url ?? ""; if (url === null || (url !== "" && (url < 0 || url > 40))) fehler.push("Urlaubstage ungültig (0–40)");
   return { person: p, fehler };
 }
-  const VERGLEICH = ["personalnummer", "vorname", "nachname", "filiale", "art", "email", "telefon", "geburtstag", "eintritt", "austritt", "wochenstunden", "urlaub"];
+  const VERGLEICH = ["personalnummer", "vorname", "nachname", "filiale", "art", "email", "telefon", "geburtstag", "eintritt", "austritt", "wochenstunden", "urlaub", "ifsg"];
 
 // Vorschau: je Zeile neu / geaendert / gleich / fehler. ich = { person_id, admin }
   function vorschau(lage, zeilen, ich, tag) {
@@ -2487,7 +2559,7 @@ const M_fb_vorfuehrung = (() => {
   const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt, schulKatalogPruefen } = M_fb_aktionen;
   const { personalAktion, PersFehler, stammOderKuenftig } = M_personal; // KC-KERN-13
 
-  const VORF_STAND = 3; // KC-KERN-15 (5.27.0): 3 = + Pflicht-Schulung aus dem Profil · 2 = KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
+  const VORF_STAND = 4; // KC-KERN-16 (5.28.0): 4 = + Bescheinigung Gesundheitsamt, erste Belehrungen · 3 = + Pflicht-Schulung aus dem Profil (5.27.0) · 2 = KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
   const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "hygiene_extern", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "shopleitung_v" }; // KC-KERN-11: Vertretung, Hygiene extern
 
 // Beispieldaten → Zeilen (kc_fb_daten) + Organisation (Zeilen wie kc_org_*)
@@ -2555,7 +2627,20 @@ const M_fb_vorfuehrung = (() => {
   for (const z of R.zutaten) { const { id, ...d } = z; zeilen.push({ id, art: "rz_zutat", standort_id: null, person_id: null, datum: null, daten: { ...d, geprueft: pf(d.geprueft), freigabe: pf(d.freigabe), entwurf: pf(d.entwurf) } }); }
   for (const r of R.rezepte) { const { id, ...d } = r; zeilen.push({ id, art: "rz_rezept", standort_id: null, person_id: null, datum: null, daten: { ...d, freigabe: pf(d.freigabe), fassungen: [] } }); }
   // KC-KERN-15 (5.27.0): Pflicht-Schulung – Inhalt aus dem Profil (auf dem Server übernimmt ihn die Zentrale mit fb_hyg_schul_katalog)
-  if (Array.isArray(profil.schulungen) && profil.schulungen.length) zeilen.push({ id: "schulungen", art: "einstellung", standort_id: null, person_id: null, datum: null, daten: { liste: schulKatalogPruefen(profil.schulungen) } });
+  if (Array.isArray(profil.schulungen) && profil.schulungen.length) {
+    const kat = schulKatalogPruefen(profil.schulungen);
+    zeilen.push({ id: "schulungen", art: "einstellung", standort_id: null, person_id: null, datum: null, daten: { liste: kat } });
+    // KC-KERN-16: Beispiel-Stand – Bescheinigung Gesundheitsamt bei fast allen (Kim fehlt noch), zwei Belehrungen auf Papier schon erledigt
+    let k = 0;
+    for (const z of zeilen) if (z.art === "personal" && z.person_id !== "VF-PRAKT") z.daten = { ...z.daten, ifsg: L.plusTage(heute, -(120 + 37 * k++)) };
+    const s0 = kat[0];
+    for (const [name, vor] of [["Sandra", 40], ["Tom", 300]]) {
+      const id = Object.keys(namen).find((x) => namen[x].startsWith(name)); if (!id) continue;
+      const am = L.plusTage(heute, -vor);
+      zeilen.push({ id: `schul|${s0.id}|${id}`, art: "schulung", standort_id: null, person_id: id, datum: am, daten: { schulung: s0.id, bestanden: am, fassung: s0.fassung, versuche: 1,
+        unterschrift: { papier: true, art: "papier", am: am + "T09:00:00", text: s0.bestaetigung }, verlauf: [{ am, fassung: s0.fassung, belehrung: s0.belehrung, art: "papier", versuche: 1 }] } });
+    }
+  }
   for (const k of Object.keys(s.veroeffentlicht)) { const [f, mo] = k.split("|"); if (fil(f)) zeilen.push({ id: `${fil(f)}|${mo}`, art: "woche", standort_id: fil(f), person_id: null, datum: mo, daten: { zustand: "freigegeben", am: mo + "T08:00:00", von: null } }); }
   return { zeilen, org: { einheiten, zuordnungen, rollen, personenarten, namen }, personen, erstellt: heute, stand: VORF_STAND };
 }
@@ -2622,14 +2707,14 @@ const M_fb_vorfuehrung = (() => {
     const personen = Object.keys(o.namen).map((id) => { const name = o.namen[id], i = name.indexOf(" "), d = pers.get(id) || {};
       return { person_id: id, vorname: d.vorname || (i > 0 ? name.slice(0, i) : name), nachname: d.nachname || (i > 0 ? name.slice(i + 1) : ""), filiale: stammOderKuenftig(o.zuordnungen, id, t) || "",
         art: (o.personenarten || {})[id] || "mitarbeiter", personalnummer: d.personalnummer || "", email: d.email || "", telefon: d.telefon || "", geburtstag: d.geburtstag || "",
-        eintritt: d.eintritt || "", austritt: d.austritt || "", wochenstunden: d.wochenstunden ?? "", urlaub: d.urlaubsanspruch ?? "",
+        eintritt: d.eintritt || "", austritt: d.austritt || "", wochenstunden: d.wochenstunden ?? "", urlaub: d.urlaubsanspruch ?? "", ifsg: d.ifsg || "", // KC-KERN-16
         rollen: o.rollen.filter((r) => r.person_id === id && gueltig(r, t)).map((r) => r.rolle) }; });
     return { einheiten: o.einheiten, zuordnungen: o.zuordnungen, rollen: o.rollen, personen };
   }
   async function persSchreiben(id, p, re) {
     const o = daten.org, alt = (await sp.lesen("personal", {})).find((z) => z.person_id === id)?.daten || {};
     const d = { ...alt, vorname: p.vorname, nachname: p.nachname };
-    for (const [k, q] of [["personalnummer", "personalnummer"], ["email", "email"], ["telefon", "telefon"], ["geburtstag", "geburtstag"], ["eintritt", "eintritt"], ["austritt", "austritt"], ["wochenstunden", "wochenstunden"], ["urlaubsanspruch", "urlaub"]]) if (p[q] !== "") d[k] = p[q];
+    for (const [k, q] of [["personalnummer", "personalnummer"], ["email", "email"], ["telefon", "telefon"], ["geburtstag", "geburtstag"], ["eintritt", "eintritt"], ["austritt", "austritt"], ["wochenstunden", "wochenstunden"], ["urlaubsanspruch", "urlaub"], ["ifsg", "ifsg"]]) if (p[q] !== "") d[k] = p[q];
     await sp.schreiben([{ id: "personal|" + id, art: "personal", standort_id: null, person_id: id, datum: null, daten: d }]);
     o.namen[id] = `${p.vorname} ${p.nachname}`;
     if (p.art) o.personenarten[id] = p.art;

@@ -489,13 +489,13 @@
   },
   "schulungen": [
     {
-      "_hinweis": "KC-KERN-15: Pflicht-Schulung. Film + Fragen; r = Nummer der richtigen Antwort (ab 0). Neue Fassung (fassung+1), wenn sich Film oder Fragen ändern.",
+      "_hinweis": "KC-KERN-15/16: Pflicht-Schulung = jährliche Hygiene-Schulung + Belehrung des Arbeitgebers nach § 43 Abs. 4 IfSG (gesetzlich alle 2 Jahre). Abschluss mit Unterschrift. r = Nummer der richtigen Antwort (ab 0). Neue Fassung (fassung+1), wenn sich Film oder Fragen ändern – dann für alle sofort fällig.",
       "id": "hygiene",
-      "titel": "Hygiene-Schulung",
-      "fassung": 1,
+      "titel": "Hygiene-Schulung & Belehrung § 43 IfSG",
+      "fassung": 2,
       "film": "projekte/frooters/filme/hygiene-schulung.mp4",
       "bild": "projekte/frooters/filme/hygiene-schulung.jpg",
-      "dauer": 178,
+      "dauer": 212,
       "wiederholung_monate": 12,
       "spaeter_max": 5,
       "fragen_anzahl": 3,
@@ -580,7 +580,43 @@
             "Nie, sie sind ja sauber"
           ],
           "r": 1
+        },
+        {
+          "f": "Dein Arzt hat den Verdacht auf Salmonellen, du fühlst dich aber gut. Was gilt?",
+          "a": [
+            "Arbeiten ist erlaubt, solange es mir gut geht",
+            "Nicht mit Lebensmitteln arbeiten und sofort die Shopleitung informieren",
+            "Nur an der Kasse mit Handschuhen arbeiten"
+          ],
+          "r": 1
+        },
+        {
+          "f": "Du hast eine entzündete, eiternde Wunde an der Hand. Was tust du?",
+          "a": [
+            "Pflaster drauf und weiterarbeiten",
+            "Nicht mit Lebensmitteln arbeiten und der Shopleitung Bescheid sagen",
+            "Handschuh drüber, dann geht es"
+          ],
+          "r": 1
         }
+      ],
+      "belehrung": "ifsg43",
+      "bestaetigung": "Ich wurde heute nach § 43 Abs. 4 Infektionsschutzgesetz über die Tätigkeitsverbote (§ 42 IfSG) und meine Pflicht, Erkrankungen sofort zu melden, belehrt. Ich habe die Hygiene-Schulung von frooters abgeschlossen und alles verstanden.",
+      "themen": [
+        "Personalhygiene",
+        "Krankheit: zu Hause bleiben, Shopleitung anrufen",
+        "Tätigkeitsverbote und Meldepflicht (§§ 42, 43 IfSG)",
+        "Handhygiene",
+        "Fingernägel (kurz, ohne Lack, keine künstlichen Nägel)",
+        "Arbeitskleidung täglich wechseln",
+        "Wunden und Pflaster",
+        "Einmal-Handschuhe",
+        "Kühlkette",
+        "Frozen-Yogurt-Maschine",
+        "Toppings",
+        "Allergene",
+        "Reinigung",
+        "Hygiene-Liste in der App"
       ]
     }
   ]
