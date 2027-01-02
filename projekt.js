@@ -302,6 +302,103 @@
         "kommunikation"
       ]
     },
+    "schulungen": [
+      {
+        "_hinweis": "KC-KERN-15: Pflicht-Schulung. Film + Fragen; r = Nummer der richtigen Antwort (ab 0). Neue Fassung (fassung+1), wenn sich Film oder Fragen ändern.",
+        "id": "hygiene",
+        "titel": "Hygiene-Schulung",
+        "fassung": 1,
+        "film": "projekte/frooters/filme/hygiene-schulung.mp4",
+        "bild": "projekte/frooters/filme/hygiene-schulung.jpg",
+        "dauer": 178,
+        "wiederholung_monate": 12,
+        "spaeter_max": 5,
+        "fragen_anzahl": 3,
+        "fragen": [
+          {
+            "f": "Wie lange wäschst du deine Hände mindestens?",
+            "a": [
+              "5 Sekunden",
+              "30 Sekunden",
+              "nur kurz abspülen"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Du hast Durchfall oder Fieber. Was tust du?",
+            "a": [
+              "Trotzdem kommen und Handschuhe tragen",
+              "Zu Hause bleiben und sofort die Shopleitung anrufen",
+              "Nur an der Kasse arbeiten"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Welche Fingernägel sind bei der Arbeit erlaubt?",
+            "a": [
+              "Kurze, saubere Nägel ohne Lack",
+              "Gelnägel, wenn sie sauber sind",
+              "Lange Nägel mit Handschuhen"
+            ],
+            "r": 0
+          },
+          {
+            "f": "Wie oft wechselst du deine Arbeitskleidung?",
+            "a": [
+              "Einmal pro Woche",
+              "Jeden Tag – und sofort, wenn sie schmutzig ist",
+              "Nur wenn man es sieht"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Wann ist Händewaschen Pflicht?",
+            "a": [
+              "Nur morgens",
+              "Vor Arbeitsbeginn, nach jeder Pause, nach Toilette, Müll, Geld und Handy",
+              "Nur nach der Toilette"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Was machst du vor der Arbeit mit Ringen, Armbändern und Uhr?",
+            "a": [
+              "Anlassen, wenn sie sauber sind",
+              "Ablegen",
+              "Unter dem Handschuh tragen"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Wie kalt muss die Tiefkühlung mindestens sein?",
+            "a": [
+              "−5 °C",
+              "−18 °C oder kälter",
+              "0 °C"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Ein Gast fragt nach Allergenen. Was tust du?",
+            "a": [
+              "Raten, was wahrscheinlich drin ist",
+              "In der App unter Rezepte & Allergene nachsehen",
+              "Sagen: „Da ist nichts drin“"
+            ],
+            "r": 1
+          },
+          {
+            "f": "Wann wechselst du die Einmal-Handschuhe?",
+            "a": [
+              "Einmal pro Schicht",
+              "Sobald du etwas anderes machst, z. B. nach der Kasse",
+              "Nie, sie sind ja sauber"
+            ],
+            "r": 1
+          }
+        ]
+      }
+    ],
     "organisation": {
       "ebenen": [
         "unternehmen",

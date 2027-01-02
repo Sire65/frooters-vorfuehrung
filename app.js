@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.26.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.27.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -93,7 +93,7 @@ const MODULE = {
   dienste: { name: "Dienstplan (Filialbetrieb)", kacheln: ["fb_dienste"], teile: ["dienste"] },
   stechuhr: { name: "Stechuhr & Stundenkonto (Filialbetrieb)", kacheln: ["fb_stechuhr"], teile: ["stechuhr"] }, // KC-KERN-7 (5.13.0)
   abwesenheit: { name: "Abwesenheit & Urlaubskonto (Filialbetrieb)", kacheln: ["fb_abwesenheit"], teile: ["abwesenheit"] },
-  hygiene: { name: "Hygiene-Tagesliste (Filialbetrieb)", kacheln: ["fb_hygiene"], teile: ["hygiene"] },
+  hygiene: { name: "Hygiene-Tagesliste (Filialbetrieb)", kacheln: ["fb_hygiene", "fb_schulung"], teile: ["hygiene", "schulung"] }, // KC-KERN-15: + Pflicht-Schulung
   fb_rezepte: { name: "Rezepte & Allergene (Filialbetrieb)", kacheln: ["fb_rezepte"], teile: ["fbrezepte"] }, // KC-KERN-7 (5.14.0) – nicht das Rezeptbuch des Vereins
   // KC-KERN-8 (5.20.0): Neuerungen der Club-App 4.100–4.242 als abschaltbare Bausteine
   grusskarten: { name: "Grußkarten", kacheln: ["weihnachtsgruss"] }, // KC-CLUB-WEIHNACHTSGRUSS, -OSTERKARTEN: Karten an alle, Einzelne, Gruppen; Wände
@@ -154,9 +154,10 @@ const TEILE_LISTE = {
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-/oFrabDGWY2e7nKk7Un6gg/wDnRFdoxPAnXVwu6UKGxZDW2vf3DaN4qvMRHR9gqq" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
   personal: { einstieg: ["fbPersonalStart"], sri: "sha384-ETiqcAfLNvktD14Cav6/Ne8YRN8uUZI5fBSgyXGIrCHsBCH0HAIP8f8ucSxq+ddv" }, // KC-KERN-13 (5.25.0): „👥 Personal“ – anlegen, Excel/CSV einlesen, Zugang senden
   fbueberblick: { einstieg: ["fbUeberblickStart"], sri: "sha384-hwbqoL2XqOLWx3tsnjlCwJ4/BX6DkE74kChBryfG1VZyQ4HpGraEwtuTApd1nKWN" }, // KC-KERN-11 (5.24.0): „🚦 Filialen im Blick“ – Ampel je Filiale, Filiale wählen
+  schulung: { einstieg: ["fbSchulungStart", "schulPflichtPruefen"], sri: "sha384-dGQY2uz8Q72MTWyu3/5mzybQSRwjWvausl9NH5YwlkAP2uvsUJw9y0e/dYeyAkNZ" }, // KC-KERN-15 (5.27.0): „🎬 Hygiene-Schulung“ – Pflicht-Film (nicht vorspulbar) + Fragen, neu und jährlich, 5× später
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-Lw/XkJ/lyzTodKJ92PYA5JRrh0bRBsR3apAKHBYUUaTV+ULCBqrqC/Khg2vvBQzn" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-2peahXVUW/5H8l8ujOCVUEFCaWEB+0c5YDpBhNow5NYOMDtVIdaq6RcyRWkfa8/m" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};
@@ -1330,6 +1331,7 @@ function orgMeineMerken(d) {
   o.verwalten = (d.standorte || []).some((s) => s.verwalten); // KC-KERN-13: Kachel „👥 Personal“
   try { localStorage.setItem(ORG_MERK, JSON.stringify(o)); } catch (e) { stillFehler(e); }
   teamKnappSetzen(); // KC-KERN-14
+  if ((PROJEKT?.schulungen || []).length && teilAn("schulung")) setTimeout(() => schulPflichtPruefen(), 1200); // KC-KERN-15: fällige Pflicht-Schulung zeigen
   if (orgStartGruppe() !== vorher) try { if (typeof aktuelleAnsicht !== "undefined" && aktuelleAnsicht === "start") kachelnZeigen(); } catch (e) { stillFehler(e); }
 }
 // KC-KERN-11 (5.24.0, Hansi „anhand der Rollen müssen sich auch die Startbildschirme ändern“): Startgruppe aus meinen Rollen an der gewählten Filiale.
@@ -2180,8 +2182,8 @@ const FB_EINFACH = ["vorf", "filiale", "fb_stechuhr", "fb_dienste", "fb_hygiene"
 // KC-KERN-11 (5.24.0): Startseite je Rolle (Startgruppe aus orgStartGruppe) – Reihenfolge der Kacheln in der einfachen Ansicht
 const FB_START = {
   team: FB_EINFACH,
-  leitung: ["vorf", "fb_ueberblick", "fb_dienste", "fb_stechuhr", "fb_hygiene", "fb_abwesenheit", "fb_rezepte", "fb_personal", "filiale"],
-  blick: ["vorf", "fb_ueberblick", "filiale", "fb_hygiene", "fb_rezepte", "fb_dienste", "fb_abwesenheit", "fb_personal"],
+  leitung: ["vorf", "fb_ueberblick", "fb_dienste", "fb_stechuhr", "fb_hygiene", "fb_schulung", "fb_abwesenheit", "fb_rezepte", "fb_personal", "filiale"], // KC-KERN-15: + Schulung
+  blick: ["vorf", "fb_ueberblick", "filiale", "fb_hygiene", "fb_schulung", "fb_rezepte", "fb_dienste", "fb_abwesenheit", "fb_personal"],
   personal: ["vorf", "fb_personal", "filiale"],
 };
 let ANSICHT = (() => { try { return localStorage.getItem("kc_club_ansicht") === "erweitert" ? "erweitert" : "einfach"; } catch { return "einfach"; } })();
@@ -11030,6 +11032,7 @@ const KACHELN = {
     { id: "fb_stechuhr", sym: "⏱️", t: "Stechuhr", u: "Kommen · Pause · Gehen", aktion: "fbStechuhrStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.13.0)
     { id: "fb_abwesenheit", sym: "🏖️", t: "Abwesenheit", u: "Urlaub, krank, Urlaubskonto", aktion: "fbAbwesenheitStart()", nur: () => ORG_AN },
     { id: "fb_hygiene", sym: "🧼", t: "Hygiene", u: "Heute abhaken", aktion: "fbHygieneStart()", nur: () => ORG_AN },
+    { id: "fb_schulung", sym: "🎬", t: "Hygiene-Schulung", u: "Pflicht-Film und Fragen", aktion: "fbSchulungStart()", nur: () => ORG_AN && (PROJEKT?.schulungen || []).length > 0 }, // KC-KERN-15 (5.27.0)
     { id: "fb_rezepte", sym: "📖", t: "Rezepte & Allergene", u: "Mengen je Größe, Quiz", aktion: "fbRezepteStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.14.0)
     { id: "status", sym: "🟢", t: "Mein Status", u: "verfügbar, Urlaub …", aktion: "statusBlatt()" },
     // KC-CLUB-AVATAR (2.23.85, Wunsch Hansi): eigene Koch-Figur statt Buchstaben – später als Update selbst zusammenbauen
@@ -11140,11 +11143,12 @@ const ZUGANG_AKTIONEN = {
     "ort_lage", // KC-CLUB-ORT: Aushilfen nur Markt-Stand, keine Clubtreffen
     "fb_start", "fb_ueberblick", "fb_dienst_woche", "fb_dienst_wunsch", "fb_dienst_meine", "fb_dienst_vorschlag", "fb_dienst_setzen", "fb_dienst_loeschen", "fb_dienst_kandidaten", "fb_dienst_freigeben", "fb_tausch_liste", "fb_tausch_anbieten", "fb_tausch_uebernehmen", "fb_tausch_entscheiden", "fb_tausch_zurueck",
     "fb_stempel_stand", "fb_stempel_setzen", "fb_stempel_woche", "fb_stempel_bestaetigen", "fb_stempel_aendern", "fb_stunden_konto", "fb_stunden_monatsliste", "fb_abw_liste", "fb_abw_beantragen", "fb_abw_entscheiden", "fb_abw_zurueck", "fb_hyg_tag", "fb_hyg_abhaken", "fb_hyg_umverteilen", "fb_hyg_bericht", "fb_hyg_regel_schalten", "fb_hyg_regeln",
+    "fb_hyg_schul_stand", "fb_hyg_schul_spaeter", "fb_hyg_schul_start", "fb_hyg_schul_gesehen", "fb_hyg_schul_quiz", "fb_hyg_schul_antworten", "fb_hyg_schul_liste", "fb_hyg_schul_katalog", // KC-KERN-15
     "fb_rz_liste", "fb_rz_rezept", "fb_rz_quiz", "fb_rz_entwurf", "fb_rz_freigaben", "fb_rz_freigeben", // KC-KERN-7 (5.12.0–5.14.0): Paket Filialbetrieb – Rechte je Filiale prüft fb-aktionen.js
     "org_meine", "sondereinsatz_zusage", "stunden_melden", "mein_ausweis", "dienst_stand", "dienst_buchen", "dienst_korrigieren", "dienst_tausch_liste", "dienst_tausch_anbieten", "dienst_tausch_aktion", "dp_einzelplan", "ist_offen", "ist_antworten", "ist_feedback"], // 2.590.0 KC-CLUB-DIENST-STEMPEL; 2.606.0 KC-CLUB-DIENST-TAUSCH
 };
 const ZUGANG_KACHELN = { basis: ["termine", "kommunikation", "sos", "spiele", "status", "einstellungen", "hilfezentrum", "twinkey", "erklaer", "update", "sicherheit", "feedback", "test"],
-  aushilfe: ["mein_dienst", "meindienst", "dienstwunsch", "fotos", "schulungen", "garten", "hoernchen", "filiale", "fb_dienste", "fb_stechuhr", "fb_abwesenheit", "fb_hygiene", "fb_rezepte", "vorf", "ausweis", "gericht"] }; // filiale: KC-KERN-5 · fb_dienste, vorf: KC-KERN-7 // gericht: KC-CLUB-GEMEINSCHAFTSGERICHT (Hansi: „alle bekommen die Frage“)
+  aushilfe: ["mein_dienst", "meindienst", "dienstwunsch", "fotos", "schulungen", "garten", "hoernchen", "filiale", "fb_dienste", "fb_stechuhr", "fb_abwesenheit", "fb_hygiene", "fb_schulung", "fb_rezepte", "vorf", "ausweis", "gericht"] }; // fb_schulung: KC-KERN-15 // filiale: KC-KERN-5 · fb_dienste, vorf: KC-KERN-7 // gericht: KC-CLUB-GEMEINSCHAFTSGERICHT (Hansi: „alle bekommen die Frage“)
 const zugang = () => (ICH?.zugang === "gast" || ICH?.zugang === "aushilfe" ? ICH.zugang : "mitglied");
 // 3.49.0 KC-CLUB-ZUGANG-EINZELN (Wunsch Hansi 27.11.2026 „für Aushilfen einige bestimmte Funktionen freischalten bzw. sperren“): je Person
 // zusätzlich erlauben (plus) oder aus dem Paket wegnehmen (minus) – eingestellt in 🎖️ Ämter und Rechte, gilt nur für Aushilfe/Gast.
@@ -43135,7 +43139,7 @@ const SPUR_WAS = { schlaf_ein: "💤 App eingeschlafen (Schlafmodus)", glueckske
 const FENSTER_NAMEN = {
   orgBlatt: "📍 Meine Filiale", orgVerwBlatt: "🏢 Organisation", // KC-KERN-5 (5.9.0)
   fbDienstBlatt: "📅 Dienstplan", fbKandBlatt: "📅 Wer kann?", vorfBlatt: "🎬 Vorführung", // KC-KERN-7 (5.12.0)
-  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
+  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbSchulBlatt: "🎬 Hygiene-Schulung", /* KC-KERN-15 */ fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
   fbRzBlatt: "📖 Rezepte", fbRzRezept: "📖 Rezept", fbRzForm: "📝 Rezept-Entwurf", fbRzFreigaben: "🔏 Freigaben", fbRzQuiz: "🎯 Rezept-Quiz", // KC-KERN-7 (5.14.0)
   dirAuswertung: "📊 Direkte Leitung – Auswertung", // 4.216.0 KC-CLUB-DIREKT-MESSUNG
   geraetBlatt: "📲 Weiteres Gerät freischalten", geraetCodeBlatt: "🔢 Code für ein weiteres Gerät", // KC-CLUB-ZUGANG-GERAET (3.77.0)

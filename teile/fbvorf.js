@@ -1430,7 +1430,7 @@ const M_fb_aktionen = (() => {
 
 // Datenarten in kc_fb_daten (Spalte art). Neue Art = hier eintragen (die Tabelle prüft die Liste nicht, der Server schon).
   const FB_ARTEN = ["filiale", "personal", "schicht", "woche", "wunsch", "tausch", "stempel", "stempel_ok", "abwesenheit",
-  "hyg_regel", "hyg_geraet", "hyg_zuteilung", "hyg_heute", "hyg_erledigt", "hyg_nachkontrolle", "hyg_katalog", "rz_gruppe", "rz_zutat", "rz_rezept", "einstellung"];
+  "hyg_regel", "hyg_geraet", "hyg_zuteilung", "hyg_heute", "hyg_erledigt", "hyg_nachkontrolle", "hyg_katalog", "rz_gruppe", "rz_zutat", "rz_rezept", "einstellung", "schulung"]; // KC-KERN-15: schulung = Stand der Pflicht-Schulung je Person
 // Rollen der Fachregeln (Testversion) aus den Kern-Rollen; Reihenfolge = Vorrang
   const FB_LEITUNG = ["zentrale", "bezirk", "shopleitung", "stv"];
   const FB_ROLLEN_NAME = { zentrale: "Inhaber / Zentrale", bezirk: "Bezirksleitung", shopleitung: "Shopleitung", stv: "Stellvertretung", qualitaet: "Qualität & Pflege",
@@ -2109,6 +2109,122 @@ const M_fb_aktionen = (() => {
   return { ok: true, fassung: r.fassung };
 }
 
+// ---------- KC-KERN-15 (5.27.0, Hansi „Hygiene Film für das Team … als Pflicht … 5 x überspringen erlaubt, ansonsten anschauen und checken ob der auch in
+// kompletter Länge angesehen wurde“ · „Film für jeden der neu anfängt und dann jährlich mit Quiz“): Pflicht-Schulung mit Film und Fragen.
+// Inhalt (Film, Dauer, Fragen mit richtiger Antwort) steht im Projekt-Profil (schulungen) und liegt auf dem Server als Einstellung „schulungen“
+// (übernimmt die Zentrale, fb_hyg_schul_katalog). Stand je Person und Schulung in kc_fb_daten, Art „schulung“, id „schul|<schulung>|<person>“.
+// Pflicht hat, wer einer Filiale zugeordnet ist. Fällig: noch nie bestanden (neu) oder bestanden vor mindestens <wiederholung_monate> Monaten.
+// „Später“ höchstens <spaeter_max>-mal (je Tag zählt einmal). Angesehen zählt erst, wenn die App mindestens 95 % der Laufzeit abgespielt meldet
+// UND seit dem Start auf dem Server mindestens so viel Zeit vergangen ist (vorspulen geht nicht). Danach Fragen – alle richtig = bestanden.
+  const SCHUL_ANTEIL = 0.95;
+  const sekundenZwischen = (a, b) => (Date.parse(b + "Z") - Date.parse(a + "Z")) / 1000;
+  const plusMonate = (d, n) => { const j = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)) - 1 + n, t = Number(d.slice(8, 10));
+  const z = new Date(Date.UTC(j, m, 1)), letzter = new Date(Date.UTC(z.getUTCFullYear(), z.getUTCMonth() + 1, 0)).getUTCDate();
+  return `${z.getUTCFullYear()}-${String(z.getUTCMonth() + 1).padStart(2, "0")}-${String(Math.min(t, letzter)).padStart(2, "0")}`; };
+  function schulKatalogPruefen(liste) {
+  if (!Array.isArray(liste)) throw new FbFehler("Die Schulungen fehlen.");
+  return liste.slice(0, 10).map((s) => {
+    const id = txt(s.id, 30); if (!/^[a-z_]{2,30}$/.test(id)) throw new FbFehler("Schulung ohne gültige Kennung.");
+    const dauer = Number(s.dauer); if (!(dauer >= 10 && dauer <= 3600)) throw new FbFehler(`${id}: Laufzeit des Films fehlt.`);
+    const fragen = (Array.isArray(s.fragen) ? s.fragen : []).slice(0, 30).map((q) => ({ f: txt(q.f, 200), a: (Array.isArray(q.a) ? q.a : []).slice(0, 5).map((x) => txt(x, 120)), r: Number(q.r) }))
+      .filter((q) => q.f && q.a.length >= 2 && Number.isInteger(q.r) && q.r >= 0 && q.r < q.a.length);
+    const anzahl = Math.max(1, Math.min(10, Number(s.fragen_anzahl) || 3));
+    if (fragen.length < anzahl) throw new FbFehler(`${id}: zu wenige Fragen.`);
+    return { id, titel: txt(s.titel, 80) || id, film: txt(s.film, 200), bild: txt(s.bild, 200), dauer, fassung: Math.max(1, Number(s.fassung) || 1),
+      wiederholung_monate: Math.max(1, Math.min(60, Number(s.wiederholung_monate) || 12)), spaeter_max: Math.max(0, Math.min(20, Number(s.spaeter_max ?? 5))), fragen_anzahl: anzahl, fragen };
+  });
+}
+  async function schulKatalog(ctx) { const z = await ctx.sp.lesen("einstellung", { ids: ["schulungen"] }); return ((z[0] || {}).daten || {}).liste || []; }
+  const schulId = (s, pid) => `schul|${s}|${pid}`;
+  function schulLage(s, d, heute) {
+  const bestanden = d.bestanden || null, naechste = bestanden ? plusMonate(bestanden, s.wiederholung_monate) : null;
+  const faellig = !bestanden || naechste <= heute, spaeter = faellig ? (d.spaeter || []).length : 0;
+  return { id: s.id, titel: s.titel, film: s.film, bild: s.bild, dauer: s.dauer, faellig, grund: faellig ? (bestanden ? "jaehrlich" : "neu") : null, bestanden, naechste,
+    spaeterRest: Math.max(0, s.spaeter_max - spaeter), spaeterHeute: faellig && (d.spaeter || []).includes(heute), gesehen: faellig && !!d.gesehen, fragen: s.fragen_anzahl };
+}
+  async function schulIch(ctx, sid) {
+  const o = await orgLage(ctx), pid = ctx.ich.person_id, kat = await schulKatalog(ctx), s = kat.find((x) => x.id === (sid || "hygiene")) || kat[0];
+  const pflicht = !o.baum.leer && orgMeineStandorte(o.baum, o.zuordnungen, pid, ctx.heute).some((x) => x.wie !== "ueber");
+  const d = s ? ((await ctx.sp.lesen("schulung", { ids: [schulId(s.id, pid)] }))[0] || {}).daten || {} : {};
+  return { o, s, pid, pflicht, d };
+}
+  async function schulStand(ctx) {
+  const o = await orgLage(ctx), pid = ctx.ich.person_id, kat = await schulKatalog(ctx);
+  const pflicht = !o.baum.leer && orgMeineStandorte(o.baum, o.zuordnungen, pid, ctx.heute).some((x) => x.wie !== "ueber");
+  const meine = new Map((await ctx.sp.lesen("schulung", { person: pid })).map((z) => [z.daten?.schulung, z.daten || {}]));
+  return { ok: true, pflicht, fassungen: Object.fromEntries(kat.map((s) => [s.id, s.fassung])), schulungen: kat.map((s) => ({ ...schulLage(s, meine.get(s.id) || {}, ctx.heute), pflicht })) };
+}
+  const schulSchreiben = (ctx, s, pid, d) => ctx.sp.schreiben([{ id: schulId(s.id, pid), art: "schulung", standort_id: null, person_id: pid, datum: d.bestanden || null, daten: { ...d, schulung: s.id } }]);
+  async function schulSpaeter(ctx, p) {
+  const { s, pid, pflicht, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s || !pflicht) return { ok: true };
+  const l = schulLage(s, d, ctx.heute); if (!l.faellig || l.spaeterHeute) return { ok: true, spaeterRest: l.spaeterRest };
+  if (l.spaeterRest <= 0) throw new FbFehler("Später geht nicht mehr – bitte jetzt ansehen.", 403);
+  const neu = { ...d, spaeter: [...(d.spaeter || []), ctx.heute] }; await schulSchreiben(ctx, s, pid, neu);
+  return { ok: true, spaeterRest: l.spaeterRest - 1 };
+}
+  async function schulStart(ctx, p) {
+  const { s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  await schulSchreiben(ctx, s, pid, { ...d, start: ctx.jetzt });
+  return { ok: true, film: s.film, bild: s.bild, dauer: s.dauer, titel: s.titel };
+}
+  async function schulGesehen(ctx, p) {
+  const { s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  const sek = Number(p.sekunden) || 0, noetig = s.dauer * SCHUL_ANTEIL;
+  if (!d.start) throw new FbFehler("Bitte den Film von Anfang an ansehen.");
+  if (sek < noetig || sekundenZwischen(d.start, ctx.jetzt) < noetig) throw new FbFehler("Der Film wurde nicht ganz angesehen – bitte noch einmal von vorn.", 409);
+  await schulSchreiben(ctx, s, pid, { ...d, gesehen: ctx.jetzt, start: null });
+  return { ok: true };
+}
+  async function schulQuiz(ctx, p) {
+  const { s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  if (!d.gesehen) throw new FbFehler("Zuerst den Film ganz ansehen.", 409);
+  const idx = s.fragen.map((_, i) => i); let x = Number(p.seed) || Number(ctx.jetzt.replace(/\D/g, "").slice(-8)) || 1;
+  for (let i = idx.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const gefragt = idx.slice(0, s.fragen_anzahl);
+  await schulSchreiben(ctx, s, pid, { ...d, gefragt });
+  return { ok: true, fragen: gefragt.map((i) => ({ frage: s.fragen[i].f, antworten: s.fragen[i].a })) };
+}
+  async function schulAntworten(ctx, p) {
+  const { s, pid, d } = await schulIch(ctx, txt(p.schulung, 30));
+  if (!s) throw new FbFehler("Diese Schulung gibt es nicht.", 404);
+  if (!d.gesehen || !Array.isArray(d.gefragt)) throw new FbFehler("Bitte zuerst die Fragen holen.", 409);
+  const a = Array.isArray(p.antworten) ? p.antworten.map(Number) : [];
+  const ergebnis = d.gefragt.map((i, k) => ({ frage: s.fragen[i].f, richtig: a[k] === s.fragen[i].r, loesung: s.fragen[i].a[s.fragen[i].r] }));
+  const bestanden = ergebnis.every((e) => e.richtig);
+  const neu = bestanden ? { schulung: s.id, bestanden: ctx.heute, fassung: s.fassung, versuche: (d.versuche || 0) + 1, verlauf: [...(d.verlauf || []).slice(-9), { am: ctx.heute, versuche: (d.versuche || 0) + 1 }] }
+    : { ...d, gefragt: null, versuche: (d.versuche || 0) + 1 };
+  await schulSchreiben(ctx, s, pid, neu);
+  if (bestanden) await ctx.protokoll("fb_schulung_bestanden", { schulung: s.id, fassung: s.fassung });
+  return { ok: true, bestanden, ergebnis, naechste: bestanden ? plusMonate(ctx.heute, s.wiederholung_monate) : null };
+}
+// Leitung und Hygienebeauftragte: wer im Team hat die Schulung (Name und Stand – keine weiteren Personaldaten)
+  async function schulListe(ctx, p) {
+  const sid = txt(p.standort, 41), { o, rolle, hygiene } = await zugang(ctx, sid);
+  if (!hygiene && rolle !== "qualitaet") throw new FbFehler("Den Schulungsstand sehen die Leitung, die Hygienebeauftragte und die Qualität.", 403);
+  const kat = await schulKatalog(ctx), s = kat.find((x) => x.id === (txt(p.schulung, 30) || "hygiene")) || kat[0];
+  if (!s) return { ok: true, leer: true, personen: [] };
+  const ids = [...new Set((o.zuordnungen || []).map((z) => z.person_id))].filter((pid) => orgMeineStandorte(o.baum, o.zuordnungen, pid, ctx.heute).some((x) => x.einheit_id === sid && x.wie !== "ueber"));
+  const stand = new Map((await ctx.sp.lesen("schulung", {})).filter((z) => z.daten?.schulung === s.id).map((z) => [z.person_id, z.daten || {}]));
+  const personen = ids.map((pid) => { const l = schulLage(s, stand.get(pid) || {}, ctx.heute);
+    return { name: (o.namen || {})[pid] || pid, status: !l.faellig ? "ok" : l.spaeterRest <= 0 ? "ueberfaellig" : l.gesehen ? "fragen" : "faellig", grund: l.grund, bestanden: l.bestanden, naechste: l.naechste, spaeter: s.spaeter_max - l.spaeterRest }; })
+    .sort((a, b) => ["ueberfaellig", "faellig", "fragen", "ok"].indexOf(a.status) - ["ueberfaellig", "faellig", "fragen", "ok"].indexOf(b.status) || a.name.localeCompare(b.name, "de"));
+  return { ok: true, titel: s.titel, spaeterMax: s.spaeter_max, personen };
+}
+// Inhalt aus dem Projekt-Profil übernehmen (nur Zentrale; geprüft und protokolliert)
+  async function schulKatalogSetzen(ctx, p) {
+  const o = await orgLage(ctx);
+  const zentrale = ctx.ich.admin || standorte(o).some((e) => fbRolle(o, ctx.ich.person_id, e.einheit_id, ctx.heute) === "zentrale");
+  if (!zentrale) throw new FbFehler("Das darf nur die Zentrale.", 403);
+  const liste = schulKatalogPruefen(p.liste);
+  await ctx.sp.schreiben([{ id: "schulungen", art: "einstellung", standort_id: null, person_id: null, datum: null, daten: { liste } }]);
+  await ctx.protokoll("fb_schulung_katalog", { schulungen: liste.map((s) => `${s.id}@${s.fassung}`) });
+  return { ok: true, anzahl: liste.length };
+}
+
 // ---------- Einstieg ----------
 // Was darf ich an der Filiale? (für die Kacheln und Knöpfe der App; der Server prüft trotzdem jeden Befehl)
   async function fbStart(ctx, p) {
@@ -2147,6 +2263,8 @@ const M_fb_aktionen = (() => {
   fb_stunden_konto: stundenkonto, fb_stunden_monatsliste: monatsliste,
   fb_abw_liste: abwListe, fb_abw_beantragen: abwBeantragen, fb_abw_entscheiden: abwEntscheiden, fb_abw_zurueck: abwZurueck,
   fb_hyg_tag: hygTag, fb_hyg_abhaken: hygAbhaken, fb_hyg_umverteilen: hygUmverteilen, fb_hyg_bericht: hygBericht, fb_hyg_regel_schalten: hygRegelSchalten, fb_hyg_regeln: hygRegeln,
+  fb_hyg_schul_stand: schulStand, fb_hyg_schul_spaeter: schulSpaeter, fb_hyg_schul_start: schulStart, fb_hyg_schul_gesehen: schulGesehen, fb_hyg_schul_quiz: schulQuiz,
+  fb_hyg_schul_antworten: schulAntworten, fb_hyg_schul_liste: schulListe, fb_hyg_schul_katalog: schulKatalogSetzen, // KC-KERN-15 (5.27.0)
   fb_rz_liste: rzListe, fb_rz_rezept: rzRezept, fb_rz_quiz: rzQuiz, fb_rz_entwurf: rzEntwurf, fb_rz_freigaben: rzFreigaben, fb_rz_freigeben: rzFreigeben,
 };
   async function fbAktion(a, p, ctx) {
@@ -2154,7 +2272,7 @@ const M_fb_aktionen = (() => {
   if (!f) throw new FbFehler("Unbekannte Aktion.", 400);
   return await f(ctx, p || {});
 }
-return { FbFehler, FB_ARTEN, FB_LEITUNG, FB_ROLLEN_NAME, ALLERGENE_14, berlinJetzt, zuObj, zuZeile, fbRolle, zustand, FB_AKTIONEN, fbAktion };
+return { FbFehler, FB_ARTEN, FB_LEITUNG, FB_ROLLEN_NAME, ALLERGENE_14, berlinJetzt, zuObj, zuZeile, fbRolle, zustand, schulKatalogPruefen, FB_AKTIONEN, fbAktion };
 })();
 
 // ===== supabase/functions/kc-club/personal.js =====
@@ -2366,10 +2484,10 @@ const M_fb_vorfuehrung = (() => {
   const L = M_fb_logik;
   const { demoDaten } = M_fb_beispiel;
   const { orgAusProfil, orgBaum, orgMeineStandorte, orgRollenIn, orgDarfVerwalten, orgStamm, ORG_ROLLEN } = M_org;
-  const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt } = M_fb_aktionen;
+  const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt, schulKatalogPruefen } = M_fb_aktionen;
   const { personalAktion, PersFehler, stammOderKuenftig } = M_personal; // KC-KERN-13
 
-  const VORF_STAND = 2; // KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
+  const VORF_STAND = 3; // KC-KERN-15 (5.27.0): 3 = + Pflicht-Schulung aus dem Profil · 2 = KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
   const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "hygiene_extern", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "shopleitung_v" }; // KC-KERN-11: Vertretung, Hygiene extern
 
 // Beispieldaten → Zeilen (kc_fb_daten) + Organisation (Zeilen wie kc_org_*)
@@ -2436,6 +2554,8 @@ const M_fb_vorfuehrung = (() => {
   R.warengruppen.forEach((g, i) => zeilen.push({ id: g.id, art: "rz_gruppe", standort_id: null, person_id: null, datum: null, daten: { name: g.name, sym: g.sym, reihe: i } }));
   for (const z of R.zutaten) { const { id, ...d } = z; zeilen.push({ id, art: "rz_zutat", standort_id: null, person_id: null, datum: null, daten: { ...d, geprueft: pf(d.geprueft), freigabe: pf(d.freigabe), entwurf: pf(d.entwurf) } }); }
   for (const r of R.rezepte) { const { id, ...d } = r; zeilen.push({ id, art: "rz_rezept", standort_id: null, person_id: null, datum: null, daten: { ...d, freigabe: pf(d.freigabe), fassungen: [] } }); }
+  // KC-KERN-15 (5.27.0): Pflicht-Schulung – Inhalt aus dem Profil (auf dem Server übernimmt ihn die Zentrale mit fb_hyg_schul_katalog)
+  if (Array.isArray(profil.schulungen) && profil.schulungen.length) zeilen.push({ id: "schulungen", art: "einstellung", standort_id: null, person_id: null, datum: null, daten: { liste: schulKatalogPruefen(profil.schulungen) } });
   for (const k of Object.keys(s.veroeffentlicht)) { const [f, mo] = k.split("|"); if (fil(f)) zeilen.push({ id: `${fil(f)}|${mo}`, art: "woche", standort_id: fil(f), person_id: null, datum: mo, daten: { zustand: "freigegeben", am: mo + "T08:00:00", von: null } }); }
   return { zeilen, org: { einheiten, zuordnungen, rollen, personenarten, namen }, personen, erstellt: heute, stand: VORF_STAND };
 }
