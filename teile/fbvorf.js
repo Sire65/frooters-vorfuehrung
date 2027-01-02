@@ -1,5 +1,5 @@
 // KC-KERN-7 (5.12.0): Programmteil „Vorführung“ (Paket Filialbetrieb) – AUTOMATISCH GEBAUT mit node tools/kern/fb-teil.mjs aus
-// supabase/functions/kc-club/org.js, supabase/functions/kc-club/fb-logik.js, supabase/functions/kc-club/fb-beispiel.js, supabase/functions/kc-club/fb-aktionen.js, supabase/functions/kc-club/fb-vorfuehrung.js.
+// supabase/functions/kc-club/org.js, supabase/functions/kc-club/fb-logik.js, supabase/functions/kc-club/fb-beispiel.js, supabase/functions/kc-club/fb-aktionen.js, supabase/functions/kc-club/personal.js, supabase/functions/kc-club/fb-vorfuehrung.js.
 // Nicht von Hand ändern (der Test vergleicht). Läuft nur in der Vorführung: Beispieldaten im Gerät, keine Anfrage an einen Server.
 // Jedes Modul hat seinen eigenen Bereich; nach außen geht nur vorfErzeugen().
 // ===== supabase/functions/kc-club/org.js =====
@@ -2157,6 +2157,204 @@ const M_fb_aktionen = (() => {
 return { FbFehler, FB_ARTEN, FB_LEITUNG, FB_ROLLEN_NAME, ALLERGENE_14, berlinJetzt, zuObj, zuZeile, fbRolle, zustand, FB_AKTIONEN, fbAktion };
 })();
 
+// ===== supabase/functions/kc-club/personal.js =====
+const M_personal = (() => {
+"use strict";
+// KC-KERN-13 (5.25.0, Hansi 02.01.2027): Personal – Mitarbeiter kommen mit ihren Daten aus der Personalabteilung in die App.
+// „Die Abteilung braucht ein Tool, um die Personen in die Datenbank zu schreiben oder aus einem anderen Programm zu exportieren. Unsere App muss die
+// Daten dann einlesen bzw. übernehmen.“ · Personalabteilung nutzt Excel und evtl. weitere Programme · auch die Vertretung darf anlegen.
+// Ein Modul für Server (index.ts) und Vorführung (fb-vorfuehrung.js): Spalten zuordnen, jede Zeile prüfen, Vorschau (neu/geändert/gleich/Fehler),
+// übernehmen, Zugang (persönlicher Link). Rechte: orgDarfVerwalten (org.js) – Shopleitung, Vertretung, Bezirk, Unternehmensleitung, Personalabteilung;
+// nie eine Rolle gleich oder über der eigenen. Datenschutz: nur die Felder unten – Lohn, Bank, Steuer u. a. werden gar nicht erst übernommen.
+  const { ORG_ROLLEN, orgBaum, orgStamm, orgDarfVerwalten, orgDarunter } = M_org;
+
+  class PersFehler extends Error { constructor(text, status = 400) { super(text); this.status = status; } }
+
+// Felder, die die App übernimmt – [Schlüssel, Name, erkannte Spaltenköpfe (vereinfacht geschrieben)]
+  const PERSONAL_FELDER = [
+  ["personalnummer", "Personalnummer", ["personalnummer", "persnr", "personalnr", "pnr", "mitarbeiternummer", "mitarbeiternr", "mitarbeiterid", "nummer", "nr", "id"]],
+  ["vorname", "Vorname", ["vorname", "rufname", "firstname"]],
+  ["nachname", "Nachname", ["nachname", "familienname", "zuname", "lastname", "name"]],
+  ["filiale", "Filiale", ["filiale", "standort", "shop", "filialname", "kostenstelle", "betrieb", "abteilung", "arbeitsort"]],
+  ["art", "Art (Mitarbeiter, Aushilfe, Praktikant)", ["art", "beschaeftigungsart", "beschaeftigung", "personengruppe", "vertragsart", "typ", "status"]],
+  ["rolle", "Rolle (z. B. Shopleitung)", ["rolle", "funktion", "position", "stelle", "taetigkeit"]],
+  ["eintritt", "Eintritt", ["eintritt", "eintrittsdatum", "eintrittam", "beginn", "vertragsbeginn", "start"]],
+  ["austritt", "Austritt", ["austritt", "austrittsdatum", "austrittam", "vertragsende", "ende"]],
+  ["email", "E-Mail", ["email", "emailadresse", "mail"]],
+  ["telefon", "Handy", ["handy", "mobil", "mobilnummer", "telefon", "telefonnummer", "tel"]],
+  ["geburtstag", "Geburtstag", ["geburtstag", "geburtsdatum", "geboren"]],
+  ["wochenstunden", "Stunden pro Woche", ["wochenstunden", "sollstunden", "stundenprowoche", "arbeitszeit", "stunden", "std"]],
+  ["urlaub", "Urlaubstage im Jahr", ["urlaubstage", "urlaubsanspruch", "jahresurlaub", "urlaub"]],
+];
+  const PERSONAL_KEYS = PERSONAL_FELDER.map((f) => f[0]);
+  const norm = (x) => String(x ?? "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+
+// Spaltenköpfe einer Datei → Vorschlag { feld: spaltenIndex } (genau gleich vor „fängt an mit“; jede Spalte höchstens einmal)
+  function spaltenVorschlag(kopf) {
+  const k = (kopf || []).map(norm), r = {}, belegt = new Set();
+  for (const gleich of [true, false]) for (const [feld, , namen] of PERSONAL_FELDER) {
+    if (r[feld] != null) continue;
+    const i = k.findIndex((x, j) => !belegt.has(j) && x && namen.some((n) => (gleich ? x === n : x.startsWith(n) && n.length >= 4)));
+    if (i >= 0) { r[feld] = i; belegt.add(i); }
+  }
+  return r;
+}
+
+// Art und Rolle aus freiem Text (Auswahl statt Freitext im Formular – beim Einlesen aus Fremdprogrammen aber erkannt)
+  const PERSONAL_ARTEN = [["mitarbeiter", "Mitarbeiter"], ["aushilfe", "Aushilfe"], ["praktikant", "Praktikant"], ["springer", "Springer"]];
+  function artFinden(w) {
+  const n = norm(w);
+  if (!n) return "mitarbeiter";
+  if (/^prakti/.test(n)) return "praktikant";
+  if (/^(aushilf|minijob|geringf|kurzfrist|werkstud|450|520|538|556|603)/.test(n)) return "aushilfe";
+  if (/^springer/.test(n)) return "springer";
+  if (/^(mitarbeit|vollzeit|teilzeit|angestellt|festangestellt|fest|azubi|auszubild)/.test(n)) return "mitarbeiter";
+  return null;
+}
+// Rollen, die beim Einlesen gesetzt werden dürfen (Kern-Rollen, org.js) – ohne Rolle: normale Person der Filiale
+  const PERSONAL_ROLLEN = ["shopleitung", "shopleitung_v", "hygiene", "bezirksleitung", "bezirksleitung_v", "qualitaet", "personal", "unternehmensleitung", "unternehmensleitung_v"];
+  function rolleFinden(w) {
+  const n = norm(w);
+  if (!n || /^(mitarbeit|aushilf|prakti|keine|verkauf|service|team)/.test(n)) return "";
+  const v = /(stellv|vertret)/.test(n);
+  if (/shopleit|filialleit|storemanag|marktleit/.test(n)) return v ? "shopleitung_v" : "shopleitung";
+  if (/bezirk|gebiet|area|region/.test(n)) return v ? "bezirksleitung_v" : "bezirksleitung";
+  if (/geschaeftsfuehr|ceo|inhaber|unternehmensleit/.test(n)) return v ? "unternehmensleitung_v" : "unternehmensleitung";
+  if (/hygiene/.test(n)) return "hygiene";
+  if (/qualitaet|qs|qualitaetssicher/.test(n)) return "qualitaet";
+  if (/^personal|hr|humanresource/.test(n)) return "personal";
+  const k = Object.keys(ORG_ROLLEN).find((r) => norm(r) === n || norm(ORG_ROLLEN[r].name) === n);
+  return k && PERSONAL_ROLLEN.includes(k) ? k : null;
+}
+// Datum: 01.03.2024, 1.3.24, 2024-03-01 oder Excel-Zahl (Tage seit 30.12.1899)
+  function datumLesen(w) {
+  const t = String(w ?? "").trim(); if (!t) return "";
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/.exec(t);
+  if (m) { const j = m[3].length === 2 ? (Number(m[3]) > 40 ? "19" : "20") + m[3] : m[3]; return `${j}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; }
+  if (/^\d{5}(\.\d+)?$/.test(t)) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(t)) * 86400000); return d.toISOString().slice(0, 10); }
+  return null;
+}
+  const zahl = (w) => { const t = String(w ?? "").trim().replace(",", "."); if (!t) return ""; const n = Number(t); return isNaN(n) ? null : n; };
+  const text = (w, n) => String(w ?? "").trim().replace(/\s+/g, " ").slice(0, n);
+
+// Lage: Organisation + vorhandene Personen (Server und Vorführung liefern dieselbe Form)
+//   { einheiten, zuordnungen, rollen, personen: [{ person_id, personalnummer, vorname, nachname, filiale, art, email, telefon, geburtstag, eintritt, austritt, wochenstunden, urlaub }] }
+  function standortFinden(baum, w) {
+  const n = norm(w); if (!n) return null;
+  const st = [...baum.einheiten.values()].filter((e) => e.art === "standort" && e.aktiv !== false);
+  return st.find((e) => norm(e.einheit_id) === n || norm(e.name) === n) || st.find((e) => norm(e.name).startsWith(n) || n.startsWith(norm(e.name))) || null;
+}
+// Wo liegt eine Rolle? Filialrollen an der Filiale, Bezirk eine Ebene darüber, Unternehmensrollen ganz oben
+  function rollenEinheit(baum, rolle, sid) {
+  if (["shopleitung", "shopleitung_v", "hygiene"].includes(rolle)) return sid;
+  const e = baum.einheiten.get(sid);
+  if (["bezirksleitung", "bezirksleitung_v"].includes(rolle)) return e?.eltern_id || sid;
+  let w = e; while (w?.eltern_id && baum.einheiten.get(w.eltern_id)) w = baum.einheiten.get(w.eltern_id);
+  return w?.einheit_id || sid;
+}
+
+// Eine Zeile (Objekt mit den Schlüsseln aus PERSONAL_FELDER) prüfen → { person, fehler[] }
+  function zeilePruefen(baum, z) {
+  const fehler = [], p = {};
+  p.personalnummer = text(z.personalnummer, 30); p.vorname = text(z.vorname, 60); p.nachname = text(z.nachname, 60);
+  if (!p.vorname) fehler.push("Vorname fehlt"); if (!p.nachname) fehler.push("Nachname fehlt");
+  const f = standortFinden(baum, z.filiale); p.filiale = f?.einheit_id || ""; p.filialeName = f?.name || "";
+  if (!f) fehler.push(z.filiale ? `Filiale „${text(z.filiale, 40)}“ unbekannt` : "Filiale fehlt");
+  const art = artFinden(z.art); p.art = art || ""; if (art === null) fehler.push(`Art „${text(z.art, 30)}“ unbekannt`);
+  const rolle = rolleFinden(z.rolle); p.rolle = rolle || ""; if (rolle === null) fehler.push(`Rolle „${text(z.rolle, 30)}“ unbekannt`);
+  for (const k of ["eintritt", "austritt", "geburtstag"]) { const d = datumLesen(z[k]); p[k] = d || ""; if (d === null) fehler.push(`${k === "geburtstag" ? "Geburtstag" : k === "eintritt" ? "Eintritt" : "Austritt"} „${text(z[k], 20)}“ ist kein Datum`); }
+  if (p.eintritt && p.austritt && p.austritt < p.eintritt) fehler.push("Austritt liegt vor dem Eintritt");
+  p.email = text(z.email, 120).toLowerCase(); if (p.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(p.email)) fehler.push("E-Mail ungültig");
+  p.telefon = text(z.telefon, 40).replace(/[^\d+ /()-]/g, ""); if (z.telefon && p.telefon.replace(/\D/g, "").length < 6) fehler.push("Handynummer zu kurz");
+  const std = zahl(z.wochenstunden); p.wochenstunden = std ?? ""; if (std === null || (std !== "" && (std < 0 || std > 60))) fehler.push("Stunden pro Woche ungültig (0–60)");
+  const url = zahl(z.urlaub); p.urlaub = url ?? ""; if (url === null || (url !== "" && (url < 0 || url > 40))) fehler.push("Urlaubstage ungültig (0–40)");
+  return { person: p, fehler };
+}
+  const VERGLEICH = ["personalnummer", "vorname", "nachname", "filiale", "art", "email", "telefon", "geburtstag", "eintritt", "austritt", "wochenstunden", "urlaub"];
+
+// Vorschau: je Zeile neu / geaendert / gleich / fehler. ich = { person_id, admin }
+  function vorschau(lage, zeilen, ich, tag) {
+  const baum = orgBaum(lage.einheiten || []);
+  if (baum.leer) throw new PersFehler("Personal gibt es nur in Projekten mit Filialen.", 400);
+  if (!Array.isArray(zeilen) || !zeilen.length) throw new PersFehler("Keine Zeilen zum Prüfen.");
+  if (zeilen.length > 2000) throw new PersFehler("Höchstens 2000 Zeilen auf einmal.");
+  const bestand = lage.personen || [], nr = new Map(), nameFil = new Map(), gesehen = new Set();
+  for (const b of bestand) { if (b.personalnummer) nr.set(norm(b.personalnummer), b); nameFil.set(norm(b.vorname + b.nachname + b.filiale), b); }
+  const r = zeilen.map((z, i) => {
+    const { person: p, fehler } = zeilePruefen(baum, z || {});
+    const schluessel = p.personalnummer ? "nr:" + norm(p.personalnummer) : "nf:" + norm(p.vorname + p.nachname + p.filiale);
+    if (gesehen.has(schluessel)) fehler.push("steht doppelt in der Datei"); gesehen.add(schluessel);
+    const alt = (p.personalnummer && nr.get(norm(p.personalnummer))) || nameFil.get(norm(p.vorname + p.nachname + p.filiale)) || null;
+    if (p.filiale && !orgDarfVerwalten(baum, lage.rollen || [], ich, p.filiale, p.rolle || null, tag))
+      fehler.push(p.rolle ? `Keine Berechtigung: ${ORG_ROLLEN[p.rolle]?.name || p.rolle} in ${p.filialeName}` : `Keine Berechtigung für ${p.filialeName}`);
+    if (alt && alt.filiale && alt.filiale !== p.filiale && !orgDarfVerwalten(baum, lage.rollen || [], ich, alt.filiale, null, tag)) fehler.push("Die Person gehört zu einer Filiale, für die du keine Berechtigung hast");
+    if (fehler.length) return { nr: z?._zeile || i + 2, status: "fehler", person: p, fehler };
+    if (!alt) return { nr: z?._zeile || i + 2, status: "neu", person: p, fehler: [] };
+    const aend = VERGLEICH.filter((k) => p[k] !== "" && String(p[k]) !== String(alt[k] ?? ""));
+    if (p.rolle && !(alt.rollen || []).includes(p.rolle)) aend.push("rolle");
+    return { nr: z?._zeile || i + 2, status: aend.length ? "geaendert" : "gleich", person: p, id: alt.person_id, aenderungen: aend, fehler: [] };
+  });
+  const summe = { neu: 0, geaendert: 0, gleich: 0, fehler: 0 }; for (const x of r) summe[x.status]++;
+  return { zeilen: r, summe };
+}
+
+// ctx: { ich, heute, lage(): Lage, anlegen(p, rolleEinheit) → person_id, aendern(id, p, aenderungen, rolleEinheit), protokoll(was, d), zugang(id) → link, zugangStand(ids) → { id: "aktiv" | "offen" } }
+  async function pruefenAktion(ctx, p) { return { ok: true, ...vorschau(await ctx.lage(), p.zeilen, ctx.ich, ctx.heute) }; }
+  async function uebernehmen(ctx, p) {
+  const lage = await ctx.lage(), v = vorschau(lage, p.zeilen, ctx.ich, ctx.heute), baum = orgBaum(lage.einheiten);
+  const neu = [], geaendert = [];
+  for (const z of v.zeilen) {
+    const re = z.person.rolle ? rollenEinheit(baum, z.person.rolle, z.person.filiale) : null;
+    if (z.status === "neu") neu.push({ id: await ctx.anlegen(z.person, re), name: `${z.person.vorname} ${z.person.nachname}` });
+    else if (z.status === "geaendert") { await ctx.aendern(z.id, z.person, z.aenderungen, re); geaendert.push(z.id); }
+  }
+  await ctx.protokoll("personal_uebernommen", { neu: neu.length, geaendert: geaendert.length, fehler: v.summe.fehler, quelle: p.quelle === "datei" ? "datei" : "formular" });
+  return { ok: true, summe: v.summe, neu, geaendert: geaendert.length, zeilen: v.zeilen.filter((z) => z.status === "fehler") };
+}
+// Personen, die ich verwalten darf (Stammfiliale in meinem Bereich), mit Zugangsstand – und was ich im Formular wählen kann
+  async function liste(ctx) {
+  const lage = await ctx.lage(), baum = orgBaum(lage.einheiten || []);
+  if (baum.leer) throw new PersFehler("Personal gibt es nur in Projekten mit Filialen.", 400);
+  const st = [...baum.einheiten.values()].filter((e) => e.art === "standort" && e.aktiv !== false && orgDarfVerwalten(baum, lage.rollen || [], ctx.ich, e.einheit_id, null, ctx.heute));
+  if (!st.length) throw new PersFehler("Personal verwalten dürfen Leitung, Vertretung und Personalabteilung.", 403);
+  const meine = new Set(st.map((e) => e.einheit_id));
+  const leute = (lage.personen || []).filter((x) => meine.has(x.filiale));
+  const stand = await ctx.zugangStand(leute.map((x) => x.person_id));
+  const rollenWahl = PERSONAL_ROLLEN.filter((r) => st.some((e) => orgDarfVerwalten(baum, lage.rollen || [], ctx.ich, rollenEinheit(baum, r, e.einheit_id), r, ctx.heute)));
+  return { ok: true, filialen: st.map((e) => ({ id: e.einheit_id, name: e.name })).sort((a, b) => a.name.localeCompare(b.name, "de")),
+    arten: PERSONAL_ARTEN, rollen: rollenWahl.map((r) => [r, ORG_ROLLEN[r].name]), felder: PERSONAL_FELDER.map(([k, n]) => [k, n]),
+    personen: leute.map((x) => ({ id: x.person_id, name: `${x.vorname} ${x.nachname}`.trim(), personalnummer: x.personalnummer || "", filiale: x.filiale,
+      art: x.art || "mitarbeiter", rollen: (x.rollen || []).map((r) => ORG_ROLLEN[r]?.name || r), zugang: stand[x.person_id] || "offen", austritt: x.austritt || "",
+      eintritt: x.eintritt && x.eintritt > ctx.heute ? x.eintritt : "" }))
+      .sort((a, b) => a.name.localeCompare(b.name, "de")) };
+}
+  async function zugangSenden(ctx, p) {
+  const lage = await ctx.lage(), baum = orgBaum(lage.einheiten || []), id = text(p.person_id, 64);
+  const x = (lage.personen || []).find((y) => y.person_id === id);
+  if (!x) throw new PersFehler("Diese Person gibt es nicht.", 404);
+  if (!x.filiale || !orgDarfVerwalten(baum, lage.rollen || [], ctx.ich, x.filiale, null, ctx.heute)) throw new PersFehler("Für diese Person hast du keine Berechtigung.", 403);
+  if (x.austritt && x.austritt < ctx.heute) throw new PersFehler("Die Person ist ausgetreten – kein Zugang.");
+  const link = await ctx.zugang(id);
+  await ctx.protokoll("personal_zugang", { fuer: id });
+  return { ok: true, link, name: `${x.vorname} ${x.nachname}`.trim() };
+}
+// Spaltenköpfe einer Datei → Zuordnungsvorschlag (eine Quelle für App und Server)
+  async function spalten(ctx, p) { return { ok: true, vorschlag: spaltenVorschlag((p.kopf || []).slice(0, 200).map((x) => text(x, 80))) }; }
+  const PERSONAL_AKTIONEN = { personal_liste: liste, personal_spalten: spalten, personal_pruefen: pruefenAktion, personal_uebernehmen: uebernehmen, personal_zugang: zugangSenden };
+  async function personalAktion(a, p, ctx) {
+  const f = PERSONAL_AKTIONEN[a]; if (!f) throw new PersFehler("Unbekannte Aktion.", 400);
+  return await f(ctx, p || {});
+}
+// Stammfiliale heute – oder die künftige (Eintritt liegt noch vor uns), damit neue Leute schon in der Liste stehen
+  function stammOderKuenftig(zuordnungen, pid, tag) {
+  return orgStamm(zuordnungen, pid, tag) || ((zuordnungen || []).filter((z) => z.person_id === pid && z.art === "stamm" && z.gueltig_von && z.gueltig_von > tag && !z.gueltig_bis)
+    .sort((a, b) => a.gueltig_von.localeCompare(b.gueltig_von))[0] || {}).einheit_id || null;
+}
+return { orgStamm, orgDarunter, PersFehler, PERSONAL_FELDER, PERSONAL_KEYS, spaltenVorschlag, PERSONAL_ARTEN, artFinden, PERSONAL_ROLLEN, rolleFinden, datumLesen, zeilePruefen, vorschau, PERSONAL_AKTIONEN, personalAktion, stammOderKuenftig };
+})();
+
 // ===== supabase/functions/kc-club/fb-vorfuehrung.js =====
 const M_fb_vorfuehrung = (() => {
 "use strict";
@@ -2169,6 +2367,7 @@ const M_fb_vorfuehrung = (() => {
   const { demoDaten } = M_fb_beispiel;
   const { orgAusProfil, orgBaum, orgMeineStandorte, orgRollenIn, orgDarfVerwalten, orgStamm, ORG_ROLLEN } = M_org;
   const { fbAktion, zuZeile, FbFehler, fbRolle, FB_ROLLEN_NAME, berlinJetzt } = M_fb_aktionen;
+  const { personalAktion, PersFehler, stammOderKuenftig } = M_personal; // KC-KERN-13
 
   const VORF_STAND = 2; // KC-KERN-11 (5.24.0): Beispieldaten mit allen Rollen – erhöhen, wenn sich die Beispielpersonen ändern
   const ORG_ROLLE = { zentrale: "unternehmensleitung", qualitaet: "qualitaet", berater: "hygiene_extern", bezirk: "bezirksleitung", shopleitung: "shopleitung", stv: "shopleitung_v" }; // KC-KERN-11: Vertretung, Hygiene extern
@@ -2296,6 +2495,36 @@ const M_fb_vorfuehrung = (() => {
   const ich = () => ({ person_id: personId, admin: false, name: daten.org.namen[personId] || "" });
   const ctx = () => ({ ich: ich(), ...zeit(), sp, org: async () => daten.org, neueId: () => `vf${Date.now().toString(36)}${(++n).toString(36)}`,
     protokoll: async (was, d) => { protokoll.push({ was, d, am: zeit().jetzt }); }, mitteilen: async (ids, titel, text) => { mitteilungen.push({ an: ids.map((x) => daten.org.namen[x] || x), titel, text }); } });
+  // KC-KERN-13 (5.25.0): Personal in der Vorführung – dieselben Regeln wie auf dem Server (personal.js), gespeichert nur auf diesem Gerät
+  const gueltig = (z, t) => (!z.gueltig_von || z.gueltig_von <= t) && (!z.gueltig_bis || z.gueltig_bis >= t);
+  async function persLage() {
+    const o = daten.org, t = zeit().heute, pers = new Map((await sp.lesen("personal", {})).map((z) => [z.person_id, z.daten || {}]));
+    const personen = Object.keys(o.namen).map((id) => { const name = o.namen[id], i = name.indexOf(" "), d = pers.get(id) || {};
+      return { person_id: id, vorname: d.vorname || (i > 0 ? name.slice(0, i) : name), nachname: d.nachname || (i > 0 ? name.slice(i + 1) : ""), filiale: stammOderKuenftig(o.zuordnungen, id, t) || "",
+        art: (o.personenarten || {})[id] || "mitarbeiter", personalnummer: d.personalnummer || "", email: d.email || "", telefon: d.telefon || "", geburtstag: d.geburtstag || "",
+        eintritt: d.eintritt || "", austritt: d.austritt || "", wochenstunden: d.wochenstunden ?? "", urlaub: d.urlaubsanspruch ?? "",
+        rollen: o.rollen.filter((r) => r.person_id === id && gueltig(r, t)).map((r) => r.rolle) }; });
+    return { einheiten: o.einheiten, zuordnungen: o.zuordnungen, rollen: o.rollen, personen };
+  }
+  async function persSchreiben(id, p, re) {
+    const o = daten.org, alt = (await sp.lesen("personal", {})).find((z) => z.person_id === id)?.daten || {};
+    const d = { ...alt, vorname: p.vorname, nachname: p.nachname };
+    for (const [k, q] of [["personalnummer", "personalnummer"], ["email", "email"], ["telefon", "telefon"], ["geburtstag", "geburtstag"], ["eintritt", "eintritt"], ["austritt", "austritt"], ["wochenstunden", "wochenstunden"], ["urlaubsanspruch", "urlaub"]]) if (p[q] !== "") d[k] = p[q];
+    await sp.schreiben([{ id: "personal|" + id, art: "personal", standort_id: null, person_id: id, datum: null, daten: d }]);
+    o.namen[id] = `${p.vorname} ${p.nachname}`;
+    if (p.art) o.personenarten[id] = p.art;
+    const t = zeit().heute, stamm = orgStamm(o.zuordnungen, id, t);
+    if (p.filiale && stamm !== p.filiale) { for (const z of o.zuordnungen) if (z.person_id === id && z.art === "stamm" && gueltig(z, t)) z.gueltig_bis = L.plusTage(t, -1);
+      o.zuordnungen.push({ id: "vz" + (++n), person_id: id, einheit_id: p.filiale, art: "stamm", gueltig_von: p.eintritt && p.eintritt > t ? p.eintritt : t, gueltig_bis: null }); }
+    if (p.rolle && re && !o.rollen.some((r) => r.person_id === id && r.rolle === p.rolle && r.einheit_id === re && gueltig(r, t))) o.rollen.push({ id: "vz" + (++n), person_id: id, einheit_id: re, rolle: p.rolle, gueltig_von: null, gueltig_bis: null });
+    const k = daten.personen.find((x) => x.person_id === id), rn = p.rolle ? ORG_ROLLEN[p.rolle]?.name : { aushilfe: "Aushilfe", praktikant: "Praktikant", springer: "Springer" }[p.art] || "Mitarbeiter";
+    if (k) Object.assign(k, { name: o.namen[id], filiale: p.filiale || k.filiale }); else daten.personen.push({ person_id: id, name: o.namen[id], rolle: p.rolle || p.art || "mitarbeiter", rolleName: rn + " · neu angelegt", filiale: p.filiale });
+  }
+  const persCtx = () => ({ ich: ich(), heute: zeit().heute, lage: persLage, protokoll: async (was, d) => { protokoll.push({ was, d, am: zeit().jetzt }); },
+    anlegen: async (p, re) => { const id = "VF-N" + Date.now().toString(36).toUpperCase() + (++n); await persSchreiben(id, p, re); return id; },
+    aendern: async (id, p, _a, re) => { await persSchreiben(id, p, re); },
+    zugang: async (id) => `(Vorführung) persönlicher Link für ${daten.org.namen[id] || id} – im echten Betrieb: https://…/?k=…`,
+    zugangStand: async (ids) => Object.fromEntries(ids.map((id) => [id, /^VF-N/.test(id) ? "offen" : "aktiv"])) });
   function orgMeine() {
     const o = daten.org, baum = orgBaum(o.einheiten), t = zeit().heute, pid = personId;
     const standorte = orgMeineStandorte(baum, o.zuordnungen, pid, t).map((s) => ({ id: s.einheit_id, wie: s.wie, rollen: orgRollenIn(baum, o.rollen, pid, s.einheit_id, t),
@@ -2314,6 +2543,10 @@ const M_fb_vorfuehrung = (() => {
     async api(aktion, p = {}) {
       if (aktion === "org_meine") return orgMeine();
       if (aktion === "mitglieder") return { mitglieder: daten.personen.map((x) => ({ person_id: x.person_id, name: x.name })), aemter: [] };
+      if (/^personal_/.test(aktion)) {
+        try { return await personalAktion(aktion, p, persCtx()); }
+        catch (e) { if (e instanceof PersFehler) throw Object.assign(new Error(e.message), { status: e.status }); throw e; }
+      }
       if (/^fb_/.test(aktion)) {
         try { return await fbAktion(aktion, p, ctx()); }
         catch (e) { if (e instanceof FbFehler) throw Object.assign(new Error(e.message), { status: e.status }); throw e; }

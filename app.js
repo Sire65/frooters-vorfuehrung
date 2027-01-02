@@ -1,5 +1,5 @@
 // Köcheclub-App – Programm (KC-CLUB-SCHNELLSTART-DATEI, 2.24.8): wird von index.html geladen, nie allein benutzen.
-const APP_VERSION = "5.24.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
+const APP_VERSION = "5.25.0"; // gleich halten mit sw.js, version.json und app.js?v= in index.html (siehe CHANGELOG.md)
 // KC-KERN-2 (Stufe 2): Projekt-Wortschatz. pjWort("Köcheclub-Text") liefert den Text im Wortschatz des Projekts (projekt.js → KC_W: feste Texte,
 // dann Regeln aus projekte/<kennung>/projekt.json). Nur für PROGRAMMTEXTE – nie für Inhalte von Mitgliedern (Nachrichten, Namen, Termine …).
 // Beim Köcheclub gibt es keine Regeln: pjWort gibt den Text unverändert zurück, die Verzeichnisse werden gar nicht angefasst.
@@ -152,10 +152,11 @@ const TEILE_LISTE = {
   stechuhr: { einstieg: ["fbStechuhrStart"], sri: "sha384-f78j/7niEVczFsferwR8W2Qx9tpuAb2OjXFu6XqHVUbCCIJduJzobv6HukdrhhSV" }, // KC-KERN-7 (5.13.0): „⏱️ Stechuhr“ – stempeln, Stundenkonto, Woche prüfen, Monatsliste (nur beim Öffnen)
   abwesenheit: { einstieg: ["fbAbwesenheitStart"], sri: "sha384-KJ9D77erduhKUWMtXEtO5lcO5rs2C0is7xaPcK2tKms0rOFcacC1IzrQRt6ij6o3" }, // KC-KERN-7 (5.13.0): „🏖️ Abwesenheit“ – Urlaub, krank, Urlaubskonto, Anträge (nur beim Öffnen)
   fbrezepte: { einstieg: ["fbRezepteStart"], sri: "sha384-/oFrabDGWY2e7nKk7Un6gg/wDnRFdoxPAnXVwu6UKGxZDW2vf3DaN4qvMRHR9gqq" }, // KC-KERN-7 (5.14.0): „📖 Rezepte & Allergene“ – Kategorien, Größen, Allergene, Quiz, 4-Augen-Freigabe (nur beim Öffnen)
+  personal: { einstieg: ["fbPersonalStart"], sri: "sha384-ETiqcAfLNvktD14Cav6/Ne8YRN8uUZI5fBSgyXGIrCHsBCH0HAIP8f8ucSxq+ddv" }, // KC-KERN-13 (5.25.0): „👥 Personal“ – anlegen, Excel/CSV einlesen, Zugang senden
   fbueberblick: { einstieg: ["fbUeberblickStart"], sri: "sha384-hwbqoL2XqOLWx3tsnjlCwJ4/BX6DkE74kChBryfG1VZyQ4HpGraEwtuTApd1nKWN" }, // KC-KERN-11 (5.24.0): „🚦 Filialen im Blick“ – Ampel je Filiale, Filiale wählen
   hygiene: { einstieg: ["fbHygieneStart"], sri: "sha384-1C/yIM51PAfKZ9uJlPJ2kb3jG8RWpxID32onVIy/Lz3mIvXqJ5hK6rLG8WKzfJeq" }, // KC-KERN-7 (5.13.0): „🧼 Hygiene“ – Tagesliste, abhaken, Bericht (nur beim Öffnen)
   dienste: { einstieg: ["fbDiensteStart"], sri: "sha384-s6qawazhAc4I4tIWqbL2TGqGylTs6iRQGr7SCVBVY3hJ3/hLjm9jrimT5BSPVs6k" }, // KC-KERN-7 (5.12.0): „📅 Dienstplan“ – Wünsche, Plan, Vorschlag, Freigabe, Tausch (Paket Filialbetrieb, nur beim Öffnen)
-  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-CnRuiTCk+cXxH7Axy3jejDopFysIRsv+WmYT81pogx8vKW2+J6nOdORBmqMYl7VP" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
+  fbvorf: { einstieg: ["vorfErzeugen"], sri: "sha384-Lw/XkJ/lyzTodKJ92PYA5JRrh0bRBsR3apAKHBYUUaTV+ULCBqrqC/Khg2vvBQzn" }, // KC-KERN-7 (5.12.0): Vorführung mit Beispieldaten – GEBAUT mit tools/kern/fb-teil.mjs aus den Server-Modulen (nur in der Vorführung)
   probe: { einstieg: ["teilProbe"], sri: "sha384-11uzQ0U/9pY4FZjTqOq5jlmzO0XsA4hQVrV8iqqTT7Jp9y3/VSG/gTIggGmcZud8" }, // Probe für den Nachlade-Weg (Klick-Rundgang, Sicherheits-Check)
 };
 const TEILE_STAND = {};
@@ -1326,6 +1327,7 @@ function orgMeineMerken(d) {
   if (!ids.includes(o.id)) o.id = ids.includes(d.stamm) ? d.stamm : ids[0] || null;
   const vorher = orgStartGruppe();
   o.rollen = Object.fromEntries((d.standorte || []).map((s) => [s.id, s.rollen || []])); o.art = d.art || null; // KC-KERN-11: für den Startbildschirm je Rolle
+  o.verwalten = (d.standorte || []).some((s) => s.verwalten); // KC-KERN-13: Kachel „👥 Personal“
   try { localStorage.setItem(ORG_MERK, JSON.stringify(o)); } catch (e) { stillFehler(e); }
   if (orgStartGruppe() !== vorher) try { if (typeof aktuelleAnsicht !== "undefined" && aktuelleAnsicht === "start") kachelnZeigen(); } catch (e) { stillFehler(e); }
 }
@@ -11015,6 +11017,7 @@ const KACHELN = {
     { id: "wm_prospekt", sym: "🎄", t: "Weihnachtsmarkt-Prospekt", u: () => (nurTest("wm_prospekt") ? "🔒 nur für dich (Entwurf) · " : "") + "Unser Angebot zum Blättern", aktion: "wmProspekt()", nur: () => frei("wm_prospekt") },
   ],
   mein: [
+    { id: "fb_personal", sym: "👥", t: "Personal", u: "anlegen · Excel einlesen · Zugang senden", aktion: "fbPersonalStart()", nur: () => ORG_AN && !!orgMerkLesen().verwalten }, // KC-KERN-13 (5.25.0)
     { id: "fb_ueberblick", sym: "🚦", t: "Filialen im Blick", u: "Ampel je Filiale · Filiale wählen", aktion: "fbUeberblickStart()", nur: () => ORG_AN && ["blick", "leitung"].includes(orgStartGruppe()) }, // KC-KERN-11 (5.24.0)
     { id: "fb_dienste", sym: "📅", t: "Dienstplan", u: "Wünsche, Plan, Tausch", aktion: "fbDiensteStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.12.0): Paket Filialbetrieb, nur Projekte mit Standorten
     { id: "fb_stechuhr", sym: "⏱️", t: "Stechuhr", u: "Kommen · Pause · Gehen", aktion: "fbStechuhrStart()", nur: () => ORG_AN }, // KC-KERN-7 (5.13.0)
@@ -43125,7 +43128,7 @@ const SPUR_WAS = { schlaf_ein: "💤 App eingeschlafen (Schlafmodus)", glueckske
 const FENSTER_NAMEN = {
   orgBlatt: "📍 Meine Filiale", orgVerwBlatt: "🏢 Organisation", // KC-KERN-5 (5.9.0)
   fbDienstBlatt: "📅 Dienstplan", fbKandBlatt: "📅 Wer kann?", vorfBlatt: "🎬 Vorführung", // KC-KERN-7 (5.12.0)
-  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
+  fbStechBlatt: "⏱️ Stechuhr", fbAbwBlatt: "🏖️ Abwesenheit", fbHygBlatt: "🧼 Hygiene", fbBlickBlatt: "🚦 Filialen im Blick", /* KC-KERN-11 */ fbPersBlatt: "👥 Personal", /* KC-KERN-13 */ fbHygBericht: "🖨️ Hygiene-Bericht", fbHygRegeln: "📋 Hygiene-Regeln", // KC-KERN-7 (5.13.0)
   fbRzBlatt: "📖 Rezepte", fbRzRezept: "📖 Rezept", fbRzForm: "📝 Rezept-Entwurf", fbRzFreigaben: "🔏 Freigaben", fbRzQuiz: "🎯 Rezept-Quiz", // KC-KERN-7 (5.14.0)
   dirAuswertung: "📊 Direkte Leitung – Auswertung", // 4.216.0 KC-CLUB-DIREKT-MESSUNG
   geraetBlatt: "📲 Weiteres Gerät freischalten", geraetCodeBlatt: "🔢 Code für ein weiteres Gerät", // KC-CLUB-ZUGANG-GERAET (3.77.0)
