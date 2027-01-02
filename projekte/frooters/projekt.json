@@ -245,7 +245,13 @@
     "webseite_titel": "Zur Internetseite von frooters",
     "laden_text": "Die Team-App wird geladen …",
     "theme_color": "#5d604f",
-    "ansprechpartner": "deiner Shopleitung"
+    "ansprechpartner": "deiner Shopleitung",
+    "laden_hintergrund": "#fafaf6",
+    "laden_farbe": "#c10230",
+    "laden_logo": "#ffffff",
+    "laden_spur": "rgba(193, 2, 48, .15)",
+    "laden_schrift": "#5d604f",
+    "manifest_hintergrund": "#fafaf6"
   },
   "cd": {
     "name": "frooters",

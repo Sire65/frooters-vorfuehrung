@@ -22,7 +22,13 @@
       "webseite_titel": "Zur Internetseite von frooters",
       "laden_text": "Die Team-App wird geladen …",
       "theme_color": "#5d604f",
-      "ansprechpartner": "deiner Shopleitung"
+      "ansprechpartner": "deiner Shopleitung",
+      "laden_hintergrund": "#fafaf6",
+      "laden_farbe": "#c10230",
+      "laden_logo": "#ffffff",
+      "laden_spur": "rgba(193, 2, 48, .15)",
+      "laden_schrift": "#5d604f",
+      "manifest_hintergrund": "#fafaf6"
     },
     "cd": {
       "name": "frooters",
@@ -323,9 +329,10 @@
         if (al[e].hasAttribute(a)) { w = W(al[e].getAttribute(a)); if (w !== al[e].getAttribute(a)) al[e].setAttribute(a, w); } }
     }
   }
-  function eintragen() {
-    woerter();
-    var k = P.kopf || {}, i, el, w, liste = document.querySelectorAll("[data-pj-text],[data-pj-src],[data-pj-title],[data-pj-alt]");
+  function eintragen(wurzel) { // KC-KERN-10: wurzel = nur diesen Teil (Ladeanzeige gleich nach dem Einlesen), sonst die ganze Seite
+    if (!wurzel) woerter();
+    var k = P.kopf || {}, i, el, w, liste = (wurzel || document).querySelectorAll("[data-pj-text],[data-pj-src],[data-pj-title],[data-pj-alt]");
+    if (wurzel && k.logo && wurzel.querySelector(".app-laedt-logo")) wurzel.querySelector(".app-laedt-logo").classList.add("pj-frei");
     for (i = 0; i < liste.length; i++) {
       el = liste[i];
       if ((w = el.getAttribute("data-pj-text")) && k[w] !== undefined) { if (el.textContent !== k[w]) el.textContent = k[w]; if (k[w] === "") el.style.display = "none"; }
@@ -344,6 +351,14 @@
     if (P.schrift_titel) css += "html h1,html h2,html h3,html .marke-klein,html .app-laedt-name{font-family:" + P.schrift_titel + "}";
     var st = document.createElement("style"); st.id = "kcProjektSchriften"; st.textContent = css; (document.head || document.documentElement).appendChild(st);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", eintragen); else eintragen();
+  // KC-KERN-10: Farben der Ladeanzeige (kopf.laden_hintergrund, _farbe, _schrift, _logo, _spur) – schon vor dem ersten Bild, ohne Profilwerte bleibt alles wie bisher
+  // KC-KERN-10: die Ladeanzeige steht ganz oben in der Seite – sobald sie eingelesen ist, Name/Logo/Text eintragen (nicht erst nach app.js)
+  try { if (document.readyState === "loading" && typeof MutationObserver === "function") { var lb = new MutationObserver(function () { var el = document.getElementById("appLaedt");
+    if (el && el.querySelector("#appLaedtText")) { lb.disconnect(); eintragen(el); } }); lb.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", function () { lb.disconnect(); }); } } catch (e) { /* still: dann beim Laden */ }
+  try { (function () { var k = P.kopf || {}, r = document.documentElement, m = { laden_hintergrund: "--pj-laden-bg", laden_farbe: "--pj-laden-farbe", laden_schrift: "--pj-laden-text", laden_logo: "--pj-laden-logo-bg", laden_spur: "--pj-laden-spur" }, n;
+    for (n in m) if (typeof k[n] === "string" && /^(#[0-9a-fA-F]{3,8}|rgba?([0-9., ]+))$/.test(k[n])) r.style.setProperty(m[n], k[n]); 
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc && typeof k.theme_color === "string" && /^#[0-9a-fA-F]{3,8}$/.test(k.theme_color)) tc.setAttribute("content", k.theme_color); /* Leiste oben beim Laden */ })(); } catch (e) { /* still */ }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { eintragen(); }); else eintragen();
   P.eintragen = eintragen;
 })();

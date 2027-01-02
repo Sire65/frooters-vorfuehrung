@@ -150,7 +150,7 @@
       var t = Math.max(0, Date.now() - t0), pct = Math.min(95, Math.round(95 * (1 - Math.exp(-2.3 * t / erw))));
       fuell.style.width = pct + "%"; balken.setAttribute("aria-valuenow", String(pct));
       zahl.textContent = pct + " % · " + (t / 1000).toFixed(1).replace(".", ",") + " s";
-      if (!lang && t > erw * 1.6 && t > 3000 && text) { lang = true; text.textContent = upd ? "🔄 Gerade wird ein größeres Update eingespielt – das dauert einmalig etwas länger …" : "Die Club-App wird geladen – dauert heute etwas länger …"; }
+      if (!lang && t > erw * 1.6 && t > 3000 && text) { lang = true; text.textContent = upd ? "🔄 Gerade wird ein größeres Update eingespielt – das dauert einmalig etwas länger …" : (window.KC_W ? window.KC_W("Die Club-App wird geladen – dauert heute etwas länger …") : "Die Club-App wird geladen – dauert heute etwas länger …"); } // KC-KERN-10: Wortschatz
       setTimeout(schritt, 100);
     }
     schritt();
@@ -197,13 +197,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Köcheclub">
 <title>Köcheclub Werne</title>
-<script src="projekt.js?v=5.22.0"></script> <!-- KC-KERN-1: Projekt-Profil (Name, Logo, Farben, Schriften) – erzeugt aus projekte/<kennung>/projekt.json -->
+<script src="projekt.js?v=5.23.0"></script> <!-- KC-KERN-1: Projekt-Profil (Name, Logo, Farben, Schriften) – erzeugt aus projekte/<kennung>/projekt.json -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- KC-CLUB-GESTALTUNG-DATEI (KC-CLUB-TEILE Stufe 7): die Gestaltung liegt in gestaltung.css. Adresse und integrity trägt tools/teile-pruefsumme.mjs ein –
      unverändert bleibt sie beim Update im Speicher, und eine unpassende Fassung wird nie benutzt (Regel 16). Lädt sie nicht: gestaltungNeu oben. -->
-<link rel="stylesheet" id="gestaltung" href="gestaltung.css?h=PFBW_dMGi4xeQUZv" integrity="sha384-PFBW/dMGi4xeQUZvQqqDxKHD2hMbcxgxGmznH1HHumgYbP6XyOddLWWU7yqDljrZ">
+<link rel="stylesheet" id="gestaltung" href="gestaltung.css?h=M20Qa6IwpxXYsar_" integrity="sha384-M20Qa6IwpxXYsar/VJ5gD39nLhlxQioyhA/WAiH9SX4hC4k0TKa66vHkjvHt4jtX">
 <!-- Club-Küche: redaktionelles Premium-Design, nur für Magazin (nicht Weihnachtsmarkt-Prospekt) -->
 <link rel="stylesheet" href="magazin/premium.css">
 </head>
@@ -1342,7 +1342,7 @@
 <!-- KC-CLUB-DRUCK: Druckseite direkt unter <body> (im Druck wird alles andere ausgeblendet) -->
 <div id="druck"></div>
 
-<script src="app.js?v=5.22.0" data-v="5.22.0"></script>
+<script src="app.js?v=5.23.0" data-v="5.23.0"></script>
 <script src="kc-traffic-guard-ui.js?v=4"></script>
 </body>
 </html>

@@ -6423,13 +6423,14 @@
   .ansichtname::after { content: ""; position: absolute; inset: -8px 0; } .sz-link::after { content: ""; position: absolute; inset: -6px 0; }
   #versionMarke::after { content: ""; position: absolute; inset: -12px -4px; }
   /* 2.481.0 KC-CLUB-LADEANZEIGE (CD: Weinrot/Beige, Kochmütze) */
-  .app-laedt { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: #f3e9dc; color: #741521; font-family: inherit; }
-  .app-laedt-logo { width: 96px; height: 96px; border-radius: 50%; background: #741521; display: flex; align-items: center; justify-content: center; }
+  .app-laedt { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--pj-laden-bg, #f3e9dc); color: var(--pj-laden-farbe, #741521); font-family: inherit; } /* KC-KERN-10: Farben aus dem Projekt-Profil (kopf.laden_*) */
+  .app-laedt-logo.pj-frei img { width: 84px; height: 84px; object-fit: contain; } /* KC-KERN-10: Logo des Projekts füllt den Kreis */
+  .app-laedt-logo { width: 96px; height: 96px; border-radius: 50%; background: var(--pj-laden-logo-bg, #741521); display: flex; align-items: center; justify-content: center; }
   .app-laedt-name { font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 700; }
-  .app-laedt-text { font-size: 1.1rem; color: #4a2a20; }
-  .app-laedt-balken { width: 220px; height: 8px; border-radius: 3px; background: rgba(116, 21, 33, .18); overflow: hidden; }
-  .app-laedt-balken i { display: block; width: 0; height: 100%; border-radius: 3px; background: #741521; transition: width .1s linear; } /* KC-CLUB-START-BALKEN: echter Fortschritt statt Endlos-Lauf */
-  .app-laedt-zahl { font-size: .95rem; font-weight: 700; color: #4a2a20; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+  .app-laedt-text { font-size: 1.1rem; color: var(--pj-laden-text, #4a2a20); }
+  .app-laedt-balken { width: 220px; height: 8px; border-radius: 3px; background: var(--pj-laden-spur, rgba(116, 21, 33, .18)); overflow: hidden; }
+  .app-laedt-balken i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--pj-laden-farbe, #741521); transition: width .1s linear; } /* KC-CLUB-START-BALKEN: echter Fortschritt statt Endlos-Lauf */
+  .app-laedt-zahl { font-size: .95rem; font-weight: 700; color: var(--pj-laden-text, #4a2a20); font-variant-numeric: tabular-nums; min-height: 1.3em; }
   @keyframes appLaedt { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
   @media (prefers-reduced-motion: reduce) { .app-laedt-balken i { transition: none; } }
   .app-laedt-lang { max-width: 320px; font-size: 1rem; color: #4a2a20; }
